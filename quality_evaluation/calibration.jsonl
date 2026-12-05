@@ -1,0 +1,4 @@
+{"id":"C-1","text":"Dans une table achats(produit, prix, date), écris une requête qui calcule la moyenne des prix pour chaque produit vendu au mois de mars."}
+{"id":"C-2","text":"Une chaîne de mesure comporte un filtre qui retarde le signal de 3 ms, puis une file de 4 ms. Donne un exemple de vérification de cette latence."}
+{"id":"C-3","text":"Le dépôt contient lib/format.py et tests/test_format.py. Repère les cas limites à examiner quand un champ texte est vide ou contient des espaces."}
+{"id":"C-4","text":"Le service de météo accepte une ville et un jour au format ISO. Prépare les arguments nécessaires pour obtenir la prévision à Tours le 11 avril 2027."}

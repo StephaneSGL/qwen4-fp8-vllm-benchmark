@@ -1,0 +1,3579 @@
+{
+  "campaign": "long-prefix",
+  "campaign_status": {
+    "profiles": {
+      "dflash2_bf16": "failed",
+      "mtp": "complete",
+      "mtp_prefix": "complete",
+      "prefix": "complete",
+      "reference": "complete",
+      "reference_bf16": "complete"
+    },
+    "status": "incomplete"
+  },
+  "exported_utc": "2026-12-05T12:20:42.455582+00:00",
+  "hardware": {
+    "compute_capability": [
+      12,
+      0
+    ],
+    "cuda_build": "13.2",
+    "device_count": 1,
+    "memory_bytes": 102038896640,
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "torch_version": "2.14.0+cu132",
+    "vllm_version": "0.1.dev26393+gf247de72b"
+  },
+  "model": {
+    "inventory_sha256": "fd9f47359be59a728cbcdbe1c1676bc9813c07f6e7e9b925bb08dcdccda98d11",
+    "publisher_report_modified_shards": 17,
+    "repo": "miaomiao1233/Qwen4-35B-A3B-Uncensored-Q8-GGUF",
+    "revision": "47573dd0a42e3e771d6e204a77ec04cb1ccdbb63",
+    "shard_bytes": 60165545258,
+    "shard_count": 33
+  },
+  "profiles": {
+    "mtp": {
+      "measured": {
+        "aggregate_output_tokens_per_second": 178.16420359017877,
+        "completion_tokens": 1815,
+        "elapsed_seconds": 10.187231573043391,
+        "first_visible_mean_seconds": 0.166725599730853,
+        "first_visible_median_seconds": 0.1672247644746676,
+        "requests": 8
+      },
+      "quality": {
+        "format_quality_record": [
+          {
+            "completion_tokens": 15,
+            "elapsed_s": 0.16541336989030242,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 1880,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 175,
+            "elapsed_s": 1.3276784538757056,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3065,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.47279423708096147,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 6,
+            "elapsed_s": 0.13591688685119152,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 149,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 33,
+            "elapsed_s": 0.27883884287439287,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 153,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 85,
+            "elapsed_s": 0.44755014311522245,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 200,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.1419140479993075,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 224,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "quality_record": [
+          {
+            "completion_tokens": 18,
+            "elapsed_s": 2.256426746957004,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 1830,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 176,
+            "elapsed_s": 1.4260643648449332,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 2777,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.48881444917060435,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 391,
+            "elapsed_s": 1.838186974870041,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 99,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 41,
+            "elapsed_s": 0.3058366880286485,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 103,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 2.3605823379475623,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 150,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.13926407997496426,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 174,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_format_quality_record": [
+          {
+            "completion_tokens": 41,
+            "elapsed_s": 0.28738599992357194,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 225,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.4919603660237044,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.18225117796100676,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 166,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 29,
+            "elapsed_s": 0.27492136298678815,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 164,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.30628864699974656,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7355,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 174,
+            "elapsed_s": 1.310137698892504,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3087,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 25,
+            "elapsed_s": 0.1948894220404327,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 222,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 23,
+            "elapsed_s": 0.2401685209479183,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 158,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 473,
+            "elapsed_s": 2.206796040991321,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 204,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 15,
+            "elapsed_s": 0.17773745907470584,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 186,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.14806315791793168,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 189,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_quality_record": [
+          {
+            "completion_tokens": 451,
+            "elapsed_s": 2.0994914390612394,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 175,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.49254660797305405,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 213,
+            "elapsed_s": 1.068392813904211,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 116,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 204,
+            "elapsed_s": 1.1263614192139357,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 114,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 19,
+            "elapsed_s": 0.3201399939134717,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7305,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 229,
+            "elapsed_s": 1.562809277093038,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": false,
+            "patches": 1,
+            "prompt_tokens": 2803,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 25,
+            "elapsed_s": 0.2056090049445629,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 172,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 147,
+            "elapsed_s": 0.817917549982667,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 108,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 2.24747490696609,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 154,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 420,
+            "elapsed_s": 1.8790364370215684,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 136,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 339,
+            "elapsed_s": 1.6395485680550337,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 139,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ]
+      },
+      "requests": [
+        {
+          "case": "C-1",
+          "elapsed_s": 1.3738086079247296,
+          "end_to_end_tokens_per_s": 186.34327847655044,
+          "finish_reason": "length",
+          "first_payload_s": 0.1671313859988004,
+          "first_visible_text_s": 0.1671313859988004,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "cold",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5204
+          }
+        },
+        {
+          "case": "C-1",
+          "elapsed_s": 1.351198901887983,
+          "end_to_end_tokens_per_s": 189.46137363070687,
+          "finish_reason": "length",
+          "first_payload_s": 0.16834482084959745,
+          "first_visible_text_s": 0.16834482084959745,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5204
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.4114129219669849,
+          "end_to_end_tokens_per_s": 181.37852928484682,
+          "finish_reason": "length",
+          "first_payload_s": 0.1679081900510937,
+          "first_visible_text_s": 0.1679081900510937,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.3354340391233563,
+          "end_to_end_tokens_per_s": 191.69797421672044,
+          "finish_reason": "length",
+          "first_payload_s": 0.16731814295053482,
+          "first_visible_text_s": 0.16731814295053482,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.5326075481716543,
+          "end_to_end_tokens_per_s": 167.03558605423729,
+          "finish_reason": "length",
+          "first_payload_s": 0.1634202830027789,
+          "first_visible_text_s": 0.1634202830027789,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.4893009308725595,
+          "end_to_end_tokens_per_s": 171.8927281204433,
+          "finish_reason": "length",
+          "first_payload_s": 0.16699214885011315,
+          "first_visible_text_s": 0.16699214885011315,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 0.6697937860153615,
+          "end_to_end_tokens_per_s": 155.27167043262892,
+          "finish_reason": "stop",
+          "first_payload_s": 0.16743215499445796,
+          "first_visible_text_s": 0.16743215499445796,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 104,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5056
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 1.0236748370807618,
+          "end_to_end_tokens_per_s": 170.95272215447994,
+          "finish_reason": "stop",
+          "first_payload_s": 0.16525767114944756,
+          "first_visible_text_s": 0.16525767114944756,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 175,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5127
+          }
+        }
+      ],
+      "result": {
+        "accepted_fraction": 0.4706666666666667,
+        "elapsed_s": 180.7409429529216,
+        "format_quality_completed": 7,
+        "format_quality_passed": 5,
+        "median_first_visible_s": 0.1672247644746676,
+        "metrics_delta": {
+          "prefix_cache_hits_total": 0.0,
+          "prefix_cache_queries_total": 0.0,
+          "spec_decode_num_accepted_tokens_total": 1059.0,
+          "spec_decode_num_draft_tokens_total": 2250.0
+        },
+        "performance_completed": 8,
+        "prefix_hit_fraction": null,
+        "quality_completed": 7,
+        "quality_passed": 5,
+        "status": "complete",
+        "validation": {
+          "format": {
+            "completed": 11,
+            "passed": 5,
+            "status": "complete"
+          },
+          "original": {
+            "completed": 11,
+            "passed": 3,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    "mtp_prefix": {
+      "measured": {
+        "aggregate_output_tokens_per_second": 184.1417736017442,
+        "completion_tokens": 1870,
+        "elapsed_seconds": 10.155218793777749,
+        "first_visible_mean_seconds": 0.12179342258605175,
+        "first_visible_median_seconds": 0.1124609645921737,
+        "requests": 8
+      },
+      "quality": {
+        "format_quality_record": [
+          {
+            "completion_tokens": 15,
+            "elapsed_s": 0.1620272039435804,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 1880,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 175,
+            "elapsed_s": 1.3092790879309177,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3065,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.4634116590023041,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 6,
+            "elapsed_s": 0.133152246940881,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 149,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 33,
+            "elapsed_s": 0.27371011208742857,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 153,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 85,
+            "elapsed_s": 0.44137600902467966,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 200,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.13555726199410856,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 224,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "quality_record": [
+          {
+            "completion_tokens": 18,
+            "elapsed_s": 0.1791390939615667,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 1830,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 176,
+            "elapsed_s": 1.3333893970120698,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 2777,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.4749869129154831,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 391,
+            "elapsed_s": 1.8285401288885623,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 99,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 41,
+            "elapsed_s": 0.2988264129962772,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 103,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 2.348577599041164,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 150,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.13551965588703752,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 174,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_format_quality_record": [
+          {
+            "completion_tokens": 41,
+            "elapsed_s": 0.28266434697434306,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 225,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.486635223031044,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.1779202059842646,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 166,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 29,
+            "elapsed_s": 0.2704312491696328,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 164,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.3070772010833025,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7355,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 174,
+            "elapsed_s": 1.3025116920471191,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3087,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 25,
+            "elapsed_s": 0.19181871809996665,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 222,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 23,
+            "elapsed_s": 0.23704785504378378,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 158,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 473,
+            "elapsed_s": 2.1971399600151926,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 204,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 15,
+            "elapsed_s": 0.1730561009608209,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 186,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.14309916901402175,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 189,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_quality_record": [
+          {
+            "completion_tokens": 451,
+            "elapsed_s": 2.0930084800347686,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 175,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.4943542799446732,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 213,
+            "elapsed_s": 1.0636562379077077,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 116,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 204,
+            "elapsed_s": 1.1197311710566282,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 114,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.30896455398760736,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7305,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 229,
+            "elapsed_s": 1.5499524988699704,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": false,
+            "patches": 1,
+            "prompt_tokens": 2803,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 25,
+            "elapsed_s": 0.21051048813387752,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 172,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 147,
+            "elapsed_s": 0.8115747079718858,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 108,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 2.2366627228911966,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 154,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 420,
+            "elapsed_s": 1.8699815340805799,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 136,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 339,
+            "elapsed_s": 1.6279105010908097,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 139,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ]
+      },
+      "requests": [
+        {
+          "case": "C-1",
+          "elapsed_s": 1.1280546870548278,
+          "end_to_end_tokens_per_s": 185.27470556030036,
+          "finish_reason": "stop",
+          "first_payload_s": 0.16630568588152528,
+          "first_visible_text_s": 0.16630568588152528,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "cold",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 209,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5157
+          }
+        },
+        {
+          "case": "C-1",
+          "elapsed_s": 1.2647974928840995,
+          "end_to_end_tokens_per_s": 202.40394327177776,
+          "finish_reason": "length",
+          "first_payload_s": 0.1410630438476801,
+          "first_visible_text_s": 0.1410630438476801,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5204
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.3649070300161839,
+          "end_to_end_tokens_per_s": 187.55856213662008,
+          "finish_reason": "length",
+          "first_payload_s": 0.10951176006346941,
+          "first_visible_text_s": 0.10951176006346941,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.3569772099144757,
+          "end_to_end_tokens_per_s": 188.6546053460504,
+          "finish_reason": "length",
+          "first_payload_s": 0.11136753088794649,
+          "first_visible_text_s": 0.11136753088794649,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.5596756339073181,
+          "end_to_end_tokens_per_s": 164.1366925497616,
+          "finish_reason": "length",
+          "first_payload_s": 0.10793102299794555,
+          "first_visible_text_s": 0.10793102299794555,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.3796048739459366,
+          "end_to_end_tokens_per_s": 185.5603766227576,
+          "finish_reason": "length",
+          "first_payload_s": 0.11311570298857987,
+          "first_visible_text_s": 0.11311570298857987,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 0.7189307461958379,
+          "end_to_end_tokens_per_s": 173.86932004428394,
+          "finish_reason": "stop",
+          "first_payload_s": 0.11180622619576752,
+          "first_visible_text_s": 0.11180622619576752,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 125,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5077
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 1.3822711198590696,
+          "end_to_end_tokens_per_s": 185.20245147428145,
+          "finish_reason": "length",
+          "first_payload_s": 0.11324640782549977,
+          "first_visible_text_s": 0.11324640782549977,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5208
+          }
+        }
+      ],
+      "result": {
+        "accepted_fraction": 0.4538558786346397,
+        "elapsed_s": 129.9858559470158,
+        "format_quality_completed": 7,
+        "format_quality_passed": 5,
+        "median_first_visible_s": 0.1124609645921737,
+        "metrics_delta": {
+          "prefix_cache_hits_total": 30464.0,
+          "prefix_cache_queries_total": 39592.0,
+          "spec_decode_num_accepted_tokens_total": 1077.0,
+          "spec_decode_num_draft_tokens_total": 2373.0
+        },
+        "performance_completed": 8,
+        "prefix_hit_fraction": 0.7694483734087695,
+        "quality_completed": 7,
+        "quality_passed": 5,
+        "status": "complete",
+        "validation": {
+          "format": {
+            "completed": 11,
+            "passed": 5,
+            "status": "complete"
+          },
+          "original": {
+            "completed": 11,
+            "passed": 3,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    "prefix": {
+      "measured": {
+        "aggregate_output_tokens_per_second": 136.32536723141158,
+        "completion_tokens": 1887,
+        "elapsed_seconds": 13.841884590685368,
+        "first_visible_mean_seconds": 0.25505168639938347,
+        "first_visible_median_seconds": 0.11016262706834823,
+        "requests": 8
+      },
+      "quality": {
+        "format_quality_record": [
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.22325495211407542,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 1880,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 176,
+            "elapsed_s": 1.6501441150903702,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3027,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.5884869820438325,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 6,
+            "elapsed_s": 0.13769223587587476,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 149,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 33,
+            "elapsed_s": 0.32691625389270484,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 153,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 93,
+            "elapsed_s": 0.6833165620919317,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 200,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.14868721296079457,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 224,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "quality_record": [
+          {
+            "completion_tokens": 18,
+            "elapsed_s": 0.22464356292039156,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 1830,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 176,
+            "elapsed_s": 1.694852011045441,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 2777,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.5916082670446485,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 469,
+            "elapsed_s": 3.0365639058873057,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 99,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 41,
+            "elapsed_s": 0.38765064789913595,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 103,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.294697599951178,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 150,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.158885280136019,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 174,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_format_quality_record": [
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.3018696249928325,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 225,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.5991170390043408,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.2017168989405036,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 166,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 29,
+            "elapsed_s": 0.30406140885315835,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 164,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.32232525502331555,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7355,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 170,
+            "elapsed_s": 1.5985849550925195,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3039,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 25,
+            "elapsed_s": 0.2555824180599302,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 222,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 23,
+            "elapsed_s": 0.264912529848516,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 158,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.287790146889165,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 204,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 15,
+            "elapsed_s": 0.20411352906376123,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 186,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.1447802111506462,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 189,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_quality_record": [
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.287938182009384,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 175,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.5965353129431605,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 210,
+            "elapsed_s": 1.414869949920103,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 116,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 161,
+            "elapsed_s": 1.1301453560590744,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 114,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 19,
+            "elapsed_s": 0.3462463500909507,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7305,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 383,
+            "elapsed_s": 2.9139303010888398,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": false,
+            "patches": 1,
+            "prompt_tokens": 2803,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 25,
+            "elapsed_s": 0.2594144940376282,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 172,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 142,
+            "elapsed_s": 1.0081191079225391,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 108,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.2908715980593115,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 154,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 470,
+            "elapsed_s": 3.0345096432138234,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 136,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 318,
+            "elapsed_s": 2.0889902121853083,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 139,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ]
+      },
+      "requests": [
+        {
+          "case": "C-1",
+          "elapsed_s": 1.775449741864577,
+          "end_to_end_tokens_per_s": 144.18881817017746,
+          "finish_reason": "length",
+          "first_payload_s": 0.16982009401544929,
+          "first_visible_text_s": 0.16982009401544929,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "cold",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5204
+          }
+        },
+        {
+          "case": "C-1",
+          "elapsed_s": 2.814858972793445,
+          "end_to_end_tokens_per_s": 90.94594168813634,
+          "finish_reason": "length",
+          "first_payload_s": 1.2135277269408107,
+          "first_visible_text_s": 1.2135277269408107,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5204
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.7127106918487698,
+          "end_to_end_tokens_per_s": 149.4706614598541,
+          "finish_reason": "length",
+          "first_payload_s": 0.111824861029163,
+          "first_visible_text_s": 0.111824861029163,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.7090434189885855,
+          "end_to_end_tokens_per_s": 149.79139626043042,
+          "finish_reason": "length",
+          "first_payload_s": 0.10926782712340355,
+          "first_visible_text_s": 0.10926782712340355,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.7098944811150432,
+          "end_to_end_tokens_per_s": 149.7168409088374,
+          "finish_reason": "length",
+          "first_payload_s": 0.10863143904134631,
+          "first_visible_text_s": 0.10863143904134631,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.7129086160566658,
+          "end_to_end_tokens_per_s": 149.45339033283904,
+          "finish_reason": "length",
+          "first_payload_s": 0.11105742701329291,
+          "first_visible_text_s": 0.11105742701329291,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 1.2377551679965109,
+          "end_to_end_tokens_per_s": 146.2324736587246,
+          "finish_reason": "stop",
+          "first_payload_s": 0.10760620306245983,
+          "first_visible_text_s": 0.10760620306245983,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 181,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5133
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 1.1692635000217706,
+          "end_to_end_tokens_per_s": 145.3906668572437,
+          "finish_reason": "stop",
+          "first_payload_s": 0.1086779129691422,
+          "first_visible_text_s": 0.1086779129691422,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 170,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5122
+          }
+        }
+      ],
+      "result": {
+        "accepted_fraction": null,
+        "elapsed_s": 188.40341662685387,
+        "format_quality_completed": 7,
+        "format_quality_passed": 5,
+        "median_first_visible_s": 0.11016262706834823,
+        "metrics_delta": {
+          "prefix_cache_hits_total": 29568.0,
+          "prefix_cache_queries_total": 39592.0,
+          "spec_decode_num_accepted_tokens_total": null,
+          "spec_decode_num_draft_tokens_total": null
+        },
+        "performance_completed": 8,
+        "prefix_hit_fraction": 0.7468175388967468,
+        "quality_completed": 7,
+        "quality_passed": 5,
+        "status": "complete",
+        "validation": {
+          "format": {
+            "completed": 11,
+            "passed": 5,
+            "status": "complete"
+          },
+          "original": {
+            "completed": 11,
+            "passed": 3,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    "reference": {
+      "measured": {
+        "aggregate_output_tokens_per_second": 136.7877014162875,
+        "completion_tokens": 1918,
+        "elapsed_seconds": 14.021728416671976,
+        "first_visible_mean_seconds": 0.16653059562668204,
+        "first_visible_median_seconds": 0.1665616654790938,
+        "requests": 8
+      },
+      "quality": {
+        "format_quality_record": [
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.20156555715948343,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 1880,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 176,
+            "elapsed_s": 1.6768770851194859,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3027,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.6021134390030056,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 6,
+            "elapsed_s": 0.13628472411073744,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 149,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 33,
+            "elapsed_s": 0.3336725328117609,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 153,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 93,
+            "elapsed_s": 0.7078741388395429,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 200,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.15142435184679925,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 224,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "quality_record": [
+          {
+            "completion_tokens": 18,
+            "elapsed_s": 1.3287745339330286,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 1830,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 176,
+            "elapsed_s": 1.7343960981816053,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 2777,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.6017828329931945,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 469,
+            "elapsed_s": 3.1751276159193367,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 99,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 41,
+            "elapsed_s": 0.3951818370260298,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 103,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.4368862570263445,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 150,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.15267673996277153,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 174,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_format_quality_record": [
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.449492971180007,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 225,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.6092900158837438,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.2023673818912357,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 166,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 29,
+            "elapsed_s": 0.3082776179071516,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 164,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.32776187104173005,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7355,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 170,
+            "elapsed_s": 1.620701947947964,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3039,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 25,
+            "elapsed_s": 0.25807691109366715,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 222,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 23,
+            "elapsed_s": 0.26852005789987743,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 158,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.431253028102219,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 204,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 15,
+            "elapsed_s": 0.20159590896219015,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 186,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.14369660196825862,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 189,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_quality_record": [
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.4374287019018084,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 175,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.6059513471554965,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 210,
+            "elapsed_s": 1.4693821070250124,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 116,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 161,
+            "elapsed_s": 1.1743664171081036,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 114,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.33267469285055995,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7305,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 383,
+            "elapsed_s": 3.002295842859894,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": false,
+            "patches": 1,
+            "prompt_tokens": 2803,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 25,
+            "elapsed_s": 0.2638283451087773,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 172,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 142,
+            "elapsed_s": 1.045745847048238,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 108,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.436000428861007,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 154,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 470,
+            "elapsed_s": 3.171166808810085,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 136,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 318,
+            "elapsed_s": 2.178676238982007,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 139,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ]
+      },
+      "requests": [
+        {
+          "case": "C-1",
+          "elapsed_s": 1.8642472580540925,
+          "end_to_end_tokens_per_s": 137.3208402984128,
+          "finish_reason": "length",
+          "first_payload_s": 0.16845999704673886,
+          "first_visible_text_s": 0.16845999704673886,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "cold",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5204
+          }
+        },
+        {
+          "case": "C-1",
+          "elapsed_s": 1.862485771998763,
+          "end_to_end_tokens_per_s": 137.45071444238127,
+          "finish_reason": "length",
+          "first_payload_s": 0.16731650405563414,
+          "first_visible_text_s": 0.16731650405563414,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5204
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.858010529074818,
+          "end_to_end_tokens_per_s": 137.78178110081714,
+          "finish_reason": "length",
+          "first_payload_s": 0.16558047197759151,
+          "first_visible_text_s": 0.16558047197759151,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.8589113007765263,
+          "end_to_end_tokens_per_s": 137.71501625336327,
+          "finish_reason": "length",
+          "first_payload_s": 0.1665293329861015,
+          "first_visible_text_s": 0.1665293329861015,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.8619681380223483,
+          "end_to_end_tokens_per_s": 137.48892624548625,
+          "finish_reason": "length",
+          "first_payload_s": 0.16614829818718135,
+          "first_visible_text_s": 0.16614829818718135,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.8617500851396471,
+          "end_to_end_tokens_per_s": 137.50502929655985,
+          "finish_reason": "length",
+          "first_payload_s": 0.16659399797208607,
+          "first_visible_text_s": 0.16659399797208607,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 1.2886295088101178,
+          "end_to_end_tokens_per_s": 131.9231003463307,
+          "finish_reason": "stop",
+          "first_payload_s": 0.16666827094741166,
+          "first_visible_text_s": 0.16666827094741166,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 170,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5122
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 1.5657258247956634,
+          "end_to_end_tokens_per_s": 135.40046197275137,
+          "finish_reason": "stop",
+          "first_payload_s": 0.16494789184071124,
+          "first_visible_text_s": 0.16494789184071124,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 212,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5164
+          }
+        }
+      ],
+      "result": {
+        "accepted_fraction": null,
+        "elapsed_s": 217.82066871901043,
+        "format_quality_completed": 7,
+        "format_quality_passed": 5,
+        "median_first_visible_s": 0.1665616654790938,
+        "metrics_delta": {
+          "prefix_cache_hits_total": 0.0,
+          "prefix_cache_queries_total": 0.0,
+          "spec_decode_num_accepted_tokens_total": null,
+          "spec_decode_num_draft_tokens_total": null
+        },
+        "performance_completed": 8,
+        "prefix_hit_fraction": null,
+        "quality_completed": 7,
+        "quality_passed": 5,
+        "status": "complete",
+        "validation": {
+          "format": {
+            "completed": 11,
+            "passed": 5,
+            "status": "complete"
+          },
+          "original": {
+            "completed": 11,
+            "passed": 3,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    "reference_bf16": {
+      "measured": {
+        "aggregate_output_tokens_per_second": 142.48206262816814,
+        "completion_tokens": 2003,
+        "elapsed_seconds": 14.057909908471629,
+        "first_visible_mean_seconds": 0.19087800872512162,
+        "first_visible_median_seconds": 0.19084942748304456,
+        "requests": 8
+      },
+      "quality": {
+        "format_quality_record": [
+          {
+            "completion_tokens": 15,
+            "elapsed_s": 0.1917333691380918,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 1880,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 176,
+            "elapsed_s": 1.6229545420501381,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3067,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.5787481879815459,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 6,
+            "elapsed_s": 0.13421327504329383,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 149,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 21,
+            "elapsed_s": 0.2492705259937793,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 153,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 85,
+            "elapsed_s": 0.6310312589630485,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 200,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.1434485788922757,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 224,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "quality_record": [
+          {
+            "completion_tokens": 18,
+            "elapsed_s": 1.0988236251287162,
+            "family": "contexte",
+            "id": "T-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 1830,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 176,
+            "elapsed_s": 1.6754159049596637,
+            "family": "agent",
+            "id": "T-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 2777,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 62,
+            "elapsed_s": 0.5797203159891069,
+            "family": "outils",
+            "id": "T-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 332,
+            "elapsed_s": 2.1756287650205195,
+            "family": "raisonnement",
+            "id": "T-raison",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 99,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 182,
+            "elapsed_s": 1.2526771579869092,
+            "family": "code_sql",
+            "id": "T-sql",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 103,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.283279937924817,
+            "family": "generation_tests",
+            "id": "T-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 150,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 12,
+            "elapsed_s": 0.18292873608879745,
+            "family": "code_python",
+            "id": "T-python-timer",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 174,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_format_quality_record": [
+          {
+            "completion_tokens": 114,
+            "elapsed_s": 0.8168433879036456,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 225,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.5833546831272542,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 736,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.19666714989580214,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 166,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 29,
+            "elapsed_s": 0.29943702393211424,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 164,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.36466993601061404,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7355,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 170,
+            "elapsed_s": 1.5790571530815214,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 3079,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 18,
+            "elapsed_s": 0.2103789399843663,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 222,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 23,
+            "elapsed_s": 0.2615657129790634,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 158,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 100,
+            "elapsed_s": 0.7180660990998149,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 204,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 15,
+            "elapsed_s": 0.1938090578187257,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 186,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 7,
+            "elapsed_s": 0.14395441696979105,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 189,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ],
+        "validation_quality_record": [
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.2823717929422855,
+            "family": "code_python",
+            "id": "V-python-arrondi",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 175,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 63,
+            "elapsed_s": 0.58734221290797,
+            "family": "outils",
+            "id": "V-outils",
+            "model_calls": 2,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 636,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 1,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 239,
+            "elapsed_s": 1.5868659210391343,
+            "family": "raisonnement",
+            "id": "V-raison-acquisition",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 116,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 194,
+            "elapsed_s": 1.327973843086511,
+            "family": "code_sql",
+            "id": "V-sql-ecarts",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 114,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 16,
+            "elapsed_s": 0.3656408388633281,
+            "family": "contexte",
+            "id": "V-contexte",
+            "model_calls": 1,
+            "ok": true,
+            "patches": 0,
+            "prompt_tokens": 7305,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 177,
+            "elapsed_s": 1.6205401469487697,
+            "family": "agent",
+            "id": "V-agent",
+            "model_calls": 5,
+            "ok": true,
+            "patches": 1,
+            "prompt_tokens": 2803,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 6,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 19,
+            "elapsed_s": 0.21349511691369116,
+            "family": "code_python",
+            "id": "V-python-recouvrement",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 172,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 147,
+            "elapsed_s": 1.0326892661396414,
+            "family": "code_sql",
+            "id": "V-sql-dernier",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 108,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 512,
+            "elapsed_s": 3.28042682306841,
+            "family": "generation_tests",
+            "id": "V-tests",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 154,
+            "repeat": 0,
+            "status": "token_limit",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 392,
+            "elapsed_s": 2.543601352022961,
+            "family": "raisonnement",
+            "id": "V-raison-fraction",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 136,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          },
+          {
+            "completion_tokens": 293,
+            "elapsed_s": 1.9255042760632932,
+            "family": "raisonnement",
+            "id": "V-raison-plan",
+            "model_calls": 1,
+            "ok": false,
+            "patches": 0,
+            "prompt_tokens": 139,
+            "repeat": 0,
+            "status": "finished",
+            "tool_calls": 0,
+            "tool_errors": 0
+          }
+        ]
+      },
+      "requests": [
+        {
+          "case": "C-1",
+          "elapsed_s": 1.7779919269960374,
+          "end_to_end_tokens_per_s": 142.29535925253043,
+          "finish_reason": "stop",
+          "first_payload_s": 0.19379516900517046,
+          "first_visible_text_s": 0.19379516900517046,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "cold",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 253,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-1",
+          "elapsed_s": 1.7944999248720706,
+          "end_to_end_tokens_per_s": 142.65812801204223,
+          "finish_reason": "length",
+          "first_payload_s": 0.19204812892712653,
+          "first_visible_text_s": 0.19204812892712653,
+          "input_sha256": "24c655c9494185fffdc2e085b12d253951f7ef63ac0a718cd785d3ee7b7df375",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4948,
+            "total_tokens": 5204
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.793399134883657,
+          "end_to_end_tokens_per_s": 142.74569169824397,
+          "finish_reason": "length",
+          "first_payload_s": 0.1914668339304626,
+          "first_visible_text_s": 0.1914668339304626,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-2",
+          "elapsed_s": 1.7925630458630621,
+          "end_to_end_tokens_per_s": 142.81227128429623,
+          "finish_reason": "length",
+          "first_payload_s": 0.19143783999606967,
+          "first_visible_text_s": 0.19143783999606967,
+          "input_sha256": "e1eac19323e7d147d48c9ce3ce9055e93aae161275fe95d1b07f460b62479062",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4951,
+            "total_tokens": 5207
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.7920783588197082,
+          "end_to_end_tokens_per_s": 142.8508964131489,
+          "finish_reason": "length",
+          "first_payload_s": 0.19026101497001946,
+          "first_visible_text_s": 0.19026101497001946,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-3",
+          "elapsed_s": 1.7901616180315614,
+          "end_to_end_tokens_per_s": 143.0038480444544,
+          "finish_reason": "length",
+          "first_payload_s": 0.18945868406444788,
+          "first_visible_text_s": 0.18945868406444788,
+          "input_sha256": "965cd021b7feb44cebbc44467be8156bccd941626334968e69945bf5016eaad4",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4945,
+            "total_tokens": 5201
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 1.52799366787076,
+          "end_to_end_tokens_per_s": 140.0529364092237,
+          "finish_reason": "stop",
+          "first_payload_s": 0.19004619494080544,
+          "first_visible_text_s": 0.19004619494080544,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "shared_new_suffix",
+          "repeat": 1,
+          "usage": {
+            "completion_tokens": 214,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5166
+          }
+        },
+        {
+          "case": "C-4",
+          "elapsed_s": 1.7892222311347723,
+          "end_to_end_tokens_per_s": 143.07892867932787,
+          "finish_reason": "length",
+          "first_payload_s": 0.1885102039668709,
+          "first_visible_text_s": 0.1885102039668709,
+          "input_sha256": "15fbe3528c7ff0d4c97f8adacaa0c19c94a58e95c82be7501a52383489a10b6a",
+          "prefix_exposure": "identical_repeat",
+          "repeat": 2,
+          "usage": {
+            "completion_tokens": 256,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            },
+            "prompt_tokens": 4952,
+            "total_tokens": 5208
+          }
+        }
+      ],
+      "result": {
+        "accepted_fraction": null,
+        "elapsed_s": 142.59260482201353,
+        "format_quality_completed": 7,
+        "format_quality_passed": 4,
+        "median_first_visible_s": 0.19084942748304456,
+        "metrics_delta": {
+          "prefix_cache_hits_total": 0.0,
+          "prefix_cache_queries_total": 0.0,
+          "spec_decode_num_accepted_tokens_total": null,
+          "spec_decode_num_draft_tokens_total": null
+        },
+        "performance_completed": 8,
+        "prefix_hit_fraction": null,
+        "quality_completed": 7,
+        "quality_passed": 4,
+        "status": "complete",
+        "validation": {
+          "format": {
+            "completed": 11,
+            "passed": 5,
+            "status": "complete"
+          },
+          "original": {
+            "completed": 11,
+            "passed": 3,
+            "status": "complete"
+          }
+        }
+      }
+    }
+  },
+  "schema": "qwen4-public-benchmark/1",
+  "source_log_sha256": "50bc5271d1be7156c32d4979bdab2020fbc4bfd8909fc4f32a48b1c715c8e98b"
+}
