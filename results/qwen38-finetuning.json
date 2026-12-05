@@ -1,0 +1,75 @@
+{
+  "model_family": "Qwen3.8-27B",
+  "experiment": "Historical fine-tuning and task evaluations, November 2026",
+  "dev24": {
+    "test_date": "2026-11-06",
+    "checkpoint": "Abliterated NVFP4-v2 base, with and without the V11 Python LoRA",
+    "unique_problems": 24,
+    "completions_per_problem": 1,
+    "temperature": 0,
+    "max_new_tokens": 16384,
+    "grader": "Local execution against hidden tests",
+    "arms": {
+      "base": {
+        "tasks_passed": 12,
+        "tasks_total": 24,
+        "truncated_count": 3
+      },
+      "v11": {
+        "tasks_passed": 13,
+        "tasks_total": 24,
+        "truncated_count": 1
+      }
+    },
+    "paired_outcomes": {
+      "passed_only_with_v11": 4,
+      "passed_only_without_v11": 3
+    },
+    "sampling_note": "A fixed development set of public coding problems. Exposure during pretraining is unknown."
+  },
+  "later_checkpoint": {
+    "optimizer_steps": 1464,
+    "retained_training_runs": 20,
+    "distinct_training_problem_ids": 1436,
+    "problem_origins": {
+      "locally_authored": 425,
+      "user_supplied": 30,
+      "historic_public": 981
+    },
+    "supervised_action_rows": 5829
+  },
+  "swe_bench_pro": {
+    "paired_cases": 1,
+    "task": "One preselected Ansible issue",
+    "results": {
+      "abliterated_nvfp4_with_1464_step_adapter": {
+        "resolved": true,
+        "tests_passed": 30,
+        "attempt_seconds_excluding_model_startup": 1171.03
+      },
+      "official_bf16": {
+        "resolved": true,
+        "tests_passed": 30,
+        "attempt_seconds_excluding_model_startup": 989.31
+      }
+    },
+    "agent_note": "A guard stopped the candidate run. The grader evaluated its saved patch. The official model submitted its patch.",
+    "agent_environment": {
+      "official_protocol_equivalent": false,
+      "network_policy": "IP connections blocked, including loopback. Unix sockets allowed.",
+      "background_process_policy": "Task processes stopped after each command.",
+      "official_grading_tests_unchanged": true
+    }
+  },
+  "hle_text_mcq": {
+    "checkpoint_optimizer_steps": 1464,
+    "selected": 24,
+    "attempted": 6,
+    "correct": 2,
+    "incorrect": 2,
+    "no_final_answer": 1,
+    "interrupted": 1,
+    "not_started": 18,
+    "full_benchmark_score": null
+  }
+}

@@ -48,6 +48,12 @@ python3 -B reproduce_dflash_pair.py
 
 The first pilot used prompts too short to fill a cache block. The long-prefix run finished five setups before a logging bug stopped the DFlash2 head download. Both setups completed in the corrected BF16 run. There's also a separate Tencent DSpine bridge with CPU tests. Its throughput on the actual Qwen4 and Tencent weights hasn't been measured. [Tencent bridge notes](./speculation_qwen4/PONT_TENCENT.md)
 
+## Earlier Qwen3.8 fine-tuning
+
+![Qwen3.8-27B coding results on 24 development problems, 12 solved by the base and 13 with V11.](./assets/qwen38-finetuning.png)
+
+On a separate 24-problem coding set, the abliterated Qwen3.8-27B base solved 12 problems. Adding the V11 Python LoRA brought that to 13, with four problems gained and three lost. A later adapter reached 1,464 training steps. [Qwen3.8 figure and evaluations](./results/QWEN38_FINETUNING.md) · [Aggregate counts](./results/qwen38-finetuning.json)
+
 ## Credits and licenses
 
 Qwen built the model and miaomiao1233 published the FP8 variant used here. vLLM served it, RadixArk provided the DFlash2 head, and tonyd2wild wrote the integration patch. The target checkpoint and the vLLM patch each declare Apache-2.0. The pinned RadixArk head card lists no license. The original code is under [Apache 2.0](./LICENSE); the original documentation, figures and benchmark data are under [CC BY 4.0](./LICENSE-DATA), with attribution to StephaneSGL. See [LICENSES.md](./LICENSES.md) for scope and [CITATION.cff](./CITATION.cff) for the suggested citation. To cite a result, give the setup, its baseline, the target revision and the command hash from the protocol. [Qwen FP8](https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8) · [Target license](./licenses/Qwen4-model-LICENSE.txt) · [Patch attribution](./speculation_qwen4/qwen4_dflash2_taps.diff) · [Patch license](./speculation_qwen4/LICENSE-APACHE-2.0.txt) · [Pinned RadixArk card](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/blob/cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7/README.md)

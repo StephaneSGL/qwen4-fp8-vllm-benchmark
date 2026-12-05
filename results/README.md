@@ -29,3 +29,7 @@ Both setups used the same target FP8 weights, prompts, BF16 KV cache and request
 Across eight requests, throughput rose by 59.25%. The median wait for the first text grew by 3.33 ms. The responses in each pair differed in wording. Four of eight responses hit the 256-token cap in each setup. Both scored 4/7 on tuning, 3/11 on validation with the original prompt and 5/11 on validation with the format instruction. Matching scores here leave room for differences on other tasks. [BF16 measurements](./dflash2-pair.json)
 
 The initial pilot's prompts were too short to fill a cache block. The long-prefix run finished five setups before a logging bug stopped the DFlash2 head download. A third run completed the corrected BF16 pair. [Initial pilot](./pilot-initial.json) · [Long-prefix run](./long-prefix.json) · [BF16 pair](./dflash2-pair.json)
+
+## Earlier Qwen3.8 evaluations
+
+In November, we compared an abliterated Qwen3.8-27B base with its V11 Python adapter on 24 coding problems. The base solved 12 and V11 solved 13. A separate report covers those paired outcomes and the later 1,464-step adapter's SWE-bench Pro and HLE pilots. [Qwen3.8 figure and evaluations](./QWEN38_FINETUNING.md) · [Aggregate counts](./qwen38-finetuning.json)
