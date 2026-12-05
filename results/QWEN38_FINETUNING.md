@@ -16,7 +16,7 @@ Training continued after V11. The later adapter reached 1,464 optimizer steps ac
 
 **Humanity's Last Exam.** We selected 24 text-only multiple-choice questions for the later adapter. It started six before time ran out. Two answers were correct, two were wrong, one had no final answer and one was interrupted. Eighteen questions went untouched. The full benchmark score is unknown.
 
-The December Qwen4 runs in this repository measure inference speed on a different model. The November figures here come from the archived Qwen3.8 evaluations. [Aggregate counts](./qwen38-finetuning.json) · [Qwen4 inference results](./README.md)
+The December Qwen4 runs in this repository measure inference speed on a different model. The November figures here come from the archived Qwen3.8 evaluations. The historical prompts, raw outputs and adapter weights are not included, so these aggregates alone do not allow independent reproduction of the Qwen3.8 comparison. [Aggregate counts](./qwen38-finetuning.json) · [Qwen4 inference results](./README.md)
 
 To redraw the figure from a checkout with Python and Matplotlib installed, run the following command from the repository root.
 
