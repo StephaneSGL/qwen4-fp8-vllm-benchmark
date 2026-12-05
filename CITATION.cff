@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite it using the metadata below."
+type: software
+title: "Qwen4 FP8 inference benchmark on RTX PRO 6000"
+authors:
+  - alias: "StephaneSGL"
+    website: "https://github.com/StephaneSGL"
+repository-code: "https://github.com/StephaneSGL/qwen4-fp8-vllm-benchmark"
+url: "https://github.com/StephaneSGL/qwen4-fp8-vllm-benchmark"

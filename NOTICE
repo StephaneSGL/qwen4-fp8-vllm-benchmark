@@ -1,0 +1,20 @@
+Qwen4 FP8 inference benchmark on RTX PRO 6000
+Copyright 2026 StephaneSGL for the original benchmark contributions.
+https://github.com/StephaneSGL/qwen4-fp8-vllm-benchmark
+
+This project includes original benchmark code and an evaluation protocol
+published by StephaneSGL. CITATION.cff contains the preferred citation.
+
+Third-party material:
+
+The file speculation_qwen4/qwen4_dflash2_taps.diff is a DFlash2 integration
+patch published by tonyd2wild. The patch states that the vLLM files it
+modifies are copyright the contributors to the vLLM project and that the
+patch is offered under the Apache License, Version 2.0. Its header and
+the corresponding license in speculation_qwen4/LICENSE-APACHE-2.0.txt
+are retained. Source:
+https://github.com/tonyd2wild/Qwen4-35B-A3B-RTX3090/blob/f096eabd229052461170fb5c08299ec042713146/patches/qwen4_dflash2_taps.diff
+
+The benchmark uses third-party models from Qwen, miaomiao1233 and RadixArk.
+Their weights are not included. Their own license terms apply; see the
+project README and licenses/Qwen4-model-LICENSE.txt for details.
