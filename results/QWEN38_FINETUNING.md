@@ -2,7 +2,7 @@
 
 On November 6, 2026, we gave an abliterated Qwen3.8-27B NVFP4-v2 checkpoint 24 coding problems, then gave the same problems to the same checkpoint with our V11 Python LoRA. The base solved 12. V11 solved 13.
 
-![On 24 coding problems the base solved 12 and V11 solved 13. Four passed only with V11 and three passed only with the base.](../assets/qwen38-finetuning.png)
+[![On 24 coding problems the base solved 12 and V11 solved 13. Four passed only with V11 and three passed only with the base.](../assets/qwen38-finetuning.png)](../assets/qwen38-finetuning.png)
 
 Each model got one attempt per problem, with the same prompt, temperature 0, a 16,384-token output cap and no agent. We ran each answer against hidden tests. Three base responses reached the cap, compared with one for V11.
 

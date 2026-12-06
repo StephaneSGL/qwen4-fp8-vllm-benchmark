@@ -1,4 +1,4 @@
-"""Vérifie le pilote sur un serveur de boucle locale qui rejoue les trajectoires du kit."""
+"""Check the driver on a loopback server that replays the kit trajectories."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -28,7 +28,7 @@ class Serveur(BaseHTTPRequestHandler):
         ref = self.server.reference
         for i, resultat in enumerate(outils):
             if resultat["tool_call_id"] != str(i) or json.loads(resultat["content"]) != ref["actions"][i]["retour"]:
-                self.send_error(400, "Retour d'outil incorrect")
+                self.send_error(400, "Incorrect tool response")
                 return
         delta = {}
         if self.server.cas == "sans_actions":
@@ -71,7 +71,7 @@ class Serveur(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--kit", type=Path, default=Path("missions"))
+    parser.add_argument("--kit", type=Path, default=Path("missions"), help="Directory containing the extracted kit")
     kit = parser.parse_args().kit.resolve()
     script = Path(__file__).with_name("pilote.py")
     with ThreadingHTTPServer(("127.0.0.1", 0), Serveur) as srv:

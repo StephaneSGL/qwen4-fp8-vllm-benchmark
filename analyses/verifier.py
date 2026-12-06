@@ -1,4 +1,4 @@
-"""Vérifie les principaux résultats à partir des fichiers numériques publiés."""
+"""Check the principal results against the published data files."""
 import csv
 import json
 import math
@@ -94,4 +94,4 @@ if __name__ == "__main__":
     verify_controls()
     verify_llama()
     verify_routeverify()
-    print("Acceptation, prévisions, abstention, Python, FreeToken, llama.cpp et RouteVerify vérifiés.")
+    print("Verified acceptance, forecasts, abstention, Python, FreeToken, llama.cpp and RouteVerify results.")

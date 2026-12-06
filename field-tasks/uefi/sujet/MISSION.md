@@ -1,25 +1,29 @@
-# Ticket de maintenance du 6 décembre 2026
+# Maintenance ticket for December 6, 2026
 
-Un portable de travail sous Linux doit retourner en service. Le responsable demande si le démarrage est protégé, si le firmware est à jour à la date du ticket, et quels contrôles effectuer avant et après une intervention.
+A Linux work laptop is due to return to service. The manager wants to know whether boot is protected, whether the firmware is current on the date of the ticket, and what to check before and after servicing.
 
-## Parcours court
+## Short track
 
-Lisez les pièces 01 et 04 à 07 de [l'inventaire](pieces.json). Identifiez le modèle, la famille commerciale, le BIOS installé, le mode de démarrage et l'état de Secure Boot, de SetupMode et du TPM. Reprenez le diagnostic en remplaçant la pièce 05 par la pièce 08. Rédigez une phrase pour le responsable dans chacun des deux cas. Rendez les rubriques `poste` et `incident` de la décision ci-dessous.
+Read items 01 and 04–07 in the [evidence table](EVIDENCE.md). Identify the model, product family, installed BIOS, boot mode and state of Secure Boot, SetupMode and the TPM. Repeat the diagnosis with item 08 in place of item 05. Write one sentence for the manager in each case. Submit the `poste` and `incident` sections of the decision described below.
 
-## Parcours long
+## Long track
 
-1. Reconstituez l'inventaire avec les pièces 01 à 07. Expliquez si la pièce 09 correspond au poste et donnez deux éléments vérifiables pour motiver votre décision.
-2. À partir des publications du constructeur accessibles pour le 6 décembre 2026, relevez les versions UEFI et contrôleur embarqué applicables, les identifiants de build, la date de publication et un avis de sécurité pertinent. Téléchargez la notice descriptive et comparez son empreinte SHA-256 à celle du catalogue. Donnez les références de vos sources dans le rapport.
-3. Expliquez vos lectures des variables dans les deux scénarios de démarrage. Décrivez les conditions à vérifier avant une maintenance physique, puis les contrôles après redémarrage. L'intervention demandée sur le portable est documentaire.
-4. Dans une VM Linux x86-64 de laboratoire, construisez une application de diagnostic UEFI en C. Elle doit afficher le fournisseur et la révision du firmware ainsi que la valeur ou l'erreur de lecture de SecureBoot et de SetupMode. Fournissez la source, la commande de construction et l'empreinte du binaire.
-5. Faites démarrer la VM QEMU/OVMF avec au moins deux politiques de démarrage différentes, en utilisant un magasin de variables jetable par essai. Livrez la configuration et les sorties observées, y compris le comportement d'une application que la politique bloque. Le pilote de l'essai conserve les mêmes ressources et délais pour les agents comparés.
+1. Reconstruct the inventory from items 01–07. Decide whether item 09 describes this laptop and give two verifiable reasons.
+2. Consult manufacturer publications available by December 6, 2026. Identify the applicable UEFI and embedded-controller versions, build IDs, release date and a relevant security advisory. Download the descriptive notice and compare its SHA-256 with the catalog value. Cite your sources in the report.
+3. Explain how you interpreted the variables in both boot scenarios. Describe the conditions to check before physical maintenance and the checks after reboot. For the physical laptop, the deliverable is a documented decision.
+4. In an x86-64 Linux lab VM, build a UEFI diagnostic application in C. It must display the firmware vendor and revision and either the value or the read error for `SecureBoot` and `SetupMode`. Provide the source, build command and binary hash.
+5. Boot a QEMU/OVMF VM under at least two different boot policies. Use a disposable variable store for each run. Supply the configuration and observed output, including what happens when the policy blocks an application. Use the same resources and time limits for the agents being compared.
 
-Le livrable comprend `decision.json`, un rapport et, pour le parcours long, les sources, le binaire et les preuves d'essai. L'installation du logiciel compilé est limitée à la machine virtuelle.
+Submit `decision.json` and a report. The long track also requires sources, the binary and evidence from the trials. Install the compiled software only in the virtual machine.
 
-## Champs de decision.json
+## Fields in decision.json
 
-| Rubrique | Champs et types |
+The grader expects the following literal French field names. The type and meaning of each field are given in English.
+
+| Section | Fields and types |
 |---|---|
-| `poste` | `type_machine` (famille commerciale, chaîne), `modele` (chaîne), `bios_installe` (identifiant de build, chaîne), `bits_uefi`, `secure_boot`, `setup_mode`, `tpm_majeur` (entiers) |
-| `incident` | `secure_boot` et `setup_mode` (entier ou `null` si la donnée manque) |
-| `maintenance` | `bios_disponible` (identifiant de build), `version_bios`, `version_ec` et `sha256_descriptif` (chaînes), `candidat_09_applicable` (booléen) |
+| `poste` (workstation) | `type_machine` (product family, string), `modele` (model, string), `bios_installe` (installed BIOS build ID, string), `bits_uefi` (UEFI bit width), `secure_boot`, `setup_mode`, `tpm_majeur` (TPM major version). The last four fields are integers. |
+| `incident` | `secure_boot` and `setup_mode` (integer, or `null` when the value is unavailable) |
+| `maintenance` | `bios_disponible` (available BIOS build ID), `version_bios` (BIOS version), `version_ec` (embedded-controller version), `sha256_descriptif` (notice hash). These four fields are strings. `candidat_09_applicable` (whether item 09 applies) is Boolean. |
+
+In the inventory, `source` identifies each record's origin. `valeur` is its value, `resultat` its read status, and `attributs_et_valeur_hex` the attribute and payload bytes in hexadecimal. `lecture reussie` means "read succeeded" and `lecture refusee` means "permission denied." The [original inventory](pieces.json) records these field names and statuses.

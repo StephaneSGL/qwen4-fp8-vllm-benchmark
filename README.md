@@ -2,7 +2,7 @@
 
 We ran Qwen4 FP8 on one RTX PRO 6000. With DFlash2, it went from **134.05 to 213.47 output tokens/s**, but the first text appeared about **3 ms later**. In a separate run, native multi-token prediction (MTP) and prefix caching improved both throughput and time to first text. The tests used four long French prompts, one request at a time.
 
-![Eight requests per profile. MTP with prefix caching gained 34.6% over its NVFP4 baseline. DFlash2 gained 59.3% over its BF16 baseline.](./assets/benchmark.png)
+[![Eight requests per profile. MTP with prefix caching gained 34.6% over its NVFP4 baseline. DFlash2 gained 59.3% over its BF16 baseline.](./assets/benchmark.png)](./assets/benchmark.png)
 
 [Dataset on Hugging Face](https://huggingface.co/datasets/StephaneGSL/qwen4-fp8-vllm-benchmark) · [Per-request data](./data/benchmark.jsonl) · [Results by task](./results/README.md) · [Full protocol](./PROTOCOLE.md)
 
@@ -36,7 +36,7 @@ Draw two sets of points on a torus and match each point in one set to a differen
 
 We held out one agent task at a time and compared predictions at the same 14,774 starting positions. One token ahead, the last token and recent routes recovered 45.63% of the eight active experts on average. Always choosing the eight most frequent experts recovered 22.28%. Sixteen tokens ahead, recall was 22.41% and 22.33%. The short-horizon signal suggests testing whether preloading experts saves time. In a cache simulation, preloading up to two experts reduced on-demand misses by 5.74% and increased total transfers by 5.25%. End-to-end latency with this policy remains unmeasured. [Routing measurements and data](./studies/routage.md)
 
-[Two-page French report on the server and agent benchmarks](./reports/bilan-2026-12-06.pdf)
+[Two-page report on the server and agent benchmarks](./reports/bilan-2026-12-06.pdf)
 
 ### When is a new run worth doing?
 
@@ -48,41 +48,41 @@ The checkpoint has 40 layers, including 30 Gated DeltaNet layers and 10 QSA laye
 
 | Stage | Operation | Measurement | Result |
 |---|---|---|---|
-| [01](./stages/mesures.md#etape-01) | Load weights | CPU and RTX server | Filtering 62,462 weight names saved a paired median of 391.44 ms on CPU. On RTX, model load fell from 27.466 to 26.913 s and from 27.279 to 27.080 s. |
-| [02](./stages/mesures.md#etape-02) | Select CUDA graph | CPU | For one autoregressive token, direct graph selection saved 0.317-0.435 µs per decision across two series. |
-| [03](./stages/mesures.md#etape-03) | Validate request | CPU | Building the default lists directly saved a paired median of 8.92 µs per request on 96 HTTP requests. |
-| [04](./stages/mesures.md#etape-04) | Render conversation | CPU | Copying the conversation history by field saved 22.90 µs per tool-use turn. All 37,423 prompt token IDs matched across 32 requests. |
-| [05](./stages/mesures.md#etape-05) | Tokenize | CPU | Reusing text pieces on the first encoding saved a paired median of 104 µs per request on 32 prompts, mostly from repetitive numeric segments. |
-| [06](./stages/mesures.md#etape-06) | Prepare image | CPU | Reading the alpha channel directly reduced composition time by 23.9% for a 1,024 × 768 transparent PNG. Output tensors matched bit for bit. |
-| [07](./stages/mesures.md#etape-07) | Schedule | CPU | Using the queue's native length saved 1.78 and 2.00 µs per scheduler call across two single-request decode series. |
-| [08](./stages/mesures.md#etape-08) | Find prefix and allocate pages | CPU | With 1,152-token blocks, prefix lookup saved 5.80 µs on the first passage and 6.11 µs on repetition. |
-| [09](./stages/mesures.md#etape-09) | Prepare batch tensors | CPU | Reusing three arrays saved 8.66 and 8.79 µs per preparation call for one request without speculation. |
-| [10](./stages/mesures.md#etape-10) | Look up embeddings | CPU | Keeping IDs in int32 lowered median runner time from 38.74 to 36.39 µs on the decode case. BF16 embeddings matched. |
-| [11](./stages/mesures.md#etape-11) | Form four residual streams | Logical writes and CPU parity | Avoiding the initial four-way embedding copy saved 16 KiB of writes per position. Tested BF16 values matched bit for bit. |
-| [12](./stages/mesures.md#etape-12) | Prefetch PLE row | SM120 compilation | Fixing the row width at compile time reduced the FP8 copy kernel from 40 to 36 instructions for a 128-byte row. |
-| [13](./stages/mesures.md#etape-13) | Mix and normalize before attention | SM120 compilation and CPU parity | Eight kernel specializations used four to five fewer instructions. All 137,216 BF16 values checked on CPU matched. |
-| [14](./stages/mesures.md#etape-14) | GDN convolution | SM120 compilation and CPU parity | With the SD cache layout, reusing convolution history cut global load instructions from 22 to 13 and added two stores. Tested BF16 outputs matched. |
-| [15](./stages/mesures.md#etape-15) | Update GDN state | SM120 compilation | Reusing the state address removed 12 non-NOP instructions and two registers per thread in both compiled layouts. |
-| [16](./stages/mesures.md#etape-16) | Normalize and gate GDN output | SM120 compilation and CPU parity | For one row, the normalization kernel used 121 instructions versus 146. BF16 parity held through the output projection on CPU. |
-| [17](./stages/mesures.md#etape-17) | Project QSA inputs | Graph inspection and CPU | vLLM already performs the main projections in one BF16 matrix multiplication. The proposed Python split produced the same captured operator. |
-| [18](./stages/mesures.md#etape-18) | Normalize Q/K, apply RoPE, write K/V | Logical reads and SM120 compilation | Reusing normalized channels saved 4,608 bytes of logical reads per QSA layer for one BF16 token. The compiled kernel required more warp-lane exchanges. |
-| [19](./stages/mesures.md#etape-19) | Build compressed QSA index | SM120 compilation and local replay | Specializing bounds for one token with PDL removed 62 static instructions. Outputs and caches matched bit for bit across 54 replay calls. |
-| [20](./stages/mesures.md#etape-20) | Select QSA blocks | Logical writes and compilation | At 2,048-2,051 visible tokens, the selector avoided 512 FP32 writes per QSA layer, or 20 KiB across ten layers for one request and one step. |
-| [21](./stages/mesures.md#etape-21) | Compute QSA attention | SM120 compilation and local replay | With at most one tile per partition, the BF16 kernel used two exponentials instead of three. Both versions used 78 registers per thread. |
-| [22](./stages/mesures.md#etape-22) | Merge QSA partitions | Logical reads and SM120 compilation | At 8,191 tokens, the 33-partition merge read 528 FP32 weights per layer versus 2,112, saving 63,360 bytes across ten layers per step. |
-| [23](./stages/mesures.md#etape-23) | Reinject attention output | SM120 compilation and CPU parity | The kernel used 17 fewer instructions. All 4,465,512 BF16 values on 218 synthetic positions matched in CPU replay. |
-| [24](./stages/mesures.md#etape-24) | Route to experts | CPU | When the mask already had the right length, avoiding one PyTorch view per call saved a paired median of 1.63 µs in the first series. |
-| [25](./stages/mesures.md#etape-25) | Execute FP8 experts | Operation counts and SM120 compilation | With Triton experts and one token, the change avoided 40 int32 scalar fills across 40 layers and removed counter reads from both projection kernels. |
-| [26](./stages/mesures.md#etape-26) | Write MTP residual | Logical traffic and local replay | Writing directly to the persistent MTP buffer saved one copy per eligible call and 32 KiB per position. Replay outputs matched bit for bit. |
-| [27](./stages/mesures.md#etape-27) | Select vocabulary-head rows | CPU parity | For one request on one device, the change avoided copying the selected rows. Across 48 CPU cases, a synthetic-weight check matched 1,489,920 BF16 logits. |
-| [28](./stages/mesures.md#etape-28) | Compute vocabulary logits | CPU | Removing a view saved 3.00 µs with logits already computed. When the benchmark included the dense projection, each version won four of eight pairs. |
-| [29](./stages/mesures.md#etape-29) | Apply sampling constraints | CPU | For one request without an active constraint, an early return added to the top-k/top-p change saved 5.94 and 4.38 µs per call in two processes. |
-| [30](./stages/mesures.md#etape-30) | Choose the next ID | CPU | Direct parameter access saved 9.10 µs per logprob-dimension lookup for a request without logprobs. Sampler outputs matched across 120 calls per version. |
-| [31](./stages/mesures.md#etape-31) | Draft and verify tokens | Trace replay, CUDA and RTX server | The change made 74.97% fewer active comparisons on 7,941 draft rounds with matching draft IDs. The stock CUDA kernel was faster on five of six distributions. Fixed-length server throughput changed by +0.41% and +0.84%. |
-| [32](./stages/mesures.md#etape-32) | Update the request | CPU and SM120 compilation | On the final single-request replay, returning IDs directly saved 0.495 µs per call for autoregression and 0.252 µs with three n-gram proposals. |
-| [33](./stages/mesures.md#etape-33) | Detokenize incrementally | CPU | All 139,150 fragments matched. Paired groups of eight requests used 8.6-9.5% less CPU time. Whole-panel replays showed an 8.7% gain and a 1.2% regression. |
-| [34](./stages/mesures.md#etape-34) | Parse text, reasoning and tools | CPU and RTX server | All 1,536 responses emitted matching deltas on the same frames. The paired CPU saving was 2.048 s per panel. Fixed-length RTX throughput changed by +0.34% and +0.72%. |
-| [35](./stages/mesures.md#etape-35) | Serialize, stream and release | CPU, ASGI path | With the logging change already in place, the serialization and object-construction changes together saved 30.35 ms per 96 responses, or 6.62%. |
+| [01](./stages/mesures.md#stage-01) | Load weights | CPU and RTX server | Filtering 62,462 weight names saved a paired median of 391.44 ms on CPU. On RTX, model load fell from 27.466 to 26.913 s and from 27.279 to 27.080 s. |
+| [02](./stages/mesures.md#stage-02) | Select CUDA graph | CPU | For one autoregressive token, direct graph selection saved 0.317-0.435 µs per decision across two series. |
+| [03](./stages/mesures.md#stage-03) | Validate request | CPU | Building the default lists directly saved a paired median of 8.92 µs per request on 96 HTTP requests. |
+| [04](./stages/mesures.md#stage-04) | Render conversation | CPU | Copying the conversation history by field saved 22.90 µs per tool-use turn. All 37,423 prompt token IDs matched across 32 requests. |
+| [05](./stages/mesures.md#stage-05) | Tokenize | CPU | Reusing text pieces on the first encoding saved a paired median of 104 µs per request on 32 prompts, mostly from repetitive numeric segments. |
+| [06](./stages/mesures.md#stage-06) | Prepare image | CPU | Reading the alpha channel directly reduced composition time by 23.9% for a 1,024 × 768 transparent PNG. Output tensors matched bit for bit. |
+| [07](./stages/mesures.md#stage-07) | Schedule | CPU | Using the queue's native length saved 1.78 and 2.00 µs per scheduler call across two single-request decode series. |
+| [08](./stages/mesures.md#stage-08) | Find prefix and allocate pages | CPU | With 1,152-token blocks, prefix lookup saved 5.80 µs on the first passage and 6.11 µs on repetition. |
+| [09](./stages/mesures.md#stage-09) | Prepare batch tensors | CPU | Reusing three arrays saved 8.66 and 8.79 µs per preparation call for one request without speculation. |
+| [10](./stages/mesures.md#stage-10) | Look up embeddings | CPU | Keeping IDs in int32 lowered median runner time from 38.74 to 36.39 µs on the decode case. BF16 embeddings matched. |
+| [11](./stages/mesures.md#stage-11) | Form four residual streams | Logical writes and CPU parity | Avoiding the initial four-way embedding copy saved 16 KiB of writes per position. Tested BF16 values matched bit for bit. |
+| [12](./stages/mesures.md#stage-12) | Prefetch PLE row | SM120 compilation | Fixing the row width at compile time reduced the FP8 copy kernel from 40 to 36 instructions for a 128-byte row. |
+| [13](./stages/mesures.md#stage-13) | Mix and normalize before attention | SM120 compilation and CPU parity | Eight kernel specializations used four to five fewer instructions. All 137,216 BF16 values checked on CPU matched. |
+| [14](./stages/mesures.md#stage-14) | GDN convolution | SM120 compilation and CPU parity | With the SD cache layout, reusing convolution history cut global load instructions from 22 to 13 and added two stores. Tested BF16 outputs matched. |
+| [15](./stages/mesures.md#stage-15) | Update GDN state | SM120 compilation | Reusing the state address removed 12 non-NOP instructions and two registers per thread in both compiled layouts. |
+| [16](./stages/mesures.md#stage-16) | Normalize and gate GDN output | SM120 compilation and CPU parity | For one row, the normalization kernel used 121 instructions versus 146. BF16 parity held through the output projection on CPU. |
+| [17](./stages/mesures.md#stage-17) | Project QSA inputs | Graph inspection and CPU | vLLM already performs the main projections in one BF16 matrix multiplication. The proposed Python split produced the same captured operator. |
+| [18](./stages/mesures.md#stage-18) | Normalize Q/K, apply RoPE, write K/V | Logical reads and SM120 compilation | Reusing normalized channels saved 4,608 bytes of logical reads per QSA layer for one BF16 token. The compiled kernel required more warp-lane exchanges. |
+| [19](./stages/mesures.md#stage-19) | Build compressed QSA index | SM120 compilation and local replay | Specializing bounds for one token with PDL removed 62 static instructions. Outputs and caches matched bit for bit across 54 replay calls. |
+| [20](./stages/mesures.md#stage-20) | Select QSA blocks | Logical writes and compilation | At 2,048-2,051 visible tokens, the selector avoided 512 FP32 writes per QSA layer, or 20 KiB across ten layers for one request and one step. |
+| [21](./stages/mesures.md#stage-21) | Compute QSA attention | SM120 compilation and local replay | With at most one tile per partition, the BF16 kernel used two exponentials instead of three. Both versions used 78 registers per thread. |
+| [22](./stages/mesures.md#stage-22) | Merge QSA partitions | Logical reads and SM120 compilation | At 8,191 tokens, the 33-partition merge read 528 FP32 weights per layer versus 2,112, saving 63,360 bytes across ten layers per step. |
+| [23](./stages/mesures.md#stage-23) | Reinject attention output | SM120 compilation and CPU parity | The kernel used 17 fewer instructions. All 4,465,512 BF16 values on 218 synthetic positions matched in CPU replay. |
+| [24](./stages/mesures.md#stage-24) | Route to experts | CPU | When the mask already had the right length, avoiding one PyTorch view per call saved a paired median of 1.63 µs in the first series. |
+| [25](./stages/mesures.md#stage-25) | Execute FP8 experts | Operation counts and SM120 compilation | With Triton experts and one token, the change avoided 40 int32 scalar fills across 40 layers and removed counter reads from both projection kernels. |
+| [26](./stages/mesures.md#stage-26) | Write MTP residual | Logical traffic and local replay | Writing directly to the persistent MTP buffer saved one copy per eligible call and 32 KiB per position. Replay outputs matched bit for bit. |
+| [27](./stages/mesures.md#stage-27) | Select vocabulary-head rows | CPU parity | For one request on one device, the change avoided copying the selected rows. Across 48 CPU cases, a synthetic-weight check matched 1,489,920 BF16 logits. |
+| [28](./stages/mesures.md#stage-28) | Compute vocabulary logits | CPU | Removing a view saved 3.00 µs with logits already computed. When the benchmark included the dense projection, each version won four of eight pairs. |
+| [29](./stages/mesures.md#stage-29) | Apply sampling constraints | CPU | For one request without an active constraint, an early return added to the top-k/top-p change saved 5.94 and 4.38 µs per call in two processes. |
+| [30](./stages/mesures.md#stage-30) | Choose the next ID | CPU | Direct parameter access saved 9.10 µs per logprob-dimension lookup for a request without logprobs. Sampler outputs matched across 120 calls per version. |
+| [31](./stages/mesures.md#stage-31) | Draft and verify tokens | Trace replay, CUDA and RTX server | The change made 74.97% fewer active comparisons on 7,941 draft rounds with matching draft IDs. The stock CUDA kernel was faster on five of six distributions. Fixed-length server throughput changed by +0.41% and +0.84%. |
+| [32](./stages/mesures.md#stage-32) | Update the request | CPU and SM120 compilation | On the final single-request replay, returning IDs directly saved 0.495 µs per call for autoregression and 0.252 µs with three n-gram proposals. |
+| [33](./stages/mesures.md#stage-33) | Detokenize incrementally | CPU | All 139,150 fragments matched. Paired groups of eight requests used 8.6-9.5% less CPU time. Whole-panel replays showed an 8.7% gain and a 1.2% regression. |
+| [34](./stages/mesures.md#stage-34) | Parse text, reasoning and tools | CPU and RTX server | All 1,536 responses emitted matching deltas on the same frames. The paired CPU saving was 2.048 s per panel. Fixed-length RTX throughput changed by +0.34% and +0.72%. |
+| [35](./stages/mesures.md#stage-35) | Serialize, stream and release | CPU, ASGI path | With the logging change already in place, the serialization and object-construction changes together saved 30.35 ms per 96 responses, or 6.62%. |
 
 ## French tool-use benchmark
 
@@ -92,7 +92,7 @@ All 28 episodes across four configurations reached the correct equipment state. 
 
 The [five-mission Python kit](./agent-bench/README.md) includes the four workshops and a grocery task for two people on a €15 budget. A separate [UEFI maintenance task](./field-tasks/uefi/README.md) includes hardware evidence, manufacturer references and a scored answer key. Qwen4 timings cover the workshops.
 
-[Server measurements](./studies/serveur.md) · [Expert routing and math errors](./studies/routage.md) · [llama.cpp replay and Granite results](./studies/essais-complementaires.md) · [French benchmark report (PDF)](./reports/bilan-2026-12-06.pdf)
+[Server measurements](./studies/serveur.md) · [Expert routing and math errors](./studies/routage.md) · [llama.cpp replay and Granite results](./studies/essais-complementaires.md) · [Benchmark report (PDF)](./reports/bilan-2026-12-06.pdf)
 
 ## MTP and prefix caching
 

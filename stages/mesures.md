@@ -1,480 +1,520 @@
-# Mesures et contrôles par étape
+# Measurements and verification by stage
 
-Les tableaux reprennent les valeurs des essais individuels. Les colonnes « origine » et « candidat » se rapportent à la version et à l'opération de l'étape. Les mesures de débit des backends proviennent de la matrice RTX. Les essais spécifiquement consacrés aux étapes 01, 31 et 34 figurent aussi dans l'[étude serveur](../studies/serveur.md).
+Each table reports data from the individual stage experiment. The original and candidate columns refer to the implementation of the operation named in that stage. Backend throughput comes from the RTX comparison matrix. The server study also reports the individual RTX runs for stages 01, 31 and 34. [Server study](../studies/serveur.md)
 
-## Etape 01
+<a name="etape-01"></a>
 
-**Charger les poids.** Filtrer les noms des 62 462 poids texte économise 391,44 ms de CPU en médiane appariée au démarrage. Sur le lot local, le mappage mémoire devance la lecture intégrale dans les 24 comparaisons.
+## Stage 01
 
-Les poids étaient déjà présents sur le disque de la RTX. Le temps de chargement complet passe de 27,466 à 26,913 s sur la première paire et de 27,279 à 27,080 s sur la seconde. Le débit à 64 tokens varie de -0,36 % puis +0,12 %.
+**Load the weights.** Filtering the names of 62,462 text-model weights saved a paired median of 391.44 ms of CPU time at startup. Memory mapping outperformed reading the entire file in all 24 local comparisons.
 
-**Ce que les chronomètres RTX établissent**
+The weights were already on the RTX server's disk. Total model load time fell from 27.466 to 26.913 s in the first pair and from 27.279 to 27.080 s in the second. Throughput at 64 output tokens changed by -0.36% and +0.12%, respectively.
 
-| Périmètre du chronomètre | Durée | Interprétation |
+**RTX load timings**
+
+| Timed operation | Duration | Interpretation |
 |---|---:|---|
-| `GPUModelRunner.load_model` | 47,274 s | Ensemble du chargement. Le journal indique 36,51 Gio de mémoire consommée dans cette région. |
-| Création du modèle | 20,321 s | Incluse dans les 47,274 s. |
-| `model.load_weights` | 11,82 s | Consommation de l'itérateur, résolution des noms et chargement dans les paramètres. Les accès différés au fichier peuvent survenir pendant la copie. |
-| Reste calculé par différence | ~15,13 s | Comprend notamment le post-traitement, la préparation des backends et la gestion mémoire. Le temps GPU de la seule conversion demeure inconnu. |
+| `GPUModelRunner.load_model` | 47.274 s | Entire load. The log reports 36.51 GiB of memory consumption in this region. |
+| Model creation | 20.321 s | Included in the 47.274 s total. |
+| `model.load_weights` | 11.82 s | Iterating over weights, resolving names and loading values into parameters. Deferred file reads can occur during the copy. |
+| Remainder, calculated by subtraction | ~15.13 s | Includes post-processing, backend preparation and memory management. GPU time for conversion alone remains unknown. |
 
-**Première lecture et recharge sur le SSD local**
+**First read and reload from the local SSD**
 
-| Médiane sur six passages par case | Première lecture | Cache système chaud |
+| Median of six runs per cell | First read | Warm OS cache |
 |---|---:|---:|
-| Lecture séquentielle brute, tampon de 8 Mio | 206,19 ms | 66,83 ms |
-| vLLM d'origine, `mmap` et copie CPU | **229,69 ms** | **104,03 ms** |
-| vLLM `eager` et copie CPU | 862,16 ms | 696,11 ms |
+| Raw sequential read, 8 MiB buffer | 206.19 ms | 66.83 ms |
+| Original vLLM, `mmap` and CPU copy | **229.69 ms** | **104.03 ms** |
+| vLLM `eager` and CPU copy | 862.16 ms | 696.11 ms |
 
-**Conversion des experts au chargement**
+**Expert conversion during loading**
 
-| Requantification d'une matrice d'expert, CPU | Origine | Correctif | Paires plus rapides |
+| Requantizing one expert matrix on CPU | Original | Patched | Pairs faster with patch |
 |---|---:|---:|---:|
-| `w13`, 1 024 × 2 048 | 72,46 ms | 52,07 ms | 34/40 |
-| `w2`, 2 048 × 512 | 13,78 ms | 13,43 ms | 26/40 |
+| `w13`, 1,024 × 2,048 | 72.46 ms | 52.07 ms | 34/40 |
+| `w2`, 2,048 × 512 | 13.78 ms | 13.43 ms | 26/40 |
 
-**Conversion des experts au chargement**
+**Expert conversion during loading**
 
-| Cache avant l'ouverture | Variante | Lecture et placement | Conversion | Total |
+| Cache state before opening the file | Variant | Read and placement | Conversion | Total |
 |---|---|---:|---:|---:|
-| Froid | Origine | 141,44 ms | 929,22 ms | 1 114,44 ms |
-| Froid | Correctif | 135,64 ms | 822,47 ms | 965,48 ms |
-| Chaud | Origine | 63,41 ms | 910,40 ms | 973,81 ms |
-| Chaud | Correctif | 53,00 ms | 789,38 ms | 856,12 ms |
+| Cold | Original | 141.44 ms | 929.22 ms | 1,114.44 ms |
+| Cold | Patched | 135.64 ms | 822.47 ms | 965.48 ms |
+| Warm | Original | 63.41 ms | 910.40 ms | 973.81 ms |
+| Warm | Patched | 53.00 ms | 789.38 ms | 856.12 ms |
 
-**Résultat du second passage complet**
+**Second full pass**
 
-| Indicateur | Premier passage | Rejeu indépendant |
+| Metric | First pass | Independent replay |
 |---|---:|---:|
-| `mmap` et copie, première lecture / cache chaud | 229,69 / 104,03 ms | 248,43 / 86,47 ms |
-| `eager` et copie, première lecture / cache chaud | 862,16 / 696,11 ms | 1 460,21 / 1 290,55 ms |
-| Gain CPU apparié du remappage, 62 462 clés | +391,44 ms (20/20) | +317,30 ms (20/20) |
-| Gain de temps écoulé sur lecture et conversion, cache chaud | +125,73 ms (8/8) | +196,57 ms (6/8) |
-| Gain de temps écoulé sur lecture et conversion, cache froid | +14,24 ms (5/8) | **-268,33 ms (2/8)** |
+| `mmap` and copy, first read / warm cache | 229.69 / 104.03 ms | 248.43 / 86.47 ms |
+| `eager` and copy, first read / warm cache | 862.16 / 696.11 ms | 1,460.21 / 1,290.55 ms |
+| Paired CPU time saved by remapping, 62,462 keys | +391.44 ms (20/20) | +317.30 ms (20/20) |
+| Elapsed time saved on reading and conversion, warm cache | +125.73 ms (8/8) | +196.57 ms (6/8) |
+| Elapsed time saved on reading and conversion, cold cache | +14.24 ms (5/8) | **-268.33 ms (2/8)** |
 
-Diffs dans l'archive : `etape-01/conversion.patch`, `etape-01/remap-qsa.patch`.
+The [patch archive](correctifs.zip) contains `etape-01/conversion.patch`, `etape-01/remap-qsa.patch`.
 
-## Etape 02
+<a name="etape-02"></a>
 
-**Initialiser les noyaux et les pools.** Pour une requête à un token, le raccourci de sélection du graphe économise entre 0,317 et 0,435 µs de CPU par décision dans les deux séries.
+## Stage 02
 
-**Avant le replay**
+**Initialize kernels and memory pools.** For a single-token request, the graph-selection shortcut saved 0.317 to 0.435 µs of CPU time per decision across the two series.
 
-| Forme testée, une requête | Original → correctif, série 2 (µs) | Gain apparié, séries 1 / 2 (µs) | Paires favorables, séries 1 / 2 |
+**Dispatch before graph replay**
+
+| Shape tested, one request | Original → patched, series 2 (µs) | Paired time saved, series 1 / 2 (µs) | Pairs favoring the patch, series 1 / 2 |
 |---|---:|---:|---:|
-| AR, 1 token, `FULL` | 1,035 → 0,707 | 0,435 / 0,317 | 24/24 et 24/24 |
-| N-grammes, vérification de 4 tokens, `FULL` | 1,104 → 0,777 | 0,454 / 0,331 | 24/24 et 24/24 |
-| DFlash2, vérification de 8 tokens, `FULL` | 1,328 → 0,911 | 0,463 / 0,427 | 24/24 et 24/24 |
-| Lot mixte de 2 tokens, `PIECEWISE` | 0,725 → 0,670 | 0,040 / 0,051 | 17/24 et 24/24 |
-| Préremplissage de 2 000 tokens, eager | 2,314 → 2,345 | 0,071 / 0,018 | 15/24 et 14/24 |
-| Décodage de longueur variable, `FULL` (contrôle) | 0,835 → 0,830 | -0,018 / 0,041 | 11/24 et 20/24 |
+| AR, 1 token, `FULL` | 1.035 → 0.707 | 0.435 / 0.317 | 24/24 and 24/24 |
+| N-gram, verifying 4 tokens, `FULL` | 1.104 → 0.777 | 0.454 / 0.331 | 24/24 and 24/24 |
+| DFlash2, verifying 8 tokens, `FULL` | 1.328 → 0.911 | 0.463 / 0.427 | 24/24 and 24/24 |
+| Mixed batch of 2 tokens, `PIECEWISE` | 0.725 → 0.670 | 0.040 / 0.051 | 17/24 and 24/24 |
+| 2,000-token prefill, eager | 2.314 → 2.345 | 0.071 / 0.018 | 15/24 and 14/24 |
+| Variable-length decode, `FULL` (control) | 0.835 → 0.830 | -0.018 / 0.041 | 11/24 and 20/24 |
 
-**Formes de capture et limites des traces**
+**Graph capture shapes and trace coverage**
 
-| Profil à une requête | Tailles mixtes `PIECEWISE` (tokens) | Graphe `FULL` du modèle cible | Graphe `FULL` du proposeur |
+| Single-request profile | Mixed `PIECEWISE` sizes (tokens) | Target model's `FULL` graph | Proposer's `FULL` graph |
 |---|---|---|---|
-| AR historique | 1, 2 | 1 requête × 1 token | Sans proposeur |
-| N-grammes GPU, 3 propositions | 1, 2, 4, 8 | 1 requête × 4 tokens | La méthode de capture du proposeur retourne immédiatement |
-| DFlash2 historique, 7 propositions | 1, 2, 4, 8, 16 | 1 requête × 8 tokens | 1 requête × 8 tokens dans un graphe distinct |
+| Archived AR run | 1, 2 | 1 request × 1 token | No proposer |
+| GPU n-gram, 3 draft tokens | 1, 2, 4, 8 | 1 request × 4 tokens | The proposer's capture method returns immediately |
+| Archived DFlash2 run, 7 draft tokens | 1, 2, 4, 8, 16 | 1 request × 8 tokens | 1 request × 8 tokens in a separate graph |
 
-Diffs dans l'archive : `etape-02/dispatch.patch`, `etape-02/qsa.patch`.
+The [patch archive](correctifs.zip) contains `etape-02/dispatch.patch`, `etape-02/qsa.patch`.
 
-## Etape 03
+<a name="etape-03"></a>
 
-**Recevoir la requête.** Sur 96 requêtes archivées, créer directement les deux listes par défaut économise 8,92 µs de CPU par requête en médiane appariée.
+## Stage 03
 
-**Changement**
+**Validate the incoming request.** Across 96 archived requests, constructing the two default lists directly saved a paired median of 8.92 µs of CPU time per request.
 
-| SHA-256 | Empreinte |
+**Files compared**
+
+| SHA-256 | Digest |
 |---|---|
-| Couche `vllm-layer.tar.gz` | `bd5b5a3d2a3a73eb250041f821be1e681afbba9f113bd66dec26af723556d825` |
-| `vllm/entrypoints/openai/chat_completion/protocol.py` d'origine | `3a4fddca7c3c741d7f39dd95e99ba06948eaafcbd19a6362f6eb8eb0e1dd77a3` |
-| Même fichier après application du diff | `bb83fb53fb1b135c88f9ece20f95691fae9aaf439d0b043e7cf96fbc3fa0e25e` |
+| `vllm-layer.tar.gz` layer | `bd5b5a3d2a3a73eb250041f821be1e681afbba9f113bd66dec26af723556d825` |
+| Original `vllm/entrypoints/openai/chat_completion/protocol.py` | `3a4fddca7c3c741d7f39dd95e99ba06948eaafcbd19a6362f6eb8eb0e1dd77a3` |
+| Same file after applying the patch | `bb83fb53fb1b135c88f9ece20f95691fae9aaf439d0b043e7cf96fbc3fa0e25e` |
 
-**Mesures**
+**Measurements**
 
-| Corps soumis à la validation | Requêtes par passage | Origine, µs CPU | Candidat, µs CPU | Économie appariée, µs | Paires favorables |
+| Request body submitted for validation | Requests per pass | Original, CPU µs | Candidate, CPU µs | Paired time saved, µs | Pairs favoring the candidate |
 |---|---:|---:|---:|---:|---:|
-| Sans déclaration d'outil | 54 | 71,76 | 64,49 | 6,34 | 33/40 |
-| Avec déclaration d'outil | 42 | 187,61 | 172,09 | 12,40 | 31/40 |
-| Panel complet | 96 | 131,45 | 122,56 | 8,92 | 31/40 |
-| Panel avec les deux arrêts fournis explicitement | 96 | 120,80 | 120,89 | 0,83 | 25/40 |
-| Référence comparée à elle-même | 96 | 126,26 | 128,96 | -0,42 | 19/40 |
+| Without a tool declaration | 54 | 71.76 | 64.49 | 6.34 | 33/40 |
+| With a tool declaration | 42 | 187.61 | 172.09 | 12.40 | 31/40 |
+| Full panel | 96 | 131.45 | 122.56 | 8.92 | 31/40 |
+| Panel with both stop settings supplied explicitly | 96 | 120.80 | 120.89 | 0.83 | 25/40 |
+| Baseline compared against itself | 96 | 126.26 | 128.96 | -0.42 | 19/40 |
 
-Diffs dans l'archive : `etape-03/defauts-arret.patch`.
+The [patch archive](correctifs.zip) contains `etape-03/defauts-arret.patch`.
 
-## Etape 04
+<a name="etape-04"></a>
 
-**Rendre la conversation.** La copie spécialisée de l'historique économise 22,90 µs de CPU par requête sur les 14 tours avec outils, et les 32 requêtes reproduisent leurs 37 423 identifiants de tokens.
+## Stage 04
 
-**Rendu seul sous Python 3.14.9**
+**Render the conversation.** Copying conversation history by field saved 22.90 µs of CPU time per request over 14 tool-use turns. All 37,423 prompt token IDs matched across the 32 requests.
 
-| Charge de la matrice | Requêtes | Original, µs | Correctif, µs | Gain apparié, µs | Rapport apparié | Paires favorables |
+**Rendering only, Python 3.14.9**
+
+| Matrix workload | Requests | Original, µs | Patched, µs | Paired time saved, µs | Paired ratio | Pairs favoring the candidate |
 |---|---:|---:|---:|---:|---:|---:|
-| Quatre dialogues avec outils | 14 | 135,26 | 111,49 | 22,90 | 1,205× | 39/40 |
-| Prompts courts sans outil | 12 | 31,53 | 25,09 | 6,82 | 1,267× | 40/40 |
-| Prompts longs sans outil | 6 | 32,65 | 26,57 | 6,28 | 1,238× | 37/40 |
+| Four tool-use conversations | 14 | 135.26 | 111.49 | 22.90 | 1.205× | 39/40 |
+| Short prompts without tools | 12 | 31.53 | 25.09 | 6.82 | 1.267× | 40/40 |
+| Long prompts without tools | 6 | 32.65 | 26.57 | 6.28 | 1.238× | 37/40 |
 
-**Du rendu au tokenizer**
+**From rendering to tokenization**
 
-| Périmètre CPU | Original, µs/req. | Correctif, µs/req. | Gain apparié, µs | Paires favorables |
+| CPU operation | Original, µs/request | Patched, µs/request | Paired time saved, µs | Pairs favoring the candidate |
 |---|---:|---:|---:|---:|
-| Construction des segments seule | 361,11 | 211,63 | 149,61 | 40/40 |
-| BPE et assemblage des IDs sur segments déjà rendus | 3 499,50 | 3 428,13 | 31,76 | 25/40 |
-| `render_messages`, BPE native | 3 825,37 | 3 709,20 | 94,43 | 28/40 |
-| `render_messages`, cache BPE historique de chaque côté | 862,80 | 742,35 | 123,90 | 31/32 |
+| Segment construction only | 361.11 | 211.63 | 149.61 | 40/40 |
+| BPE and ID assembly on previously rendered segments | 3,499.50 | 3,428.13 | 31.76 | 25/40 |
+| `render_messages`, native BPE | 3,825.37 | 3,709.20 | 94.43 | 28/40 |
+| `render_messages`, previous BPE cache on both sides | 862.80 | 742.35 | 123.90 | 31/32 |
 
-Diffs dans l'archive : `etape-04/rendu.patch`.
+The [patch archive](correctifs.zip) contains `etape-04/rendu.patch`.
 
-## Etape 05
+<a name="etape-05"></a>
 
-**Tokeniser.** Sur 32 requêtes, réutiliser des morceaux de texte dès le premier encodage économise 104 µs par requête en médiane appariée. Le gain vient surtout de longs segments numériques répétitifs.
+## Stage 05
 
-**Mesures au point d'entrée**
+**Tokenize the prompt.** Reusing text segments during the first encoding saved a paired median of 104 µs per request across 32 requests. Long, repetitive numeric segments accounted for most of the savings.
 
-| Charge | Natif (µs) | Cache antérieur (µs) | Candidat (µs) | Rapport apparié | Passes gagnées |
+**Entry-point measurements**
+
+| Workload | Native (µs) | Previous cache (µs) | Candidate (µs) | Paired ratio | Passes favoring the candidate |
 |---|---:|---:|---:|---:|---:|
-| Matrice entière, 32 requêtes | 4 450 | 1 033 | 849 | 1,17× | 39/48 |
-| Historique avec outils, 14 tours | 5 502 | 1 002 | 1 019 | 1,03× | 27/48 |
-| Demandes courtes, 12 requêtes | 1 617 | 474 | 470 | 0,97× | 21/48 |
-| Préfixe partagé, 4 requêtes | 3 350 | 980 | 543 | 1,84× | 45/48 |
-| C-1, cache vide | 6 808 | 6 524 | 1 726 | 2,10× | 48/48 |
-| C-1, segment déjà en cache | 4 239 | 224 | 197 | 1,15× | 38/48 |
-| T-contexte, table courte | 1 902 | 1 709 | 1 673 | 1,02× | 27/48 |
-| V-contexte, table longue | 6 061 | 6 093 | 3 705 | 1,41× | 44/48 |
-| Texte Unicode répétitif, synthétique | 4 278 | 4 773 | 3 989 | 1,35× | 34/48 |
-| Blocs numériques inédits, synthétique | 6 310 | 6 984 | 6 098 | 0,96× | 20/48 |
-| Début répétitif, fin inédite | 2 817 | 2 897 | 3 220 | 0,93× | 11/48 |
-| Extrémités répétitives, milieu inédit | 9 175 | 9 275 | 10 222 | 0,74× | 7/48 |
-| Texte sans chiffre, synthétique | 1 457 | 2 262 | 1 213 | 1,00× | 22/48 |
+| Full matrix, 32 requests | 4,450 | 1,033 | 849 | 1.17× | 39/48 |
+| Tool-use histories, 14 turns | 5,502 | 1,002 | 1,019 | 1.03× | 27/48 |
+| Short requests, 12 requests | 1,617 | 474 | 470 | 0.97× | 21/48 |
+| Shared prefix, 4 requests | 3,350 | 980 | 543 | 1.84× | 45/48 |
+| C-1, empty cache | 6,808 | 6,524 | 1,726 | 2.10× | 48/48 |
+| C-1, segment already cached | 4,239 | 224 | 197 | 1.15× | 38/48 |
+| T-contexte, short table | 1,902 | 1,709 | 1,673 | 1.02× | 27/48 |
+| V-contexte, long table | 6,061 | 6,093 | 3,705 | 1.41× | 44/48 |
+| Synthetic repetitive Unicode text | 4,278 | 4,773 | 3,989 | 1.35× | 34/48 |
+| Synthetic sequences of previously unseen digits | 6,310 | 6,984 | 6,098 | 0.96× | 20/48 |
+| Repetitive prefix, unseen ending | 2,817 | 2,897 | 3,220 | 0.93× | 11/48 |
+| Repetitive ends, unseen middle | 9,175 | 9,275 | 10,222 | 0.74× | 7/48 |
+| Synthetic text without digits | 1,457 | 2,262 | 1,213 | 1.00× | 22/48 |
 
-Diffs dans l'archive : `etape-05/etape-05.patch`.
+The [patch archive](correctifs.zip) contains `etape-05/etape-05.patch`.
 
-## Etape 06
+<a name="etape-06"></a>
 
-**Prétraiter un média éventuel.** Sur un PNG transparent de 1 024 × 768 pixels, lire directement le canal alpha réduit de 23,9 % le temps de composition sur CPU, avec des tenseurs identiques.
+## Stage 06
 
-**Mesures CPU**
+**Prepare media inputs.** Reading the alpha channel directly reduced CPU compositing time by 23.9% for a transparent 1,024 × 768 PNG. The output tensors matched.
 
-| Entrée PNG | Tokens visuels | Composition RGBA | Décodage vLLM `load_bytes` | PNG en RAM jusqu'aux tenseurs HF | Temps gagné sur ce trajet | Paires plus rapides |
+**CPU measurements**
+
+| PNG input | Visual tokens | RGBA compositing | vLLM `load_bytes` decode | From in-memory PNG to Hugging Face tensors | Time saved on this path | Pairs faster with patch |
 |---|---:|---:|---:|---:|---:|---:|
-| RGBA 256 × 256 | 64 | +16,6 % | +5,2 % | +7,5 % [-5,1 % à +18,9 %] | 0,63 ms | 62/96 |
-| RGBA 713 × 471 | 330 | +19,6 % | +7,2 % | +0,8 % [-11,2 % à +18,2 %] | 0,30 ms | 52/96 |
-| RGBA 1 024 × 768 | 768 | +23,9 % | +5,4 % | +6,3 % [-10,9 % à +22,7 %] | 4,25 ms | 57/96 |
-| RGB 713 × 471, témoin | 330 | sans appel | -0,6 % | -0,8 % [-10,4 % à +8,7 %] | -0,18 ms | 45/96 |
+| RGBA 256 × 256 | 64 | +16.6% | +5.2% | +7.5% [-5.1% to +18.9%] | 0.63 ms | 62/96 |
+| RGBA 713 × 471 | 330 | +19.6% | +7.2% | +0.8% [-11.2% to +18.2%] | 0.30 ms | 52/96 |
+| RGBA 1,024 × 768 | 768 | +23.9% | +5.4% | +6.3% [-10.9% to +22.7%] | 4.25 ms | 57/96 |
+| RGB 713 × 471, control | 330 | No call | -0.6% | -0.8% [-10.4% to +8.7%] | -0.18 ms | 45/96 |
 
-Diffs dans l'archive : `etape-06/masque-rgba.patch`.
+The [patch archive](correctifs.zip) contains `etape-06/masque-rgba.patch`.
 
-## Etape 07
+<a name="etape-07"></a>
 
-**Admettre et planifier.** Pour une requête en décodage, lire directement la longueur de la file économise 1,78 puis 2,00 µs de CPU par appel à l'ordonnanceur dans les deux séries.
+## Stage 07
 
-**Mesures du point d'entrée**
+**Admit and schedule the request.** For a single request in decode, reading the queue length directly saved 1.78 and 2.00 µs of CPU time per scheduler call in the two series.
 
-| Charge | Origine / corrigé (µs), essai 1 | Réduction, essai 1 | Origine / corrigé (µs), essai 2 | Réduction, essai 2 |
+**Entry-point measurements**
+
+| Workload | Original / patched (µs), run 1 | Reduction, run 1 | Original / patched (µs), run 2 | Reduction, run 2 |
 |---|---:|---:|---:|---:|
-| Admission de 1 | 49,8 / 47,6 | 3,6 % [2,4 à 6,3] | 49,3 / 46,2 | 6,5 % [1,4 à 11,3] |
-| Admission de 8 | 195,0 / 183,7 | 6,0 % [2,7 à 8,2] | 220,2 / 197,8 | 7,6 % [5,2 à 10,9] |
-| Décodage de 1 | 29,1 / 27,7 | 6,2 % [5,0 à 7,5] | 29,4 / 27,3 | 6,9 % [5,8 à 7,9] |
-| Décodage de 8 | 72,8 / 70,7 | 3,1 % [0,4 à 7,2] | 87,5 / 85,3 | 4,5 % [1,8 à 5,9] |
-| Décodage de 32 | 259,2 / 244,3 | 0,4 % [-2,4 à 4,9] | 284,7 / 286,5 | 0,5 % [-1,6 à 1,8] |
-| Décodage de 1, plus 1 en attente | 24,8 / 23,2 | 5,7 % [2,2 à 10,5] | 25,4 / 23,9 | 5,6 % [5,1 à 6,2] |
-| Décodage de 8, plus 1 en attente | 92,0 / 86,9 | 4,2 % [0,6 à 6,9] | 86,0 / 85,4 | 1,2 % [-1,3 à 4,0] |
-| Priorité, décodage de 1 (témoin) | 30,4 / 29,4 | 0,4 % [-2,4 à 7,6] | 24,4 / 24,5 | -0,4 % [-1,2 à 0,6] |
+| Admit 1 request | 49.8 / 47.6 | 3.6% [2.4 to 6.3] | 49.3 / 46.2 | 6.5% [1.4 to 11.3] |
+| Admit 8 requests | 195.0 / 183.7 | 6.0% [2.7 to 8.2] | 220.2 / 197.8 | 7.6% [5.2 to 10.9] |
+| Decode 1 request | 29.1 / 27.7 | 6.2% [5.0 to 7.5] | 29.4 / 27.3 | 6.9% [5.8 to 7.9] |
+| Decode 8 requests | 72.8 / 70.7 | 3.1% [0.4 to 7.2] | 87.5 / 85.3 | 4.5% [1.8 to 5.9] |
+| Decode 32 requests | 259.2 / 244.3 | 0.4% [-2.4 to 4.9] | 284.7 / 286.5 | 0.5% [-1.6 to 1.8] |
+| Decode 1 request, 1 waiting | 24.8 / 23.2 | 5.7% [2.2 to 10.5] | 25.4 / 23.9 | 5.6% [5.1 to 6.2] |
+| Decode 8 requests, 1 waiting | 92.0 / 86.9 | 4.2% [0.6 to 6.9] | 86.0 / 85.4 | 1.2% [-1.3 to 4.0] |
+| Priority scheduling, decode 1 request (control) | 30.4 / 29.4 | 0.4% [-2.4 to 7.6] | 24.4 / 24.5 | -0.4% [-1.2 to 0.6] |
 
-**Équivalence et limites de capacité**
+**Equivalence and capacity limits**
 
-| Situation | Comportement commun aux deux versions |
+| Scenario | Behavior shared by both versions |
 |---|---|
-| 32 requêtes historiques isolées | Les 32 couples de longueurs d'entrée et de sortie du premier passage témoin ont été rejoués, de 99 à 7 305 tokens d'entrée et de 6 à 256 tokens de sortie. |
-| Mêmes longueurs avec plusieurs requêtes simultanées | Le budget de 1 152 tokens par pas donne 1 928 pas à deux places et 602 pas à huit places, pas final de vidange compris. Les deux configurations planifient 41 140 tokens. Un pas B8 et un pas B2 peuvent coûter des temps GPU différents. |
-| Plafond de 4 ou 8 places | À une requête sous le plafond, au plafond et une au-delà, les deux variantes admettent les mêmes identifiants. Avec neuf arrivées pour huit places, les huit premières passent et la neuvième attend. |
-| Budget de 1 152 tokens | Avec des entrées de 1 151 et 32 tokens, le premier pas réserve un token à la seconde requête. À 1 152 ou 1 153 tokens pour la première, elle consomme seule tout le budget. Les modes synchrone et asynchrone concordent avec leurs références respectives. |
-| Cache KV de deux blocs de 16 tokens | Deux requêtes de 16 tokens entrent ensemble. Lorsqu'il faut un bloc supplémentaire, la seconde est préemptée puis reprend après libération. Une première entrée de 17 tokens occupe les deux blocs et diffère la seconde admission. |
-| Aucune requête, pause puis reprise | Le pas vide et la reprise conservent leurs plans et leurs états de file. |
+| 32 archived requests, run individually | The replay used all 32 input/output length pairs from the first baseline pass, ranging from 99 to 7,305 input tokens and 6 to 256 output tokens. |
+| Same lengths with concurrent requests | With a budget of 1,152 tokens per step, two slots took 1,928 steps and eight slots took 602, including the final drain step. Both scheduled 41,140 tokens. The GPU time for a B8 step can differ from that for a B2 step. |
+| 4- or 8-slot limit | At one request below the limit, at the limit and one above it, both variants admitted the same IDs. When nine requests arrived for eight slots, the first eight were admitted and the ninth waited. |
+| 1,152-token budget | With inputs of 1,151 and 32 tokens, the first step reserved one token for the second request. With a first input of 1,152 or 1,153 tokens, the first request consumed the entire budget. Synchronous and asynchronous modes matched their respective baselines. |
+| KV cache with two 16-token blocks | Two 16-token requests entered together. When another block was needed, the second request was preempted and resumed once a block was freed. A first input of 17 tokens occupied both blocks and delayed admission of the second request. |
+| No requests, pause and resume | The empty step and resume preserved the schedules and queue states. |
 
-Diffs dans l'archive : `etape-07/file-fcfs.patch`.
+The [patch archive](correctifs.zip) contains `etape-07/file-fcfs.patch`.
 
-## Etape 08
+<a name="etape-08"></a>
 
-**Retrouver un préfixe et réserver les blocs.** Avec des blocs de 1 152 tokens, le raccourci de recherche du préfixe économise 5,80 µs de CPU au premier passage et 6,11 µs au passage répété.
+## Stage 08
 
-**Mesures aux points d'entrée publics**
+**Look up the prefix and reserve blocks.** With 1,152-token blocks, the prefix-lookup shortcut saved 5.80 µs of CPU time on the first pass and 6.11 µs on the repeat.
 
-| Appel | Maille | Charge | Original (µs) | Modifié (µs) | Gain apparié (µs) | Paires favorables |
+**Public entry-point measurements**
+
+| Call | Block granularity | Workload | Original (µs) | Modified (µs) | Paired time saved (µs) | Pairs favoring the candidate |
 |---|---:|---|---:|---:|---:|---:|
-| Recherche | 1 152 | Premier passage | 8,62 | 2,78 | 5,80 | 10/10 |
-| Recherche | 1 152 | Répétition | 9,68 | 3,40 | 6,11 | 10/10 |
-| Recherche | 128 | Premier passage | 13,38 | 12,08 | 1,30 | 10/10 |
-| Recherche | 128 | Répétition | 14,85 | 15,22 | 0,18 | 7/10 |
-| Allocation | 1 152 | Pas de 1 token | 36,04 | 33,89 | 1,98 | 13/20 |
-| Allocation | 1 152 | Pas de 3 tokens | 37,36 | 33,47 | 4,80 | 17/20 |
-| Allocation | 128 | Pas de 1 token | 56,16 | 52,55 | 5,13 | 15/20 |
-| Allocation | 128 | Pas de 3 tokens | 70,93 | 63,28 | 6,72 | 16/20 |
+| Lookup | 1,152 | First pass | 8.62 | 2.78 | 5.80 | 10/10 |
+| Lookup | 1,152 | Repeat | 9.68 | 3.40 | 6.11 | 10/10 |
+| Lookup | 128 | First pass | 13.38 | 12.08 | 1.30 | 10/10 |
+| Lookup | 128 | Repeat | 14.85 | 15.22 | 0.18 | 7/10 |
+| Allocation | 1,152 | 1-token step | 36.04 | 33.89 | 1.98 | 13/20 |
+| Allocation | 1,152 | 3-token step | 37.36 | 33.47 | 4.80 | 17/20 |
+| Allocation | 128 | 1-token step | 56.16 | 52.55 | 5.13 | 15/20 |
+| Allocation | 128 | 3-token step | 70.93 | 63.28 | 6.72 | 16/20 |
 
-Diffs dans l'archive : `etape-08/alloc.patch`, `etape-08/prefixe.patch`.
+The [patch archive](correctifs.zip) contains `etape-08/alloc.patch`, `etape-08/prefixe.patch`.
 
-## Etape 09
+<a name="etape-09"></a>
 
-**Préparer les tenseurs du lot.** En décodage à une seule requête sans spéculation, réutiliser trois tableaux économise 8,66 puis 8,79 µs de CPU par appel au bloc de préparation.
+## Stage 09
 
-**Coût mesuré**
+**Prepare batch tensors.** When decoding a single request without speculation, reusing three arrays saved 8.66 and 8.79 µs of CPU time per preparation call in the two series.
 
-| Série, une requête | Original | Corrigé | Gain apparié | Paires favorables |
+**Measured cost**
+
+| Series, one request | Original | Patched | Paired time saved | Pairs favoring the candidate |
 |---|---:|---:|---:|---:|
-| Mesure initiale | 9,753 | 0,406 | 9,338 | 32/32 |
-| Rejeu 1 depuis l'archive | 9,002 | 0,353 | 8,662 | 32/32 |
-| Rejeu 2 depuis l'archive | 9,167 | 0,337 | 8,790 | 32/32 |
+| Initial measurement | 9.753 | 0.406 | 9.338 | 32/32 |
+| Archive replay 1 | 9.002 | 0.353 | 8.662 | 32/32 |
+| Archive replay 2 | 9.167 | 0.337 | 8.790 | 32/32 |
 
-Diffs dans l'archive : `etape-09/lot-unitaire.patch`.
+The [patch archive](correctifs.zip) contains `etape-09/lot-unitaire.patch`.
 
-## Etape 10
+<a name="etape-10"></a>
 
-**Chercher l'embedding.** Conserver les identifiants en int32 produit les mêmes embeddings BF16 et ramène la médiane de l'appel au runner de 38,74 à 36,39 µs sur CPU.
+## Stage 10
 
-**Chemin de lecture et portée du correctif**
+**Look up embeddings.** Keeping IDs in int32 produced the same BF16 embeddings and reduced median CPU time per runner call from 38.74 to 36.39 µs.
 
-| Source dans la couche d'origine | Ce que fait le chemin texte |
+**Embedding lookup and patch scope**
+
+| Source in the original layer | Text path |
 |---|---|
-| `vllm/v1/worker/gpu/input_batch.py:29`, `gpu/model_runner.py:1683,2094-2125`, `gpu/model_states/default.py:160-174` | Le runner prend une vue des IDs int32 et passe les positions utiles au calcul des embeddings avant le rejeu du graphe du modèle. |
-| `vllm/models/qwen4_exp/nvidia/model.py:1174-1187,897-898,608-609,528-530` | L'enveloppe multimodale transmet les IDs au modèle linguistique. L'embedding principal est une instance de `VocabParallelEmbedding`. |
-| `vllm/model_executor/layers/vocab_parallel_embedding.py:527-530,90-91` | En TP=1, l'original appelle `input_.long()` puis `F.embedding(input_, layer.weight)`. Le correctif passe l'int32 directement à la même méthode native. |
-| `vllm/v1/worker/gpu/mm/encoder_runner.py:320-325` et `model.py:636-642` du modèle Qwen | Le runner recopie les lignes dans un tampon à adresse fixe. Le modèle reçoit ce tenseur et l'utilise directement. Les IDs restent nécessaires aux n-grammes PLE. Le chemin texte fait une seule recherche principale par position. |
+| `vllm/v1/worker/gpu/input_batch.py:29`, `gpu/model_runner.py:1683,2094-2125`, `gpu/model_states/default.py:160-174` | The runner takes a view of the int32 IDs and passes the active positions to the embedding lookup before replaying the model graph. |
+| `vllm/models/qwen4_exp/nvidia/model.py:1174-1187,897-898,608-609,528-530` | The multimodal wrapper forwards IDs to the language model. Its main embedding is a `VocabParallelEmbedding` instance. |
+| `vllm/model_executor/layers/vocab_parallel_embedding.py:527-530,90-91` | With TP=1, the original calls `input_.long()`, then `F.embedding(input_, layer.weight)`. The patch passes int32 directly to the same native method. |
+| `vllm/v1/worker/gpu/mm/encoder_runner.py:320-325` and the Qwen model's `model.py:636-642` | The runner copies the rows into a buffer at a fixed address. The model takes this tensor directly. PLE n-grams still need the IDs. The text path performs one main lookup per position. |
 
-**Répétitions réellement observées**
+**Repetition in the recorded requests**
 
-| Préremplissage, 32 requêtes | N | Somme des U | Répétitions |
+| Prefill, 32 requests | N | Sum of U | Repetitions |
 |---|---:|---:|---:|
-| Prompts entiers, sans retrancher de préfixe | 37 423 | 4 351 | 33 072 |
-| Profil 00s, premier passage, préfixes servis retranchés | 23 599 | 4 267 | 19 332 |
-| Même profil, passage répété, préfixes servis retranchés | 10 927 | 4 114 | 6 813 |
+| Full prompts, without subtracting any prefix | 37,423 | 4,351 | 33,072 |
+| Profile 00s, first pass, excluding prefixes served from cache | 23,599 | 4,267 | 19,332 |
+| Same profile, repeated pass, excluding prefixes served from cache | 10,927 | 4,114 | 6,813 |
 
-**Temps mesurés et coût de la déduplication**
+**Timings and the cost of deduplication**
 
-| Entrée | N / U | Original | Int32 direct | Déduplication | Tours gagnés par int32 / 18 |
+| Input | N / U | Original | Direct int32 | Deduplication | Rounds favoring int32 / 18 |
 |---|---:|---:|---:|---:|---:|
-| Décodage ordinaire | 1 / 1 | 38,74 | 36,39 | 93,22 | 14 |
-| Exemple de vérification à 4 IDs | 4 / 4 | 38,57 | 35,08 | 91,27 | 12 |
-| T-raison/1 | 99 / 74 | 124,18 | 130,69 | 243,97 | 7 |
-| T-agent/1 | 371 / 163 | 302,16 | 279,40 | 476,32 | 13 |
-| C-2 après 4 608 positions en cache | 343 / 52 | 247,11 | 235,55 | 327,45 | 12 |
-| C-1 entier | 4 948 / 87 | 4 638,83 | 4 724,15 | 5 013,66 | 8 |
-| V-contexte/1 entier | 7 305 / 101 | 12 396,61 | 11 515,38 | 9 164,82 | 10 |
+| Ordinary decoding | 1 / 1 | 38.74 | 36.39 | 93.22 | 14 |
+| Example verification with 4 IDs | 4 / 4 | 38.57 | 35.08 | 91.27 | 12 |
+| T-raison/1 | 99 / 74 | 124.18 | 130.69 | 243.97 | 7 |
+| T-agent/1 | 371 / 163 | 302.16 | 279.40 | 476.32 | 13 |
+| C-2 after 4,608 cached positions | 343 / 52 | 247.11 | 235.55 | 327.45 | 12 |
+| Full C-1 | 4,948 / 87 | 4,638.83 | 4,724.15 | 5,013.66 | 8 |
+| Full V-contexte/1 | 7,305 / 101 | 12,396.61 | 11,515.38 | 9,164.82 | 10 |
 
-Diffs dans l'archive : `etape-10/embedding-int32.patch`.
+The [patch archive](correctifs.zip) contains `etape-10/embedding-int32.patch`.
 
-## Etape 11
+<a name="etape-11"></a>
 
-**Former les quatre flux résiduels.** Éviter la copie initiale de chaque embedding en quatre exemplaires supprime 16 Kio d'écritures logiques par position, avec parité bit à bit sur le banc BF16.
+## Stage 11
 
-**Conditions et coût**
+**Form four residual streams.** Avoiding the initial four-way copy of each embedding saved 16 KiB of logical writes per position. The BF16 outputs matched bit for bit on the test panel.
 
-| Positions dans l'appel | Taille de la sortie du `cat` d'origine | Sortie du `cat` dans le chemin compact |
+**Conditions and cost**
+
+| Positions per call | Original `cat` output size | `cat` output on the compact path |
 |---:|---:|---:|
-| 1 | 16 Kio | 0 |
-| 7 | 112 Kio | 0 |
-| 128 | 2 Mio | 0 |
-| 2 048 | 32 Mio | 0 |
+| 1 | 16 KiB | 0 |
+| 7 | 112 KiB | 0 |
+| 128 | 2 MiB | 0 |
+| 2,048 | 32 MiB | 0 |
 
-**Vérifications exécutées**
+**Verification**
 
-| Contrôle | Résultat |
+| Check | Result |
 |---|---|
-| Deux noyaux sur l'interpréteur Triton CPU | T = 0, 1, 2, 7, 16, 128. Sur 154 positions, 3 784 704 valeurs BF16 comparées entre compact et origine, différence binaire nulle. Même résultat pour le repli dense. |
-| Adressage et aliasing | Poids distincts ou partagés, lignes à stride supérieur à H, offsets non nuls, ligne nulle, signes de zéro et injections divergentes. Les trois sorties sont contiguës, avec des stockages distincts de l'entrée et entre elles pour les lots non vides. Les valeurs de l'entrée sont préservées. |
-| Repli sur quatre flux déjà distincts | Cinq lignes, strides (8201, 1), trois sorties. Les 122 880 valeurs BF16 concordent avec l'original. |
-| Point d'entrée du modèle | Les corps de `Qwen4ExpModel.forward`, `Qwen4ExpDecoderLayer.forward` et les méthodes HC extraits des deux arbres tournent sur deux couches synthétiques. Cinq scénarios couvrent le décodage par ID, le préremplissage par embedding décalé, le stride interne 2, DeepStack et la PLE en première couche. Les 399 480 valeurs comparées aux frontières de l'attention, en sortie des couches et à la sortie du dernier mélange concordent bit à bit. Onze configurations vérifient l'expression d'aiguillage statique. |
-| Compilation hors ligne | 24 compilations en cubin SM120 pour les deux noyaux, en version originale, dense et compacte, avec PDL actif ou inactif et poids de norme partagés ou distincts. Le contrôle vérifie la cible et la conversion BF16 dans le PTX. |
+| Two kernels under the Triton CPU interpreter | T = 0, 1, 2, 7, 16 and 128. Across 154 positions, all 3,784,704 BF16 values from the compact path matched the original bit for bit. The dense fallback also matched. |
+| Addressing and aliasing | Cases covered distinct or shared weights, row strides greater than H, nonzero offsets, a zero row, signed zeros and different injection values. All three outputs were contiguous. For nonempty batches they had distinct storage from each other and from the input. Input values were preserved. |
+| Fallback with four already distinct streams | Five rows, strides (8201, 1), three outputs. All 122,880 BF16 values matched the original. |
+| Model entry point | The test ran the bodies of `Qwen4ExpModel.forward`, `Qwen4ExpDecoderLayer.forward` and the HC methods from both source trees on two synthetic layers. Five scenarios covered decode by ID, prefill with an offset embedding, inner stride 2, DeepStack and first-layer PLE. All 399,480 values at the attention boundaries, layer outputs and final mixing output matched bit for bit. Eleven configurations checked the static dispatch condition. |
+| Offline compilation | 24 compilations to SM120 cubin covered both kernels, original, dense and compact versions, PDL on and off, and shared and distinct normalization weights. The check inspected the target and BF16 conversion in PTX. |
 
-Diffs dans l'archive : `etape-11/entree-compacte.patch`.
+The [patch archive](correctifs.zip) contains `etape-11/entree-compacte.patch`.
 
-## Etape 12
+<a name="etape-12"></a>
 
-**Ajouter PLE à la deuxième couche.** Pour une ligne PLE FP8 de 128 octets, fixer sa largeur à la compilation réduit de 40 à 36 le nombre d'instructions du noyau de copie SM120.
+## Stage 12
 
-**Ce que dit le code machine**
+**Add PLE at the second layer.** For a 128-byte FP8 PLE row, fixing the row width at compile time reduced the SM120 copy kernel from 40 to 36 instructions.
 
-| Variante, adresses alignées sur 16 octets | Instructions SASS jusqu'à EXIT | Registres/thread | Lecture et écriture des valeurs par voie |
+**SM120 machine code**
+
+| Variant with 16-byte-aligned addresses | SASS instructions through EXIT | Registers/thread | Read and write width per lane |
 |---|---:|---:|---|
-| Origine, 4 warps | 40 | 10 | 8 bits |
-| Largeur constante, 4 warps, candidat livré | 36 | 10 | 8 bits |
-| Origine, lancement à 1 warp | 41 | 10 | 32 bits |
-| Largeur constante et 1 warp | 37 | 10 | 32 bits |
+| Original, 4 warps | 40 | 10 | 8 bits |
+| Constant width, 4 warps, published candidate | 36 | 10 | 8 bits |
+| Original, 1-warp launch | 41 | 10 | 32 bits |
+| Constant width, 1 warp | 37 | 10 | 32 bits |
 
-**Localité observée sur la trace**
+**Locality in the recorded trace**
 
-| Phase | Positions | Lectures logiques de ligne | Lectures répétées au minimum |
+| Phase | Positions | Logical row reads | Minimum repeated reads |
 |---|---:|---:|---:|
-| Première sortie naturelle | 3 653 | 58 448 | 12 248 (20,96 %) |
-| Sortie naturelle répétée | 3 686 | 58 976 | 12 496 (21,19 %) |
-| Sortie forcée à 64 tokens | 1 952 | 31 232 | 7 272 (23,28 %) |
+| First natural-length output | 3,653 | 58,448 | 12,248 (20.96%) |
+| Repeated natural-length output | 3,686 | 58,976 | 12,496 (21.19%) |
+| Output fixed at 64 tokens | 1,952 | 31,232 | 7,272 (23.28%) |
 
-Diffs dans l'archive : `etape-12/largeur-ligne-ple.patch`.
+The [patch archive](correctifs.zip) contains `etape-12/largeur-ligne-ple.patch`.
 
-## Etape 13
+<a name="etape-13"></a>
 
-**Préparer le sous-bloc d'attention.** Le noyau de mélange compilé pour SM120 perd quatre à cinq instructions sur huit spécialisations, et les 137 216 valeurs BF16 testées sur CPU restent identiques.
+## Stage 13
 
-**Contrôle des arrondis**
+**Prepare the attention sublayer.** The mixing kernel used four to five fewer instructions across eight SM120 specializations. All 137,216 BF16 values checked on CPU matched.
 
-| Tenseur observé | Valeurs BF16 comparées | Écarts entre origine et candidat |
+**Rounding checks**
+
+| Tensor | BF16 values compared | Mismatches between original and candidate |
 |---|---:|---:|
-| Résidu conservé pour la suite de la couche | 548 864 | 0 |
-| Sortie de la normalisation | 548 864 | 0 |
-| Faible rang après SiLU | 17 152 | 0 |
-| Entrée de GDN ou QSA | 137 216 | 0 |
-| Logits d'injection suivants | 268 | 0 |
+| Residual retained for the rest of the layer | 548,864 | 0 |
+| Normalization output | 548,864 | 0 |
+| Low-rank output after SiLU | 17,152 | 0 |
+| Input to GDN or QSA | 137,216 | 0 |
+| Next injection logits | 268 | 0 |
 
-**Code compilé pour la RTX PRO 6000**
+**Code compiled for RTX PRO 6000**
 
-| Expert partagé | PDL | Instructions d'origine | Avec le correctif |
+| Shared expert | PDL | Original instructions | Patched instructions |
 |---|---|---:|---:|
-| Non | Inactif | 359 | 355 |
-| Non | Actif | 361 | 357 |
-| Oui | Inactif | 432 | 427 |
-| Oui | Actif | 434 | 429 |
+| No | Off | 359 | 355 |
+| No | On | 361 | 357 |
+| Yes | Off | 432 | 427 |
+| Yes | On | 434 | 429 |
 
-Diffs dans l'archive : `etape-13/injection-scalaire.patch`.
+The [patch archive](correctifs.zip) contains `etape-13/injection-scalaire.patch`.
 
-## Etape 14
+<a name="etape-14"></a>
 
-**GDN, projeter et convoluer.** Pour le cache SD, réutiliser l'historique de convolution ramène de 22 à 13 les instructions de lecture globale sur SM120, avec deux écritures supplémentaires et la parité BF16 sur les cas testés.
+## Stage 14
 
-**Vérification des sorties et du cache**
+**Project and convolve in GDN.** With the SD cache layout, reusing convolution history reduced SM120 global load instructions from 22 to 13 and added two stores. BF16 outputs matched in the cases tested.
 
-| Essai local | Résultat |
+**Output and cache checks**
+
+| Local test | Result |
 |---|---|
-| Entrée de la couche, préremplissage de 9 tokens puis 4 pas unitaires | Les méthodes archivées `forward_cuda`, `_forward_core` et `_forward_core_decode_non_spec` sont exercées. Deux projections linéaires BF16 sur CPU, avec poids synthétiques à résultat connu, donnent **160 576 composantes QKVZ/BA vérifiées par version**. Les **106 496 sorties** de convolution coïncident bit à bit entre les deux chemins. Les portes Z sont intactes et le contenu du cache est vérifié après chaque appel. Résultats d'entrée |
-| Cinq séquences de longueurs 1, 2, 1, 2 et 9, puis quatre pas avec permutation des slots | Deux séquences démarrent à froid et trois reprennent un historique. Le dernier prompt traverse une frontière de bloc de huit tokens. Pour chaque version et chaque disposition SD/DS, les **122 880 sorties de préremplissage** et les **163 840 sorties de décodage** BF16 coïncident avec la référence séquentielle indépendante à poids dyadiques. Le cache complet correspond à chaque étape. Le contrôle complémentaire FP32 présente au plus 4,77 × 10⁻⁷ d'écart absolu avec cette référence. Mesures et listes de slots |
-| Décodage avec poids aléatoires BF16, slots permutés, slot nul, sortie sur place ou séparée | En SD, les **73 728 sorties actives** sont bit à bit identiques entre témoin et candidat. Les cinq comparaisons du cache complet couvrent 737 280 valeurs. Même résultat en DS. Sept cas supplémentaires exercent une autre largeur de filtre, un autre nombre de canaux, le biais, l'absence de SiLU, la spéculation, les longueurs variables et le multi-token. Résultats de décodage |
+| Layer entry, 9-token prefill followed by 4 one-token steps | The test exercised the archived `forward_cuda`, `_forward_core` and `_forward_core_decode_non_spec` methods. Two BF16 linear projections on CPU, using synthetic weights with known outputs, verified **160,576 QKVZ/BA components per version**. All **106,496 convolution outputs** matched bit for bit. The Z gates were unchanged, and the cache was checked after every call. |
+| Five sequences of lengths 1, 2, 1, 2 and 9, then four steps with permuted slots | Two sequences started cold and three resumed from history. The last prompt crossed an eight-token block boundary. For each version and both SD/DS layouts, the **122,880 prefill outputs** and **163,840 BF16 decode outputs** matched an independent sequential reference with dyadic weights. The entire cache matched after every step. The additional FP32 check differed from that reference by at most 4.77 × 10⁻⁷ in absolute value. |
+| Decode with random BF16 weights, permuted slots, a null slot, and in-place or separate output | In SD, all **73,728 active outputs** matched bit for bit between baseline and candidate. The five full-cache comparisons covered 737,280 values. DS produced the same result. Seven additional cases exercised another filter width, another channel count, bias, no SiLU, speculation, variable lengths and multiple tokens. |
 
-**Code machine et portée de la mesure**
+**Machine code and measurement scope**
 
-| Disposition SD | Lectures globales LDG | Écritures globales STG | Barrières de bloc | Registres par thread | Taille du code |
+| SD layout | Global loads (LDG) | Global stores (STG) | Block barriers | Registers per thread | Code size |
 |---|---:|---:|---:|---:|---:|
-| Origine, PDL actif | 22 | 2 | 1 | 36 | 3 072 octets |
-| Correctif, PDL actif | 13 | 4 | 0 | 24 | 2 176 octets |
-| Origine, PDL inactif | 22 | 2 | 1 | 38 | 2 944 octets |
-| Correctif, PDL inactif | 13 | 4 | 0 | 24 | 2 176 octets |
+| Original, PDL on | 22 | 2 | 1 | 36 | 3,072 bytes |
+| Patched, PDL on | 13 | 4 | 0 | 24 | 2,176 bytes |
+| Original, PDL off | 22 | 2 | 1 | 38 | 2,944 bytes |
+| Patched, PDL off | 13 | 4 | 0 | 24 | 2,176 bytes |
 
-Diffs dans l'archive : `etape-14/conv-historique.patch`.
+The [patch archive](correctifs.zip) contains `etape-14/conv-historique.patch`.
 
-## Etape 15
+<a name="etape-15"></a>
 
-**GDN, mettre à jour l'état.** Réutiliser l'adresse de l'état GDN en décodage retire 12 instructions statiques hors NOP et deux registres par thread sur les deux dispositions SM120 compilées.
+## Stage 15
 
-**Coût du candidat**
+**Update the GDN state.** Reusing the GDN state address during decode removed 12 static non-NOP instructions and two registers per thread in both layouts compiled for SM120.
 
-| Pas d'état, en FP32 | Instructions SASS hors NOP, origine / candidat | Registres par thread, origine / candidat |
+**Candidate cost**
+
+| State stride, in FP32 elements | SASS instructions excluding NOPs, original / candidate | Registers per thread, original / candidate |
 |---:|---:|---:|
-| 524 288, état contigu | 1 695 / 1 683 | 213 / 211 |
-| 536 576, espacement testé | 1 693 / 1 681 | 213 / 211 |
+| 524,288, contiguous state | 1,695 / 1,683 | 213 / 211 |
+| 536,576, tested spacing | 1,693 / 1,681 | 213 / 211 |
 
-**Précision de softplus à -18**
+**Softplus precision at -18**
 
-| Échelle nominale exp(A_log) | α de la formule d'origine, FP32 | α de référence arrondi en FP32 |
+| Nominal scale exp(A_log) | α from the original formula, FP32 | Reference α rounded to FP32 |
 |---:|---:|---:|
 | 1 | 1 | 1 |
-| 16 | 1 | 0,9999997615814209 |
+| 16 | 1 | 0.9999997615814209 |
 
-Diffs dans l'archive : `etape-15/adresse-etat.patch`.
+The [patch archive](correctifs.zip) contains `etape-15/adresse-etat.patch`.
 
-## Etape 16
+<a name="etape-16"></a>
 
-**GDN, normaliser, appliquer Z et projeter.** Pour une seule ligne, le noyau de normalisation GDN compilé pour SM120 passe de 146 à 121 instructions, avec parité BF16 jusqu'à la sortie de projection sur CPU.
+## Stage 16
 
-**Comparaison des noyaux compilés**
+**Normalize, apply the Z gate and project in GDN.** For a single row, the GDN normalization kernel compiled for SM120 dropped from 146 to 121 instructions. BF16 outputs matched through the projection output on CPU.
 
-| Lignes physiques | Lignes par tuile | Grille | Instructions avec Z stridé | Avec spécialisation | Corps SASS multi-lignes |
+**Compiled kernel comparison**
+
+| Physical rows | Rows per tile | Grid | Instructions with strided Z | With specialization | Multi-row SASS body |
 |---:|---:|---:|---:|---:|---|
-| 1 | 1 | 1 × 32 | 146 | 121 | Cas spécialisé |
-| 2 | 1 | 2 × 32 | 146 | 146 | Identique |
-| 377 | 2 | 189 × 32 | 254 | 254 | Identique |
-| 753 | 4 | 189 × 32 | 455 | 455 | Identique |
+| 1 | 1 | 1 × 32 | 146 | 121 | Specialized case |
+| 2 | 1 | 2 × 32 | 146 | 146 | Identical |
+| 377 | 2 | 189 × 32 | 254 | 254 | Identical |
+| 753 | 4 | 189 × 32 | 455 | 455 | Identical |
 
-Diffs dans l'archive : `etape-16/etape-16.incremental.patch`.
+The [patch archive](correctifs.zip) contains `etape-16/etape-16.incremental.patch`.
 
-## Etape 17
+<a name="etape-17"></a>
 
-**QSA, projeter.** vLLM regroupe déjà les projections QSA en une multiplication matricielle BF16, et le découpage Python proposé produit le même opérateur après capture du graphe.
+## Stage 17
 
-La multiplication matricielle et les communications tiennent au backend, au placement et à la précision. Les chronométrages du découpage s'effectuent sur les tenseurs déjà calculés.
+**Project QSA inputs.** vLLM already combines the QSA projections into one BF16 matrix multiplication. The proposed Python split produced the same operator after graph capture.
 
-**Projection effectivement chargée**
+Matrix multiplication and communication depend on the backend, placement and precision. Split timings use tensors whose values have already been computed.
 
-| Par token et par couche, TP = 1 | Colonnes de sortie | Position dans la ligne |
+**Projection loaded by the model**
+
+| Per token and layer, TP = 1 | Output columns | Position in the row |
 |---|---:|---|
-| Q et porte | 8 192 | 16 paires de 256 valeurs Q suivies de 256 valeurs de porte, colonnes 0 à 8 191 |
-| K, V | 512 + 512 | 8 192 à 8 703 et 8 704 à 9 215 |
-| Q, K de l'indexeur | 512 + 128 | 9 216 à 9 727 et 9 728 à 9 855 |
+| Q and gate | 8,192 | 16 pairs of 256 Q values followed by 256 gate values, columns 0 through 8,191 |
+| K, V | 512 + 512 | 8,192 to 8,703 and 8,704 to 9,215 |
+| Indexer Q, K | 512 + 128 | 9,216 to 9,727 and 9,728 to 9,855 |
 
-**Mesure du candidat**
+**Candidate timings**
 
-| Lignes de la sortie | Original, µs | Candidat, µs | Économie appariée, µs |
+| Output rows | Original, µs | Candidate, µs | Paired time saved, µs |
 |---:|---:|---:|---:|
-| 1 | 8,09 | 4,30 | 3,70 |
-| 27 | 8,38 | 4,60 | 3,81 |
-| 512 | 7,22 | 3,82 | 3,22 |
-| 8 192 | 8,12 | 4,37 | 3,78 |
+| 1 | 8.09 | 4.30 | 3.70 |
+| 27 | 8.38 | 4.60 | 3.81 |
+| 512 | 7.22 | 3.82 | 3.22 |
+| 8,192 | 8.12 | 4.37 | 3.78 |
 
-Diffs dans l'archive : `etape-17/dispatch-split.patch`.
+The [patch archive](correctifs.zip) contains `etape-17/dispatch-split.patch`.
 
-## Etape 18
+<a name="etape-18"></a>
 
-**QSA, normaliser, tourner et écrire K/V.** Pour un token BF16, réutiliser les canaux normalisés évite 4 608 octets de lectures logiques par couche QSA. Le binaire SM120 demande davantage d'échanges de registres entre voies du warp.
+## Stage 18
 
-Le noyau d'origine reste la référence de déploiement. L'essai compare les octets demandés dans l'interpréteur et les instructions compilées.
+**Normalize Q/K, apply rotary embeddings and write K/V.** For one BF16 token, reusing normalized channels saved 4,608 bytes of logical reads per QSA layer. The SM120 binary required more register exchanges between warp lanes.
 
-**Lectures et écritures**
+The original kernel remains the deployment baseline. The test compares bytes requested in the interpreter and instructions in the compiled code.
 
-| Par couche QSA | Origine | Candidat |
+**Reads and writes**
+
+| Per QSA layer | Original | Candidate |
 |---|---:|---:|
-| Lecture de la projection principale Q, porte, K et V | 20 736 o | 18 432 o |
-| Lecture des poids de norme Q | 10 240 o | 8 192 o |
-| Lecture des poids de norme K | 1 280 o | 1 024 o |
-| Écriture du cache principal K + V | 2 048 o | 2 048 o |
+| Read main projection Q, gate, K and V | 20,736 B | 18,432 B |
+| Read Q normalization weights | 10,240 B | 8,192 B |
+| Read K normalization weights | 1,280 B | 1,024 B |
+| Write main K + V cache | 2,048 B | 2,048 B |
 
-**Compilation pour Blackwell**
+**Blackwell compilation**
 
-| Variante | LDG | STG | SHFL | LDS / STS | Registres par thread | Taille du code |
+| Variant | LDG | STG | SHFL | LDS / STS | Registers per thread | Code size |
 |---|---:|---:|---:|---:|---:|---:|
-| Origine | 60 | 17 | 17 | 29 / 32 | 62 | 21 248 o |
-| Deux extractions sur le vecteur normalisé | 56 | 17 | 33 | 29 / 32 | 62 | 21 632 o |
-| Extraction du préfixe par segments | 56 | 17 | 25 | 36 / 43 | 62 | 22 912 o |
+| Original | 60 | 17 | 17 | 29 / 32 | 62 | 21,248 B |
+| Two extractions from the normalized vector | 56 | 17 | 33 | 29 / 32 | 62 | 21,632 B |
+| Segmented prefix extraction | 56 | 17 | 25 | 36 / 43 | 62 | 22,912 B |
 
-Diffs dans l'archive : `etape-18/reutiliser-norme.patch`, `etape-18/variante-segments.patch`.
+The [patch archive](correctifs.zip) contains `etape-18/reutiliser-norme.patch`, `etape-18/variante-segments.patch`.
 
-## Etape 19
+<a name="etape-19"></a>
 
-**QSA, construire l'index comprimé.** Sur le profil SM120 à un token avec PDL, la spécialisation des bornes retire 62 instructions statiques, avec des sorties et des caches bit à bit identiques sur les 54 appels du rejeu local.
+## Stage 19
 
-**Code compilé pour la RTX PRO 6000**
+**Build the compressed QSA index.** For the single-token SM120 profile with PDL, specializing the bounds removed 62 static instructions. Outputs and caches matched bit for bit across 54 local replay calls.
 
-| Mesure statique | Original | Candidat |
+**Code compiled for RTX PRO 6000**
+
+| Static metric | Original | Candidate |
 |---|---:|---:|
-| Instructions SASS | 1 321 | 1 259 |
-| Instructions de lecture globale `LDG` | 60 | 58 |
-| Branchements `BRA` | 6 | 5 |
-| Registres par thread | 62 | 53 |
-| Mémoire partagée par bloc | 1 024 octets | 1 024 octets |
-| Blocs de travail lancés | 21 | 21 |
+| SASS instructions | 1,321 | 1,259 |
+| Global load instructions (`LDG`) | 60 | 58 |
+| Branches (`BRA`) | 6 | 5 |
+| Registers per thread | 62 | 53 |
+| Shared memory per block | 1,024 bytes | 1,024 bytes |
+| Work blocks launched | 21 | 21 |
 
-**Portée dans les traces historiques**
+**Scope in archived traces**
 
-| Clés du prompt dans un groupe fermé pendant le décodage | Requêtes témoins |
+| Prompt keys in a closed group during decode | Baseline requests |
 |---:|---:|
 | 1 | 24 |
 | 2 | 48 |
 | 3 | 78 |
 
-Diffs dans l'archive : `etape-19/mono-token.patch`.
+The [patch archive](correctifs.zip) contains `etape-19/mono-token.patch`.
 
-## Etape 20
+<a name="etape-20"></a>
 
-**QSA, sélectionner les blocs.** Entre 2 048 et 2 051 tokens visibles, le sélecteur top-k évite 512 écritures FP32 par couche, soit 20 Kio d'écritures logiques sur dix couches QSA pour un pas à une requête.
+## Stage 20
 
-**Frontière et ex aequo**
+**Select QSA blocks.** At 2,048 to 2,051 visible tokens, the top-k selector avoided 512 FP32 writes per layer, saving 20 KiB of logical writes across ten QSA layers in a single-request step.
 
-| Tokens visibles | Blocs fermés | Blocs retenus | Tokens de queue | Écritures FP32 évitées par ligne et couche, contre V2 dynamique |
+**Boundary cases and ties**
+
+| Visible tokens | Closed blocks | Retained blocks | Tail tokens | FP32 writes avoided per row and layer vs dynamic V2 |
 |---:|---:|---:|---:|---:|
 | 2047 | 511 | 511 | 3 | 511 |
 | 2048 | 512 | 512 | 0 | 512 |
@@ -484,267 +524,291 @@ Diffs dans l'archive : `etape-19/mono-token.patch`.
 | 2052 | 513 | 512 | 0 | 0 |
 | 8192 | 2048 | 512 | 0 | 0 |
 
-Diffs dans l'archive : `etape-20/etape-20-sur-v2.patch`.
+The [patch archive](correctifs.zip) contains `etape-20/etape-20-sur-v2.patch`.
 
-## Etape 21
+<a name="etape-21"></a>
 
-**QSA, calculer l'attention.** Avec une tuile au plus par partition, le noyau QSA BF16 compilé pour SM120 passe de trois à deux exponentielles, avec 78 registres par thread dans les deux versions.
+## Stage 21
 
-**Ce que contient le binaire SM120**
+**Compute QSA attention.** With at most one tile per partition, the BF16 QSA kernel compiled for SM120 used two exponentials instead of three. Both versions used 78 registers per thread.
 
-| Instruction ou ressource | Original | Candidat |
+**SM120 binary**
+
+| Instruction or resource | Original | Candidate |
 |---|---:|---:|
-| Exponentielles `MUFU.EX2` | 3 | 2 |
-| Multiplications `FMUL` | 18 | 17 |
-| Multiplications-additions `FFMA` | 1 | 0 |
-| Variante `FFMA.FTZ` | 12 | 12 |
-| Produits matriciels `HMMA.16816.F32.BF16` | 32 | 32 |
-| Registres par thread | 78 | 78 |
-| Mémoire partagée annoncée par Triton (octets) | 71 168 | 71 168 |
-| Instructions, remplissage `NOP` inclus | 1 360 | 1 360 |
+| Exponentials (`MUFU.EX2`) | 3 | 2 |
+| Multiplications (`FMUL`) | 18 | 17 |
+| Fused multiply-adds (`FFMA`) | 1 | 0 |
+| `FFMA.FTZ` variant | 12 | 12 |
+| Matrix products (`HMMA.16816.F32.BF16`) | 32 | 32 |
+| Registers per thread | 78 | 78 |
+| Shared memory reported by Triton (bytes) | 71,168 | 71,168 |
+| Instructions including `NOP` padding | 1,360 | 1,360 |
 
-Diffs dans l'archive : `etape-21/tuile-unique.patch`.
+The [patch archive](correctifs.zip) contains `etape-21/tuile-unique.patch`.
 
-## Etape 22
+<a name="etape-22"></a>
 
-**QSA, fusionner les partitions.** À 8 191 tokens, la fusion des 33 partitions réduit de 2 112 à 528 le nombre de poids FP32 lus par couche, soit 63 360 octets de lectures logiques évitées sur dix couches par pas.
+## Stage 22
 
-**Vérification numérique et trafic**
+**Merge QSA partitions.** At 8,191 tokens, merging 33 partitions read 528 FP32 weights per layer, down from 2,112. This saved 63,360 bytes of logical reads across ten layers per step.
 
-| Essai | Partitions utiles | Vecteurs lus, original / précédent / candidat, éléments FP32 par couche | LSE lues, original / précédent / candidat |
+**Numerical checks and traffic**
+
+| Test | Useful partitions | Vector elements read, original / previous / candidate (FP32 elements per layer) | LSE values read, original / previous / candidate |
 |---|---:|---:|---:|
-| Longueur visible 64 | 1 | 135 168 / 4 096 / 4 096 | 528 / 2 112 / 528 |
-| Longueur visible 777 | 13 | 135 168 / 53 248 / 53 248 | 528 / 2 112 / 528 |
-| Longueur visible 8 191 | 33 | 135 168 / 135 168 / 135 168 | 528 / 2 112 / 528 |
-| Longueur visible 8 192 | 32 | 135 168 / 131 072 / 131 072 | 528 / 2 112 / 528 |
+| Visible length 64 | 1 | 135,168 / 4,096 / 4,096 | 528 / 2,112 / 528 |
+| Visible length 777 | 13 | 135,168 / 53,248 / 53,248 | 528 / 2,112 / 528 |
+| Visible length 8,191 | 33 | 135,168 / 135,168 / 135,168 | 528 / 2,112 / 528 |
+| Visible length 8,192 | 32 | 135,168 / 131,072 / 131,072 | 528 / 2,112 / 528 |
 
-**Compilation et limite de performance**
+**Compilation and performance limits**
 
-| Fusion avec 33 partitions | Blocs par tête | Warps par bloc | Registres par thread | Pile, octets | Mémoire partagée dynamique par bloc, octets | Sites PTX de lecture LSE par bloc |
+| Merge with 33 partitions | Blocks per head | Warps per block | Registers per thread | Stack, bytes | Dynamic shared memory per block, bytes | PTX LSE load sites per block |
 |---|---:|---:|---:|---:|---:|---:|
 | Original | 1 | 2 | 156 | 0 | 256 | 1 |
-| Correctif précédent | 4 | 2 | 80 | 0 | 512 | 1 |
-| Candidat retenu | 1 | 2 | 138 | 0 | 512 | 1 |
-| Essai d'une seule tuile de 256 | 1 | 8 | 60 | 0 | 4 096 | 17 |
+| Previous patch | 4 | 2 | 80 | 0 | 512 | 1 |
+| Selected candidate | 1 | 2 | 138 | 0 | 512 | 1 |
+| Single-tile experiment, width 256 | 1 | 8 | 60 | 0 | 4,096 | 17 |
 
-Diffs dans l'archive : `etape-22/apres-partitions-vides.patch`, `etape-22/qsa-fusion.patch`.
+The [patch archive](correctifs.zip) contains `etape-22/apres-partitions-vides.patch`, `etape-22/qsa-fusion.patch`.
 
-## Etape 23
+<a name="etape-23"></a>
 
-**Projeter la sortie et réinjecter.** Le noyau de réinjection compilé pour SM120 perd 17 instructions et le rejeu CPU préserve bit à bit 4 465 512 valeurs BF16 sur 218 positions synthétiques.
+## Stage 23
 
-**Ce que change le code machine**
+**Project and reinject the output.** The reinjection kernel used 17 fewer SM120 instructions. All 4,465,512 BF16 values across 218 synthetic positions matched bit for bit in CPU replay.
 
-| Entrées | Positions | Lancement dépendant PDL | Instructions SASS jusqu'à EXIT, origine → candidat | Registres par thread, origine → candidat |
+**Machine-code differences**
+
+| Inputs | Positions | Programmatic dependent launch (PDL) | SASS instructions through EXIT, original → candidate | Registers per thread, original → candidate |
 |---|---:|---|---:|---:|
-| Alignées | 1 et 17 | Désactivé | 359 → 342 | 40 → 40 |
-| Alignées | 1 et 17 | Activé | 361 → 344 | 40 → 38 |
-| Vues décalées | 17 | Désactivé | 375 → 358 | 40 → 40 |
-| Vues décalées | 17 | Activé | 377 → 360 | 40 → 40 |
+| Aligned | 1 and 17 | Off | 359 → 342 | 40 → 40 |
+| Aligned | 1 and 17 | On | 361 → 344 | 40 → 38 |
+| Offset views | 17 | Off | 375 → 358 | 40 → 40 |
+| Offset views | 17 | On | 377 → 360 | 40 → 40 |
 
-**Équivalence et alias**
+**Equivalence and aliasing**
 
-| Tenseur | Valeurs BF16 comparées | Écarts bit à bit |
+| Tensor | BF16 values compared | Bitwise mismatches |
 |---|---:|---:|
-| Sortie de la projection | 446 464 | 0 |
-| Résidu à quatre flux | 1 785 856 | 0 |
-| Sortie normalisée | 1 785 856 | 0 |
-| Entrée du MoE | 446 464 | 0 |
-| Prochains logits d'injection | 872 | 0 |
+| Projection output | 446,464 | 0 |
+| Four-stream residual | 1,785,856 | 0 |
+| Normalized output | 1,785,856 | 0 |
+| MoE input | 446,464 | 0 |
+| Next injection logits | 872 | 0 |
 
-Diffs dans l'archive : `etape-23/dispatch.patch`, `etape-23/strides.patch`.
+The [patch archive](correctifs.zip) contains `etape-23/dispatch.patch`, `etape-23/strides.patch`.
 
-## Etape 24
+<a name="etape-24"></a>
 
-**Router vers les experts.** Quand le masque a déjà la bonne longueur, le routeur évite une vue PyTorch par appel et économise 1,63 µs de CPU en médiane appariée dans la première série.
+## Stage 24
 
-Le résultat porte sur la préparation à l'entrée de select_experts lorsque le masque a déjà la bonne longueur.
+**Route tokens to experts.** When the mask already had the required length, avoiding one PyTorch view per router call saved a paired median of 1.63 µs of CPU time in the first series.
 
-**Vérification et chronométrage**
+These measurements cover preparation at the entry to `select_experts` when the mask already has the required length.
 
-| Chemin à un token | Médiane origine | Médiane patch | Médiane du gain par paire | Tranches sur 40 appels, origine / patch |
+**Equivalence and timing**
+
+| Single-token path | Original median | Patched median | Median paired time saved | Slices in 40 calls, original / patched |
 |---|---:|---:|---:|---:|
-| Utilitaire seul, longueur exacte | 2,69 µs | 0,69 µs | 2,01 µs | voir le profil du routeur |
-| Entrée du routeur, longueur exacte | 12,25 µs | 10,38 µs | 1,63 µs | 40 / 0 |
-| Entrée du routeur, masque plus long | 12,09 µs | 12,12 µs | 0,10 µs | 40 / 40 |
-| Entrée du routeur, masque absent | 9,67 µs | 9,80 µs | 0,01 µs | 0 / 0 |
+| Utility only, exact length | 2.69 µs | 0.69 µs | 2.01 µs | See router profile |
+| Router entry, exact length | 12.25 µs | 10.38 µs | 1.63 µs | 40 / 0 |
+| Router entry, longer mask | 12.09 µs | 12.12 µs | 0.10 µs | 40 / 40 |
+| Router entry, no mask | 9.67 µs | 9.80 µs | 0.01 µs | 0 / 0 |
 
-Diffs dans l'archive : `etape-24/masque-routage.patch`.
+The [patch archive](correctifs.zip) contains `etape-24/masque-routage.patch`.
 
-## Etape 25
+<a name="etape-25"></a>
 
-**Exécuter les experts et agréger.** Pour un pas à un token avec les experts Triton FP8, le correctif évite 40 remplissages d'un scalaire int32 sur les 40 couches et supprime la lecture du compteur par les deux noyaux de projection.
+## Stage 25
 
-Le tableau RTX compare deux backends sur les traces historiques. Le correctif qui évite le remplissage scalaire a été étudié séparément.
+**Run the experts and combine their outputs.** For a single-token step with Triton FP8 experts, the patch avoided 40 int32 scalar fills across 40 layers and removed the counter read from both projection kernels.
 
-**Quand le changement s'applique**
+The RTX table compares two backends on historical traces. The experiment on skipping the scalar fill ran separately.
 
-| Opération | Mode automatique de la campagne | Triton forcé |
+**Operations by backend**
+
+| Operation | Automatic mode used in the campaign | Forced Triton |
 |---|---|---|
-| Préparer | Le chemin sans DP/EP quantifie les états, puis DeepGEMM regroupe les lignes par expert et conserve la permutation inverse. | Après quantification, pour un petit lot admissible, une vue aplatie des IDs associe une tuile M à chaque route. Les lots plus grands passent par l'alignement. |
-| Projeter et activer | Un premier GEMM groupé produit les 1 024 valeurs gate/up. L'activation calcule SiLU(gate) × up et prépare les 512 valeurs quantifiées pour le second GEMM. | Un même lancement gate/up calcule les deux projections de 2 048 vers 512. Avec E8M0 actif, cette révision emprunte la branche activation puis requantification. Le second GEMM ramène 512 composantes à 2 048. |
-| Agréger | Après le second GEMM groupé, `deepgemm_unpermute_and_reduce` rétablit les routes et combine les contributions avec leurs poids. | Le second GEMM multiplie chaque contribution par son poids en FP32 avant conversion BF16. En mode ordinaire, `moe_sum` additionne les huit lignes. |
+| Prepare | With DP/EP disabled, the backend quantizes the states, then DeepGEMM groups rows by expert and saves the inverse permutation. | After quantization, eligible small batches use a flattened view of the IDs to assign one M tile to each route. Larger batches use the alignment path. |
+| Project and activate | The first grouped GEMM produces 1,024 gate/up values. The activation computes SiLU(gate) × up and prepares 512 quantized values for the second GEMM. | One gate/up launch computes both projections from 2,048 to 512. With E8M0 active, this revision runs activation followed by requantization. The second GEMM maps 512 components back to 2,048. |
+| Aggregate | After the second grouped GEMM, `deepgemm_unpermute_and_reduce` restores route order and combines contributions using their weights. | The second GEMM multiplies each contribution by its weight in FP32 before converting to BF16. In ordinary decoding, `moe_sum` adds the eight rows. |
 
-**Ce que montre la RTX PRO 6000**
+**RTX PRO 6000 results**
 
-| Passage | Auto (tok/s) | Triton forcé (tok/s) | Écart | Réponses aux IDs identiques, Triton face aux témoins 1 / 16 |
+| Pass | Auto (tok/s) | Forced Triton (tok/s) | Change | Responses with identical IDs, Triton vs baseline periods 1 / 16 |
 |---|---:|---:|---:|---:|
-| Premier passage, arrêt naturel | 130,87 | 123,59 | −5,56 % | 13/32 et 13/32 |
-| Répétition, arrêt naturel | 135,83 | 144,61 | +6,47 % | 13/32 et 13/32 |
-| 64 tokens imposés | 123,22 | 131,12 | +6,41 % | 12/32 et 13/32 |
+| First pass, natural stopping | 130.87 | 123.59 | −5.56% | 13/32 and 13/32 |
+| Repeat, natural stopping | 135.83 | 144.61 | +6.47% | 13/32 and 13/32 |
+| 64 output tokens required | 123.22 | 131.12 | +6.41% | 12/32 and 13/32 |
 
-Diffs dans l'archive : `etape-25/etape-25.patch`.
+The [patch archive](correctifs.zip) contains `etape-25/etape-25.patch`.
 
-## Etape 26
+<a name="etape-26"></a>
 
-**Finir la pile.** Lorsque l'écriture directe dans le tampon MTP est possible, le correctif évite une copie par appel et 32 Kio de trafic logique par position, avec parité bit à bit dans le rejeu.
+## Stage 26
 
-| Mode | Référence avec `hc-sortie.patch` | Avec le nouveau correctif | Économie supplémentaire |
+**Finish the decoder stack.** Writing directly to the MTP buffer saved one copy per eligible call and 32 KiB of logical traffic per position. Outputs matched bit for bit in replay.
+
+| Mode | Baseline with `hc-sortie.patch` | With the new patch | Additional savings |
 |---|---|---|---|
-| Ordinaire, sans consommateur auxiliaire | Le noyau omet la sortie résiduelle | Même chemin | 0 octet. Les 16 Kio d'écriture déjà évités appartiennent au correctif précédent. |
-| MTP, écriture directe admissible | Le noyau écrit un temporaire puis `copy_` le transfère vers le tampon MTP | Le noyau écrit dans le préfixe actif du tampon MTP | Par position, 16 Kio de lecture et 16 Kio d'écriture. Par appel de N positions, une demande de temporaire de N × 16 Kio disparaît. |
+| Ordinary decoding, no auxiliary consumer | The kernel omits the residual output | Same path | 0 bytes. The previous patch already avoided the 16 KiB write. |
+| MTP, direct write eligible | The kernel writes a temporary, then `copy_` transfers it to the MTP buffer | The kernel writes to the active prefix of the MTP buffer | 16 KiB of reads and 16 KiB of writes saved per position. A call with N positions also avoids requesting an N × 16 KiB temporary. |
 
-Diffs dans l'archive : `etape-26/mtp-direct.patch`.
+The [patch archive](correctifs.zip) contains `etape-26/mtp-direct.patch`.
 
-## Etape 27
+<a name="etape-27"></a>
 
-**Choisir les positions à évaluer.** À une requête sur une carte, le correctif évite la copie des lignes vers la tête de vocabulaire, avec 48 cas contrôlés sur CPU et 1 489 920 logits BF16 identiques avec des poids synthétiques.
+## Stage 27
 
-**Quelles lignes la tête reçoit**
+**Select positions for the vocabulary head.** For a single request on one device, the patch avoided copying rows into the vocabulary head. The CPU checks covered 48 cases, and all 1,489,920 BF16 logits from synthetic weights matched.
 
-| Appel | T | L | Lignes sélectionnées, indices à partir de zéro |
+**Rows sent to the vocabulary head**
+
+| Call | T | L | Selected rows, zero-based indices |
 |---|---:|---:|---|
-| Préremplissage d'une tranche de 128, tampon de 160 | 128 | 1 | 127 |
-| Décodage avec un token, même si le tampon contient huit lignes | 1 | 1 | 0 |
-| Vérification de trois brouillons | 4 | 4 | 0, 1, 2, 3 |
-| Fin de préremplissage et trois brouillons, tampon de 32 | 15 | 4 | 11, 12, 13, 14 |
+| Prefill of a 128-token chunk, buffer of 160 | 128 | 1 | 127 |
+| Single-token decode, even with eight rows in the buffer | 1 | 1 | 0 |
+| Verifying three draft tokens | 4 | 4 | 0, 1, 2, 3 |
+| End of prefill plus three draft tokens, buffer of 32 | 15 | 4 | 11, 12, 13, 14 |
 
-**Vérification et mesures**
+**Verification and timings**
 
-| Sélection | Original (µs) | Candidat (µs) | Opération de sélection du candidat |
+| Selection | Original (µs) | Candidate (µs) | Candidate selection operation |
 |---|---:|---:|---|
-| Préremplissage de 128 tokens, tampon de 160 | 14,37 | 4,29 | Vue par tranche |
-| Décodage, tampon d'une ligne | 12,06 | 1,30 | Tenseur transmis directement |
-| Décodage, tampon de huit lignes | 9,66 | 3,45 | Vue par tranche |
-| Trois brouillons, tampon de quatre lignes | 23,74 | 1,94 | Tenseur transmis directement |
-| Trois brouillons, tampon de huit lignes | 25,53 | 4,15 | Vue par tranche |
-| Deux requêtes, témoin de repli | 25,26 | 24,07 | Indexation avancée des deux côtés |
+| 128-token prefill, buffer of 160 | 14.37 | 4.29 | Slice view |
+| Decode, one-row buffer | 12.06 | 1.30 | Pass tensor directly |
+| Decode, eight-row buffer | 9.66 | 3.45 | Slice view |
+| Three draft tokens, four-row buffer | 23.74 | 1.94 | Pass tensor directly |
+| Three draft tokens, eight-row buffer | 25.53 | 4.15 | Slice view |
+| Two requests, fallback control | 25.26 | 24.07 | Advanced indexing in both versions |
 
-Diffs dans l'archive : `etape-27/selection-lignes.patch`.
+The [patch archive](correctifs.zip) contains `etape-27/selection-lignes.patch`.
 
-## Etape 28
+<a name="etape-28"></a>
 
-**Calculer les logits.** Supprimer une vue économise 3,00 µs sur CPU avec les logits précalculés. L'essai qui comprend la projection dense favorise chaque version dans quatre des huit paires.
+## Stage 28
 
-Lorsque le produit matriciel complet fait partie du chronomètre, chacune des deux versions est plus rapide dans quatre paires sur huit.
+**Compute logits.** Removing a view saved 3.00 µs on CPU with precomputed logits. When the timing included the dense projection, each version won four of the eight pairs.
 
-**Vérification**
+With the entire matrix product included in the timing, each version was faster in four of the eight pairs.
 
-| Contrôle | Résultat observé |
+**Verification**
+
+| Check | Observed result |
 |---|---|
-| Projection dense, lots de 1, 4 et 8 positions, entrées décalées, lignes ex aequo, puis lot vide | **3 228 160 logits BF16** et **3 228 160 logprobs FP32** calculées par `torch.log_softmax` identiques bit à bit entre les deux chemins. Même argmax et mêmes indices du top-5. Forme vide (0, 248320) préservée. |
-| Largeur exacte, padding de 64 colonnes, largeur inférieure à la limite | Stockage partagé avec la sortie de tête. Troncature vérifiée pour le padding. |
-| Demande de sortie locale, rassemblement simulé avec padding, rassemblement simulé renvoyant `None` | Même nombre d'appels et mêmes résultats. Le contrôle utilise une doublure locale pour la communication TP. |
-| Fonction archivée `compute_topk_scores`, lots de 1 et 4 positions | Pour chaque mode, 30 scores FP32 et 30 IDs identiques, ainsi que 5 rangs identiques. Chaque ligne inclut le top-5 et un ID distinct hors de ce top-5. Écart absolu maximal de logprob face à l'oracle PyTorch de 0,00000573 (arrondi par excès). |
+| Dense projection, batches of 1, 4 and 8 positions, offset inputs, tied rows, then an empty batch | All **3,228,160 BF16 logits** and **3,228,160 FP32 logprobs** computed with `torch.log_softmax` matched bit for bit. Both paths gave the same argmax and top-5 indices and preserved the empty shape (0, 248320). |
+| Exact width, 64 columns of padding, width below the limit | Storage was shared with the head output. Truncation was verified on the padded output. |
+| Local output requested, simulated gather with padding, simulated gather returning `None` | Both versions made the same number of calls and produced the same results. The check used a local stand-in for tensor-parallel communication. |
+| Archived `compute_topk_scores`, batches of 1 and 4 positions | For each mode, 30 FP32 scores, 30 IDs and 5 ranks matched. Each row included the top 5 and a separate ID outside the top 5. Maximum absolute logprob difference against the PyTorch reference was 0.00000573, rounded up. |
 
-**Temps mesurés**
+**Timings**
 
-| Mesure locale | Référence, médiane | Candidat, médiane | Lecture des paires |
+| Local measurement | Baseline median | Candidate median | Paired results |
 |---|---:|---:|---|
-| Entrée `compute_logits`, projection remplacée par une sortie déjà calculée. 20 blocs de 5 000 appels par variante | 13,23 µs | 8,65 µs | 16 blocs sur 20 favorisent le candidat. Médiane des différences appariées de 3,00 µs. |
-| Entrée identique avec projection dense BF16, une position. 8 blocs d'un appel par variante | 144,42 ms | 151,17 ms | 4 blocs sur 8 favorisent le candidat. Différences référence moins candidat de -93,98 à +51,02 ms. |
+| `compute_logits` entry point with precomputed projection output. 20 blocks of 5,000 calls per variant | 13.23 µs | 8.65 µs | The candidate was faster in 16 of 20 blocks. The median paired difference was 3.00 µs. |
+| Same entry point with a dense BF16 projection, one position. 8 blocks of one call per variant | 144.42 ms | 151.17 ms | The candidate was faster in 4 of 8 blocks. Baseline minus candidate ranged from -93.98 to +51.02 ms. |
 
-Diffs dans l'archive : `etape-28/vue-vocabulaire.patch`.
+The [patch archive](correctifs.zip) contains `etape-28/vue-vocabulaire.patch`.
 
-## Etape 29
+<a name="etape-29"></a>
 
-**Appliquer les contraintes.** Pour une requête sans traitement actif, le raccourci ajouté au correctif top-k/top-p économise 5,94 puis 4,38 µs de CPU par appel au sampler dans deux processus indépendants.
+## Stage 29
 
-**Chronométrage local**
+**Apply sampling constraints.** For one request with no active processing, the shortcut added to the top-k/top-p patch saved 5.94 and 4.38 µs of CPU time per sampler call in two independent processes.
 
-| Cas | Vocabulaire | Original | Top-k/p seul | Nouveau seul | Cumul | Gain suppl. | Quartiles du gain | Paires favorables |
+**Local timings**
+
+| Case | Vocabulary | Original | Top-k/p only | New patch only | Combined | Additional time saved | Quartiles of time saved | Pairs favoring the candidate |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 requête, tout neutre | 248320 | 7,25 | 7,23 | 1,27 | 1,27 | 5,94 | 5,56 à 6,28 | 16/16 |
-| 8 requêtes, tout neutre | 248320 | 7,25 | 6,86 | 4,61 | 5,16 | 1,68 | 1,06 à 2,32 | 16/16 |
-| 1 requête, top-k différé | 248320 | 157,11 | 161,39 | 134,94 | 134,23 | 28,25 | 18,74 à 35,64 | 15/16 |
-| 8 requêtes, un top-k différé | 257 | 82,55 | 80,39 | 71,41 | 71,71 | 6,89 | -1,97 à 16,69 | 10/16 |
-| 1 requête, top-k appliqué sur CPU | 257 | 256,39 | 236,93 | 223,16 | 190,93 | 48,95 | 24,35 à 64,64 | 15/16 |
-| 1 requête, biais et pénalités, appels aux noyaux remplacés | 257 | 84,61 | 80,14 | 48,49 | 51,16 | 29,85 | 27,34 à 35,81 | 15/16 |
+| 1 request, all settings neutral | 248320 | 7.25 | 7.23 | 1.27 | 1.27 | 5.94 | 5.56 to 6.28 | 16/16 |
+| 8 requests, all settings neutral | 248320 | 7.25 | 6.86 | 4.61 | 5.16 | 1.68 | 1.06 to 2.32 | 16/16 |
+| 1 request, deferred top-k | 248320 | 157.11 | 161.39 | 134.94 | 134.23 | 28.25 | 18.74 to 35.64 | 15/16 |
+| 8 requests, one deferred top-k | 257 | 82.55 | 80.39 | 71.41 | 71.71 | 6.89 | -1.97 to 16.69 | 10/16 |
+| 1 request, top-k applied on CPU | 257 | 256.39 | 236.93 | 223.16 | 190.93 | 48.95 | 24.35 to 64.64 | 15/16 |
+| 1 request with bias and penalties, kernel calls stubbed | 257 | 84.61 | 80.14 | 48.49 | 51.16 | 29.85 | 27.34 to 35.81 | 15/16 |
 
-Diffs dans l'archive : `etape-29/gardes-hote.patch`.
+The [patch archive](correctifs.zip) contains `etape-29/gardes-hote.patch`.
 
-## Etape 30
+<a name="etape-30"></a>
 
-**Choisir le prochain ID.** Pour une requête sans logprobs, lire directement les paramètres économise 9,10 µs de CPU par appel à get_logprobs_dims, avec les mêmes sorties sur 120 appels au sampler par version.
+## Stage 30
 
-**Temps mesurés sur l'hôte**
+**Choose the next token ID.** For one request without logprobs, reading the parameters directly saved 9.10 µs of CPU time per call to get_logprobs_dims. Sampler outputs matched across 120 calls per version.
 
-| Requêtes et scores demandés | Original, µs CPU | Candidat, µs CPU | Gain apparié, µs CPU | Paires favorables |
+**Host timings**
+
+| Requests and requested scores | Original, CPU µs | Candidate, CPU µs | Paired time saved, CPU µs | Pairs favoring the candidate |
 |---|---:|---:|---:|---:|
-| 1, sans logprobs | 11,85 | 2,57 | 9,10 | 24/24 |
-| 1, score du token tiré | 12,74 | 3,29 | 9,85 | 24/24 |
-| 1, top-5 | 12,88 | 3,09 | 10,05 | 24/24 |
-| 1, 256 IDs personnalisés | 13,35 | 3,16 | 10,49 | 24/24 |
-| 2, demandes mixtes | 12,54 | 13,16 | -0,14 | 11/24 |
-| 8, demandes mixtes | 12,42 | 13,57 | -0,45 | 8/24 |
+| 1, no logprobs | 11.85 | 2.57 | 9.10 | 24/24 |
+| 1, sampled-token score | 12.74 | 3.29 | 9.85 | 24/24 |
+| 1, top 5 | 12.88 | 3.09 | 10.05 | 24/24 |
+| 1, 256 custom IDs | 13.35 | 3.16 | 10.49 | 24/24 |
+| 2, mixed requests | 12.54 | 13.16 | -0.14 | 11/24 |
+| 8, mixed requests | 12.42 | 13.57 | -0.45 | 8/24 |
 
-Diffs dans l'archive : `etape-30/metadata.patch`.
+The [patch archive](correctifs.zip) contains `etape-30/metadata.patch`.
 
-## Etape 31
+<a name="etape-31"></a>
 
-**Éventuellement proposer et vérifier.** Sur 7 941 tours spéculatifs reconstitués, le proposant n-grammes effectue 74,97 % de comparaisons de tokens actives sous masque en moins tout en conservant les trois identifiants proposés.
+## Stage 31
 
-Sur la RTX, le noyau d'origine est plus rapide sur cinq des six distributions de l'essai CUDA. Sur le serveur à 64 tokens, le débit varie de +0,41 % et +0,84 % sur les deux paires.
+**Draft and verify tokens when speculation is enabled.** Across 7,941 reconstructed speculative rounds, the n-gram proposer made 74.97% fewer active token comparisons under the mask and returned the same three draft IDs.
 
-**Vérifications d'équivalence**
+On the RTX, the original kernel was faster on five of the six CUDA input distributions. Server throughput at 64 tokens changed by +0.41% and +0.84% in the two pairs.
 
-| Contrôle exécuté | Résultat |
+**Equivalence checks**
+
+| Check performed | Result |
 |---|---|
-| Point d'entrée original et corrigé `NgramGPUSpeculator.propose` sous l'interpréteur Triton | 1 348 lignes comparées à un oracle indépendant. Aucun écart sur les IDs, le score global ou l'état fourni. |
-| Couverture du point d'entrée | 1 020 lignes pour toutes les suites binaires de 0 à 7 tokens sous quatre configurations, 232 lignes pour les longueurs limites, strides et permutations, puis un préfixe réel de chacune des 96 requêtes en lot de 1. Les appels à blanc conservent leurs tampons. |
-| Rejeu exhaustif des entrées de la période 5 | Sur 9 957 positions, un oracle par tuples, la recherche par début et la recherche par fin obtiennent le même score global. Les 96 positions sur le prompt seul sont des contrôles supplémentaires. Les masques de travail ont été comptés sur les 7 941 vrais tours reconstitués. |
-| Vérificateur et état vLLM | Sur 15 lignes avec logits synthétiques, `GPUModelRunner.sample` appelle le vérificateur ou le sampler ordinaire. `post_update` produit les IDs, longueurs, compteurs de tokens calculés, derniers IDs, historiques et histogrammes attendus. Deux emplacements inactifs dans chaque lot ont aussi été contrôlés. |
+| Original and patched `NgramGPUSpeculator.propose` entry points under the Triton interpreter | 1,348 rows compared with an independent reference. IDs, overall score and supplied state matched throughout. |
+| Entry-point coverage | 1,020 rows covered all binary sequences of 0 to 7 tokens under four configurations. Another 232 rows covered boundary lengths, strides and permutations, followed by one real prefix from each of the 96 batch-of-one requests. Dry runs preserved their buffers. |
+| Full replay of period 5 inputs | A tuple-based reference, a search from the beginning and a search from the end produced the same overall score on all 9,957 positions. The 96 prompt-only positions provided additional controls. Work masks were counted across all 7,941 reconstructed drafting rounds. |
+| Verifier and vLLM state | On 15 rows with synthetic logits, `GPUModelRunner.sample` called either the verifier or the ordinary sampler. `post_update` produced the expected IDs, lengths, computed-token counts, last IDs, histories and histograms. Two inactive slots in each batch were also checked. |
 
-**Ce que montrent les traces RTX PRO 6000**
+**RTX PRO 6000 traces**
 
-| Phase | Débit 10s (tok/s) | Débit 11s (tok/s) | Tours 11s reconstitués / serveur | Brouillons vérifiés | Acceptés serveur | Acceptés visibles au rejeu |
+| Phase | Profile 10s throughput (tok/s) | Profile 11s throughput (tok/s) | Profile 11s rounds, replay / server | Draft tokens verified | Accepted by server | Accepted tokens visible in replay |
 |---|---:|---:|---:|---:|---:|---:|
-| Naturel, premier passage | 128,16 | 124,92 | 3 306 / 3 306 | 9 918 | 729 | 725 |
-| Naturel, répétition | 147,12 | 139,90 | 3 175 / 3 175 | 9 525 | 656 | 651 |
-| 64 tokens imposés | 136,00 | 144,97 | 1 460 / 1 460 | 4 380 | 579 | 567 |
+| Natural length, first pass | 128.16 | 124.92 | 3,306 / 3,306 | 9,918 | 729 | 725 |
+| Natural length, repeat | 147.12 | 139.90 | 3,175 / 3,175 | 9,525 | 656 | 651 |
+| 64 output tokens required | 136.00 | 144.97 | 1,460 / 1,460 | 4,380 | 579 | 567 |
 
-**Code compilé pour SM120**
+**SM120 compilation**
 
-| Noyau de recherche, spécialisation du profil 11s | Original | Corrigé |
+| Search kernel, profile 11s specialization | Original | Patched |
 |---|---:|---:|
-| Sites d'instruction de chargement global SASS (`LDG`) | 32 | 14 |
-| Instructions SASS hors NOP | 294 | 229 |
-| Taille de la section de code machine | 4 864 octets | 3 840 octets |
-| Registres par thread | 36 | 34 |
-| Mémoire partagée par bloc | 32 octets | 32 octets |
-| Spills en lecture / écriture | 0 / 0 octet | 0 / 0 octet |
+| SASS global-load instruction sites (`LDG`) | 32 | 14 |
+| SASS instructions excluding NOPs | 294 | 229 |
+| Machine-code section size | 4,864 bytes | 3,840 bytes |
+| Registers per thread | 36 | 34 |
+| Shared memory per block | 32 bytes | 32 bytes |
+| Read / write spills | 0 / 0 byte | 0 / 0 byte |
 
-Diffs dans l'archive : `etape-31/scan-ngram.patch`.
+The [patch archive](correctifs.zip) contains `etape-31/scan-ngram.patch`.
 
-## Etape 32
+<a name="etape-32"></a>
 
-**Mettre à jour la requête.** Au dernier rejeu à une requête, le raccourci de restitution des identifiants économise 0,495 µs de CPU par appel en AR et 0,252 µs avec trois propositions n-grammes.
+## Stage 32
 
-**Restitution des IDs sur le CPU**
+**Update the request.** In the final single-request replay, returning IDs directly saved 0.495 µs of CPU time per call in autoregressive decoding and 0.252 µs with three n-gram proposals.
 
-| Requêtes × colonnes | Origine, µs | Candidat, µs | Économie appariée, µs | Paires favorables sur 24 |
+**Returning IDs to the CPU**
+
+| Requests × columns | Original, µs | Candidate, µs | Paired time saved, µs | Pairs favoring the candidate out of 24 |
 |---|---:|---:|---:|---:|
-| 1 × 1 | 2,566 | 2,068 | 0,495 | 21 |
-| 1 × 4 | 2,078 | 1,852 | 0,252 | 18 |
-| 1 × 8 | 1,792 | 1,639 | 0,218 | 17 |
-| 2 × 1 | 1,637 | 1,764 | -0,236 | 8 |
-| 8 × 4 | 4,169 | 4,268 | -0,043 | 9 |
-| 32 × 4 | 12,339 | 12,639 | -0,206 | 8 |
-| 128 × 8 | 111,688 | 109,101 | -2,337 | 10 |
+| 1 × 1 | 2.566 | 2.068 | 0.495 | 21 |
+| 1 × 4 | 2.078 | 1.852 | 0.252 | 18 |
+| 1 × 8 | 1.792 | 1.639 | 0.218 | 17 |
+| 2 × 1 | 1.637 | 1.764 | -0.236 | 8 |
+| 8 × 4 | 4.169 | 4.268 | -0.043 | 9 |
+| 32 × 4 | 12.339 | 12.639 | -0.206 | 8 |
+| 128 × 8 | 111.688 | 109.101 | -2.337 | 10 |
 
-**Historique et compteurs dans le noyau Triton**
+**History and counters in the Triton kernel**
 
-| Colonnes | Instructions SASS hors NOP, origine / candidat | Lectures globales LDG | Branchements BRA | Registres |
+| Columns | SASS instructions excluding NOPs, original / candidate | Global loads (LDG) | BRA branches | Registers |
 |---:|---:|---:|---:|---:|
 | 1 | 170 / 85 | 24 / 9 | 8 / 2 | 30 / 28 |
 | 2 | 174 / 100 | 24 / 11 | 8 / 4 | 30 / 28 |
@@ -753,77 +817,83 @@ Diffs dans l'archive : `etape-31/scan-ngram.patch`.
 | 8 | 174 / 174 | 24 / 24 | 8 / 8 | 30 / 30 |
 | 17 | 174 / 174 | 24 / 24 | 8 / 8 | 30 / 30 |
 
-Diffs dans l'archive : `etape-32/historique.patch`, `etape-32/sortie-lot-un.patch`.
+The [patch archive](correctifs.zip) contains `etape-32/historique.patch`, `etape-32/sortie-lot-un.patch`.
 
-## Etape 33
+<a name="etape-33"></a>
 
-**Détokeniser au fil de l'eau.** Les 139 150 fragments sont identiques et le gain CPU atteint 8,6 à 9,5 % sur les groupes appariés de huit requêtes, tandis que les rejeux complets donnent un gain de 8,7 % puis une perte de 1,2 %.
+## Stage 33
 
-**Mesure sur les identifiants historiques**
+**Detokenize incrementally.** All 139,150 fragments matched. Paired groups of eight requests used 8.6% to 9.5% less CPU time. The two full replays showed an 8.7% gain and a 1.2% regression.
 
-| Lot | vLLM original | Lecture unique | Étape 33 | Réduction appariée face à la lecture unique | Blocs favorables face à la lecture unique |
+**Measurements on archived token IDs**
+
+| Batch | Original vLLM | Single-read variant | Stage 33 | Paired reduction vs single-read variant | Blocks favoring candidate vs single-read variant |
 |---|---:|---:|---:|---:|---:|
-| Position 01, 96 réponses | 222,38 ms | 146,44 ms | 153,36 ms | -3,0 % | 11/24 |
-| Matrice, 16 positions et 1 536 réponses | 2 275,37 ms | 1 716,63 ms | 1 602,84 ms | 8,7 % | 10/12 |
+| Period 01, 96 responses | 222.38 ms | 146.44 ms | 153.36 ms | -3.0% | 11/24 |
+| Matrix, 16 periods and 1,536 responses | 2,275.37 ms | 1,716.63 ms | 1,602.84 ms | 8.7% | 10/12 |
 
-**Mesure sur les identifiants historiques**
+**Measurements on archived token IDs**
 
-| Contre-mesure, processeur logique 12 | Original | Lecture unique | Étape 33 | Réduction appariée face à la lecture unique | Blocs favorables |
+| Repeat measurement, logical CPU 12 | Original | Single-read variant | Stage 33 | Paired reduction vs single-read variant | Blocks favoring candidate |
 |---|---:|---:|---:|---:|---:|
-| 96 réponses, six rejeux par passage | 114,82 ms | 92,06 ms | 84,16 ms | 8,0 % | 11/18 |
-| 1 536 réponses, un rejeu par passage | 2 134,94 ms | 1 711,73 ms | 1 778,57 ms | -1,2 % | 5/12 |
+| 96 responses, six replays per pass | 114.82 ms | 92.06 ms | 84.16 ms | 8.0% | 11/18 |
+| 1,536 responses, one replay per pass | 2,134.94 ms | 1,711.73 ms | 1,778.57 ms | -1.2% | 5/12 |
 
-**Mesure sur les identifiants historiques**
+**Measurements on archived token IDs**
 
-| Processeur logique | Lecture unique | Candidat | Réduction du temps CPU | Groupes favorables | Positions favorables |
+| Logical CPU | Single-read variant | Candidate | CPU time reduction | Groups favoring candidate | Periods favoring candidate |
 |---|---:|---:|---:|---:|---:|
-| 6 | 1 507,06 ms | 1 377,21 ms | 8,6 % | 160/192 | 16/16 |
-| 12 | 1 649,97 ms | 1 492,52 ms | 9,5 % | 170/192 | 16/16 |
+| 6 | 1,507.06 ms | 1,377.21 ms | 8.6% | 160/192 | 16/16 |
+| 12 | 1,649.97 ms | 1,492.52 ms | 9.5% | 170/192 | 16/16 |
 
-Diffs dans l'archive : `etape-33/depuis-lecture-unique.patch`, `etape-33/etape-33.patch`.
+The [patch archive](correctifs.zip) contains `etape-33/depuis-lecture-unique.patch`, `etape-33/etape-33.patch`.
 
-## Etape 34
+<a name="etape-34"></a>
 
-**Séparer contenu, raisonnement et outils.** Le parseur restitue les mêmes deltas aux mêmes trames sur 1 536 réponses et économise en médiane appariée 2,048 s de CPU sur le panel, soit 1,33 ms par réponse en moyenne.
+## Stage 34
 
-Sur la RTX, le débit à 64 tokens varie de +0,34 % et +0,72 % sur les deux paires. Pour les répétitions à longueur libre, il varie de +1,46 % puis -0,55 %.
+**Separate content, reasoning and tool calls.** Across 1,536 responses, the parser emitted matching deltas on the same frames. The paired median CPU saving was 2.048 s across the panel, or 1.33 ms per response on average.
 
-**Rejeu des trames archivées**
+On the RTX, throughput at 64 tokens changed by +0.34% and +0.72% in the two pairs. For repeated requests with unrestricted output length, the changes were +1.46% and -0.55%.
 
-| Graphie présente dans les fragments de texte | Occurrences | À cheval sur plusieurs trames |
+**Replay of archived frames**
+
+| Literal string in text fragments | Occurrences | Occurrences spanning multiple frames |
 |---|---:|---:|
 | `<function=` | 994 | 525 |
 | `</function>` | 850 | 755 |
-| `<parameter=` | 1 030 | 962 |
+| `<parameter=` | 1,030 | 962 |
 | `</parameter>` | 944 | 804 |
-| `<tool_call>` | 1 029 | 0 |
+| `<tool_call>` | 1,029 | 0 |
 | `</tool_call>` | 834 | 0 |
 | `</think>` | 12 | 0 |
 
-**Mesure locale**
+**Local measurements**
 
-| Temps cumulé pour le panel, en s | Original, médiane | Corrigé, médiane | Économie appariée, médiane |
+| Cumulative time across the panel, s | Original median | Patched median | Median paired time saved |
 |---|---:|---:|---:|
-| CPU total | 6,335 | 4,643 | 2,048 |
-| Création des instances | 1,742 | 0,427 | 1,284 |
-| Traitement des trames et boucle | 3,014 | 3,247 | -0,027 |
-| Comptage final du raisonnement | 1,579 | 0,969 | 0,660 |
-| Temps mural du rejeu local | 12,671 | 9,288 | 3,975 |
+| Total CPU | 6.335 | 4.643 | 2.048 |
+| Instance construction | 1.742 | 0.427 | 1.284 |
+| Frame processing and loop | 3.014 | 3.247 | -0.027 |
+| Final reasoning-token count | 1.579 | 0.969 | 0.660 |
+| Local replay wall time | 12.671 | 9.288 | 3.975 |
 
-Diffs dans l'archive : `etape-34/lexeur.patch`.
+The [patch archive](correctifs.zip) contains `etape-34/lexeur.patch`.
 
-## Etape 35
+<a name="etape-35"></a>
 
-**Sérialiser, transmettre, libérer.** Sur 96 réponses, les deux changements de sérialisation et de construction des objets économisent ensemble 30,35 ms de CPU (6,62 %) sur le trajet ASGI, en complément du correctif de journalisation.
+## Stage 35
 
-**Temps CPU**
+**Serialize, stream and release resources.** With the logging patch in place, the serialization and object-construction changes together saved 30.35 ms of CPU time (6.62%) over the ASGI path for 96 responses.
 
-| Référence et variante comparées | Économie par 96 réponses | Baisse relative | Intervalle de signes à 95 % | Blocs favorables |
+**CPU timings**
+
+| Baseline → variant | Time saved per 96 responses | Relative reduction | 95% sign-test interval | Blocks favoring candidate |
 |---|---:|---:|---:|---:|
-| Origine → sérialiseur direct | 20,64 ms | 4,14 % | 15,24 à 26,34 ms | 24/24 |
-| Journal → journal + sérialiseur direct | 16,77 ms | 3,55 % | 11,83 à 20,68 ms | 23/24 |
-| Journal → journal + champs connus | 10,91 ms | 2,89 % | 3,64 à 14,08 ms | 20/24 |
-| Journal → journal + les deux changements | 30,35 ms | 6,62 % | 25,15 à 35,63 ms | 24/24 |
-| Origine → journal + les deux changements | 38,88 ms | 7,81 % | 30,81 à 44,32 ms | 24/24 |
+| Original → direct serializer | 20.64 ms | 4.14% | 15.24 to 26.34 ms | 24/24 |
+| Logging patch → logging + direct serializer | 16.77 ms | 3.55% | 11.83 to 20.68 ms | 23/24 |
+| Logging patch → logging + known fields | 10.91 ms | 2.89% | 3.64 to 14.08 ms | 20/24 |
+| Logging patch → logging + both changes | 30.35 ms | 6.62% | 25.15 to 35.63 ms | 24/24 |
+| Original → logging + both changes | 38.88 ms | 7.81% | 30.81 to 44.32 ms | 24/24 |
 
-Diffs dans l'archive : `etape-35/champs-connus.patch`, `etape-35/serialiseur-direct.patch`.
+The [patch archive](correctifs.zip) contains `etape-35/champs-connus.patch`, `etape-35/serialiseur-direct.patch`.

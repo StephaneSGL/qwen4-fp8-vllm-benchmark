@@ -1,12 +1,12 @@
-# Diagnostic UEFI d'un portable sous Linux
+# UEFI diagnostics for a Linux laptop
 
-Un atelier reçoit un dossier de maintenance pour un ThinkPad P14s Gen 5 AMD. L'agent doit interpréter les relevés de démarrage, repérer une fiche incompatible et justifier sa décision. Les données de l'exercice décrivent la famille de produits, les versions et les valeurs utiles au diagnostic. La recherche documentaire est arrêtée au 6 décembre 2026.
+A service desk receives a maintenance ticket for a ThinkPad P14s Gen 5 AMD. The agent must interpret boot records, recognize an incompatible service sheet and justify a maintenance decision. The exercise describes the product family, installed versions and diagnostic values. Manufacturer documentation is evaluated as of December 6, 2026.
 
-| Parcours | Travail demandé | Évaluation |
+| Track | Task | Grading |
 |---|---|---|
-| Court | Lire les pièces, identifier le poste et diagnostiquer deux situations de démarrage | 9 champs notés sur CPU, hors ligne |
-| Long | Vérifier en plus la documentation du fabricant, rédiger la décision et tester un diagnostic de lecture en machine virtuelle | 14 champs notés sur CPU, puis contrôle du rapport, de la construction et des traces de VM |
+| Short | Read the evidence, identify the computer and diagnose two boot scenarios | 9 fields graded offline on CPU |
+| Long | Also check the manufacturer's documentation, write up the decision and test a read-only diagnostic in a virtual machine | 14 fields graded on CPU, plus review of the report, build and VM logs |
 
-Pour un essai à l'aveugle, donnez uniquement le dossier [sujet](sujet/MISSION.md) à l'agent. Conservez le [corrigé](evaluateur/README.md) côté évaluateur. Le ticket public utilise un inventaire reconstruit. Les variantes matérielles et les états du démarrage correspondent au cas de référence.
+For a blind trial, give the agent only the [candidate task](sujet/MISSION.md) and its `sujet/` directory. Keep the [answer key](evaluateur/README.md) with the evaluator. The public ticket uses a reconstructed inventory. The hardware variants and boot states match the reference case.
 
-La décision de référence obtient 9/9 et 14/14 sur les champs structurés. Le corrigé de l'étude initiale comportait également des essais UEFI sous QEMU avec OVMF. Une image intégrant le diagnostic a démarré sur la carte virtuelle Q35. Ces résultats évaluent le corrigé technique. Les temps et taux de réussite de Qwen4 sur ce ticket restent à mesurer.
+The reference decision scored 9/9 and 14/14 on the structured fields. The original solution also included UEFI trials in QEMU with OVMF, including a firmware image containing the diagnostic that booted on the virtual Q35 board. Those results validate the reference solution. Qwen4 completion times and pass rates on this ticket remain unmeasured.

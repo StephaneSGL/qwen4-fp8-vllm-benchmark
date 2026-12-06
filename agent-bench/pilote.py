@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Joue une mission du kit sur un serveur HTTP local compatible Chat Completions."""
+"""Run a kit mission against a local Chat Completions HTTP server."""
 import argparse
 import http.client
 import json
@@ -28,25 +28,25 @@ def conversation(args, mission, tours_max, appels_max, tokens_max, deadline):
             message = choix["message"]
             raison = choix["finish_reason"]
             if message["role"] != "assistant":
-                raise ValueError("Rôle de réponse incorrect")
+                raise ValueError("Unexpected response role")
             if raison == "length":
                 statut = "length"
                 break
             actions = message.get("tool_calls") or []
             if not actions:
                 if raison != "stop" or not isinstance(message.get("content"), str):
-                    raise ValueError("Réponse finale incomplète")
+                    raise ValueError("Incomplete final response")
                 texte = message["content"]
                 statut = "completed"
                 break
             if raison != "tool_calls" or not isinstance(actions, list):
-                raise ValueError("Lot d'actions incomplet")
+                raise ValueError("Incomplete tool-call batch")
             if appels + len(actions) > appels_max:
                 statut = "tool_budget"
                 break
             ids = [action["id"] for action in actions]
             if any(not isinstance(i, str) or not i for i in ids) or len(set(ids)) != len(ids):
-                raise ValueError("Identifiants d'outils absents ou dupliqués")
+                raise ValueError("Missing or duplicate tool-call IDs")
             messages.append({k: message[k] for k in ("role", "content", "tool_calls", "reasoning_content", "reasoning")
                              if k in message})
             for action in actions:
@@ -54,7 +54,7 @@ def conversation(args, mission, tours_max, appels_max, tokens_max, deadline):
                 arguments = json.loads(fonction["arguments"], object_pairs_hook=objet_unique,
                                        parse_constant=constante_invalide)
                 if action["type"] != "function" or not isinstance(arguments, dict):
-                    raise ValueError("Appel de fonction invalide")
+                    raise ValueError("Invalid function call")
                 retour = mission.call(fonction["name"], arguments)
                 appels += 1
                 messages.append({"role": "tool", "tool_call_id": action["id"],
@@ -71,15 +71,15 @@ def conversation(args, mission, tours_max, appels_max, tokens_max, deadline):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mission", choices=["court-ambre", "court-lilas", "long-etain", "long-opale", "courses"])
-    parser.add_argument("--modele", required=True, help="Nom servi par le serveur")
-    parser.add_argument("--serveur", default="http://127.0.0.1:8000/v1")
-    parser.add_argument("--kit", type=Path, default=Path("missions"), help="Dossier du kit extrait")
-    parser.add_argument("--tours", type=int, help="Nombre maximal de requêtes au modèle")
-    parser.add_argument("--secondes", type=int, help="Durée maximale de l'épisode")
-    parser.add_argument("--xhigh", action="store_true", help="Utiliser le client vLLM Qwen4 du benchmark")
+    parser.add_argument("--model", "--modele", dest="modele", metavar="MODEL", required=True, help="Model ID exposed by the server")
+    parser.add_argument("--server", "--serveur", dest="serveur", metavar="URL", default="http://127.0.0.1:8000/v1")
+    parser.add_argument("--kit", type=Path, default=Path("missions"), help="Directory containing the extracted kit")
+    parser.add_argument("--turns", "--tours", dest="tours", metavar="COUNT", type=int, help="Maximum number of model requests")
+    parser.add_argument("--seconds", "--secondes", dest="secondes", metavar="SECONDS", type=int, help="Episode time limit in seconds")
+    parser.add_argument("--xhigh", action="store_true", help="Use the original Qwen4 vLLM benchmark client")
     args = parser.parse_args()
     if not (args.kit / "jouer.py").is_file():
-        parser.error("Extraire le kit puis indiquer le dossier qui contient jouer.py avec --kit.")
+        parser.error("Extract the kit and use --kit to give the directory containing jouer.py.")
     sys.path.insert(0, str(args.kit.resolve()))
     from evaluateur.atelier.taches import AgentTask
     from evaluateur.courses.mission import MissionCourses
@@ -89,7 +89,7 @@ def main():
     tours_max = args.tours if args.tours is not None else (12 if court else 28)
     secondes = args.secondes if args.secondes is not None else (190 if court else 300)
     if min(tours_max, secondes) < 1:
-        parser.error("Les plafonds doivent être strictement positifs.")
+        parser.error("Turn and time limits must be positive.")
     appels_max, tokens_max = (24, 2048) if court else (38, 6144)
     debut = time.monotonic()
     deadline = debut + secondes

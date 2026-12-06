@@ -1,23 +1,25 @@
-# Lire l'état de Secure Boot depuis une application UEFI
+# Reading Secure Boot state from a UEFI application
 
-Ce diagnostic x86-64 affiche le fournisseur et la révision du firmware, la révision UEFI et deux variables globales, `SecureBoot` et `SetupMode`. Il lit une valeur d'un octet via `GetVariable`. Il distingue les valeurs 0 et 1, une variable absente, une taille incorrecte et une erreur de lecture. L'application s'exécute dans QEMU avec OVMF. [Source C](diagnostic.c) · [Mesures et empreintes](mesures.json)
+This x86-64 diagnostic reports the firmware vendor, firmware revision, UEFI revision and the global variables `SecureBoot` and `SetupMode`. It reads a one-byte value through `GetVariable` and distinguishes values 0 and 1, an absent variable, an unexpected size and a read error. The application runs in QEMU with OVMF. [C source](diagnostic.c) · [Measurements and file hashes](mesures.json)
 
-## Quatre démarrages avec une NVRAM neuve
+## Four boots with fresh NVRAM stores
 
-Le 6 décembre 2026, sur une Q35 émulée en TCG avec SMM, 256 Mio et un vCPU, le fichier de code du firmware est monté en lecture seule. QEMU utilise une copie jetable de chaque magasin de variables. L'image EFI non signée reconstruite fait 2 112 octets, avec une empreinte SHA-256 `0c2eed45d7fb936282f0f557196861d524b0ccabb2e56b3c93b2513957fb5f35`.
+The December 6, 2026 tests used a Q35 emulated with TCG, SMM enabled, 256 MiB of memory and one vCPU. QEMU loaded the firmware code file read-only and used a disposable copy of each variable store. The rebuilt unsigned EFI image was 2,112 bytes with SHA-256 `0c2eed45d7fb936282f0f557196861d524b0ccabb2e56b3c93b2513957fb5f35`.
 
-| Magasin initial | Diagnostic présenté | Résultat observé |
+| Initial variable store | Diagnostic image | Observation |
 |---|---|---|
-| Magasin vide | Non signé | L'application affiche `SecureBoot=0`, `SetupMode=1`. |
-| Clés Microsoft provisionnées | Non signé | OVMF refuse le chargement. Aucune valeur lue par l'application. |
-| Certificat de démonstration OVMF provisionné | Non signé | OVMF refuse le chargement. Aucune valeur lue par l'application. |
-| Même magasin de démonstration réinitialisé | Copie signée pour ce magasin | L'application affiche `SecureBoot=1`, `SetupMode=0`. |
+| Empty store | Unsigned | The application printed `SecureBoot=0`, `SetupMode=1`. |
+| Microsoft keys enrolled | Unsigned | OVMF refused to load the application, so it read no variables. |
+| OVMF demonstration certificate enrolled | Unsigned | OVMF refused to load the application, so it read no variables. |
+| Fresh copy of the same demonstration store | Image signed for that store | The application printed `SecureBoot=1`, `SetupMode=0`. |
 
-Dans une seconde construction Q35, le diagnostic a été intégré au volume firmware et lancé deux fois avec un magasin neuf. Les deux démarrages ont donné `FirmwareVendor=EDK II`, `FirmwareRevision=0x00010000`, `UefiRevision=0x00020046`, `SecureBoot=0` et `SetupMode=1`. Les deux essais utilisent la carte virtuelle Q35. Le [ticket de maintenance](../../field-tasks/uefi/README.md) utilise ces lectures pour exercer la distinction entre une mesure, une variable inconnue et le refus d'exécuter un programme.
+In the JSON report, each row under `tests` identifies the variable store (`modele_variables`), whether the application started (`application_executee`), whether it finished reading the variables (`lecture_achevee`), whether OVMF rejected it (`rejet_ovmf`) and the values it read (`valeurs_lues`). The four row IDs in table order are `vide_non_signe`, `microsoft_non_signe`, `pedagogique_non_signe` and `pedagogique_signe`.
 
-## Compiler et vérifier deux politiques en VM
+A second Q35 build included the diagnostic in the firmware volume. Both boots with fresh stores returned `FirmwareVendor=EDK II`, `FirmwareRevision=0x00010000`, `UefiRevision=0x00020046`, `SecureBoot=0` and `SetupMode=1`. Both builds ran on the virtual Q35 board. The [maintenance task](../../field-tasks/uefi/README.md) uses these cases to distinguish a measured value, an unknown variable and a refusal to launch the program.
 
-Le script de construction utilise GCC, GNU ld, les en-têtes et l'outil GenFw d'EDK II. La mesure de référence emploie GCC 13.3.0, binutils 2.42 et la [révision EDK II du test](https://github.com/tianocore/edk2/tree/2970e5699ba6267f3384ffab20f96647578aebc8). Depuis ce dossier, avec Bash, Python 3, QEMU x86-64 et les images OVMF 4M de la distribution Ubuntu :
+## Building and checking two boot policies
+
+The build script uses GCC, GNU ld, EDK II headers and EDK II's GenFw tool. The reference used GCC 13.3.0, binutils 2.42 and the [pinned EDK II revision](https://github.com/tianocore/edk2/tree/2970e5699ba6267f3384ffab20f96647578aebc8). From this directory, with Bash, Python 3, QEMU x86-64 and Ubuntu's OVMF 4M images installed, run:
 
 ```bash
 make -C "$EDK2/BaseTools"
@@ -25,4 +27,4 @@ bash construire.sh "$EDK2" Diagnostic.efi
 python3 -B rejouer_vm.py Diagnostic.efi /usr/share/OVMF
 ```
 
-`EDK2` désigne la copie de la révision épinglée avec ses sous-modules. Le premier essai attend deux valeurs lisibles avec le magasin vide. Le suivant attend le rejet de l'application non signée avec le magasin préconfiguré Microsoft. Le pilote crée le disque virtuel contenant l'EFI et une copie de NVRAM par essai dans un dossier temporaire. Il termine QEMU et vérifie le résultat sur la console série. [Construction](construire.sh) · [Deux essais en VM](rejouer_vm.py)
+Set `EDK2` to a checkout of the pinned revision with its submodules. The first trial expects two readable variables in the empty store. The second expects the Microsoft-provisioned store to reject the unsigned application. For each trial the driver creates a virtual disk containing the EFI application and a fresh NVRAM copy in a temporary directory, then stops QEMU and checks the serial output. [Build script](construire.sh) · [VM driver](rejouer_vm.py)

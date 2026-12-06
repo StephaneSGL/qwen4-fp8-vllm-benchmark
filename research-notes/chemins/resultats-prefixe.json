@@ -1,6 +1,6 @@
 {
   "cas_exhaustifs": 24,
-  "interpretation": "Objectif mathématique sur probabilités du sélecteur renormalisées dans le top 16, entrées synthétiques. Acceptation réelle de Qwen et temps GPU inconnus.",
+  "interpretation": "Mathematical objective on synthetic inputs, using selector probabilities renormalized over the top 16. Qwen acceptance and GPU time were not measured.",
   "treillis": {
     "plat": {
       "blocs": 256,

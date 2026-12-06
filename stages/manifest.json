@@ -439,9 +439,9 @@
   },
   "etapes": {
     "01": {
-      "operation": "Charger les poids",
-      "perimetre": "CPU au chargement, serveur RTX",
-      "resultat": "Filtrer les noms des 62 462 poids texte économise 391,44 ms de CPU en médiane appariée au démarrage. Sur le lot local, le mappage mémoire devance la lecture intégrale dans les 24 comparaisons.",
+      "operation": "Load the weights",
+      "perimetre": "CPU during loading and RTX server",
+      "resultat": "Filtering the names of 62,462 text-model weights saved a paired median of 391.44 ms of CPU time at startup. Memory mapping outperformed reading the entire file in all 24 local comparisons.",
       "rapport_source_sha256": "66083b9a72329ad15b7627e32d78a4a29b7b36569201a71b2cd2fd49e8978863",
       "preuves_sources": {
         "conversion-cpu-conf.json": "c7cf153ac2a8007a97fddd10b464ae1679eda0ea013c18ee2a229eaeab76a54d",
@@ -463,9 +463,9 @@
       ]
     },
     "02": {
-      "operation": "Initialiser les noyaux et les pools",
-      "perimetre": "CPU, choix du graphe",
-      "resultat": "Pour une requête à un token, le raccourci de sélection du graphe économise entre 0,317 et 0,435 µs de CPU par décision dans les deux séries.",
+      "operation": "Initialize kernels and memory pools",
+      "perimetre": "CPU, graph selection",
+      "resultat": "For a single-token request, the graph-selection shortcut saved 0.317 to 0.435 µs of CPU time per decision across the two series.",
       "rapport_source_sha256": "8ed768515f912165ec17c3bc415f40d7a16d424e64540eaaebb99b7d3bdab0f9",
       "preuves_sources": {
         "contexte.json": "9b7ea8a19ebdfdfd363edb9c30589e624cc254de15bdd83a5a8a5da4777a6e26",
@@ -480,9 +480,9 @@
       ]
     },
     "03": {
-      "operation": "Recevoir la requête",
-      "perimetre": "CPU, validation HTTP",
-      "resultat": "Sur 96 requêtes archivées, créer directement les deux listes par défaut économise 8,92 µs de CPU par requête en médiane appariée.",
+      "operation": "Validate the incoming request",
+      "perimetre": "CPU, HTTP validation",
+      "resultat": "Across 96 archived requests, constructing the two default lists directly saved a paired median of 8.92 µs of CPU time per request.",
       "rapport_source_sha256": "cd038301d64e8b97cbff7644fec7c18c0bea7c07d137c503d9a4806a0e8e7b84",
       "preuves_sources": {
         "confirmation.json": "ce154b33f0254aa2e87d2b73319a276da1a51098d863e1f16be3d48657cb3372",
@@ -495,9 +495,9 @@
       ]
     },
     "04": {
-      "operation": "Rendre la conversation",
-      "perimetre": "CPU, rendu du prompt",
-      "resultat": "La copie spécialisée de l'historique économise 22,90 µs de CPU par requête sur les 14 tours avec outils, et les 32 requêtes reproduisent leurs 37 423 identifiants de tokens.",
+      "operation": "Render the conversation",
+      "perimetre": "CPU, prompt rendering",
+      "resultat": "Copying conversation history by field saved 22.90 µs of CPU time per request over 14 tool-use turns. All 37,423 prompt token IDs matched across the 32 requests.",
       "rapport_source_sha256": "e69513c6539b29b304dda670577642e29b9f12ed3965bbf21d3531001038aa9a",
       "preuves_sources": {
         "cache-bpe.json": "eeea18f82f7a26dd6e03354b8b22a61ded4962fb966d983f9f7cd734e0ceb3dd",
@@ -512,9 +512,9 @@
       ]
     },
     "05": {
-      "operation": "Tokeniser",
-      "perimetre": "CPU, encodage",
-      "resultat": "Sur 32 requêtes, réutiliser des morceaux de texte dès le premier encodage économise 104 µs par requête en médiane appariée. Le gain vient surtout de longs segments numériques répétitifs.",
+      "operation": "Tokenize the prompt",
+      "perimetre": "CPU, encoding",
+      "resultat": "Reusing text segments during the first encoding saved a paired median of 104 µs per request across 32 requests. Long, repetitive numeric segments accounted for most of the savings.",
       "rapport_source_sha256": "31fa71f1a8ed949e819837549a64d7cab0a9a85337ba2cb65d080f48fa395292",
       "preuves_sources": {
         "mesures-controle.json": "b136f11d0cfbc8d2f67f04d92477417a04c002288f6ddc01370456de1127ef60",
@@ -526,9 +526,9 @@
       ]
     },
     "06": {
-      "operation": "Prétraiter un média éventuel",
-      "perimetre": "CPU, préparation d'image",
-      "resultat": "Sur un PNG transparent de 1 024 × 768 pixels, lire directement le canal alpha réduit de 23,9 % le temps de composition sur CPU, avec des tenseurs identiques.",
+      "operation": "Prepare media inputs",
+      "perimetre": "CPU, image preparation",
+      "resultat": "Reading the alpha channel directly reduced CPU compositing time by 23.9% for a transparent 1,024 × 768 PNG. The output tensors matched.",
       "rapport_source_sha256": "3a1cbe10a23caf7f512f2a8eae6b83561c4fefb24a9aec0c73f7b45becfb5ebf",
       "preuves_sources": {
         "checkpoint-extra/preprocessor_config.json": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b",
@@ -542,9 +542,9 @@
       ]
     },
     "07": {
-      "operation": "Admettre et planifier",
-      "perimetre": "CPU, ordonnanceur",
-      "resultat": "Pour une requête en décodage, lire directement la longueur de la file économise 1,78 puis 2,00 µs de CPU par appel à l'ordonnanceur dans les deux séries.",
+      "operation": "Admit and schedule the request",
+      "perimetre": "CPU, scheduler",
+      "resultat": "For a single request in decode, reading the queue length directly saved 1.78 and 2.00 µs of CPU time per scheduler call in the two series.",
       "rapport_source_sha256": "9697b485bac47bb2925f3be1664b791a1ff369d87e951c88e12afa2864ac7f8a",
       "preuves_sources": {
         "mesures-repetition.json": "abe3d8d39dcef811bab2a94473a214ad754a4401d25650528df95d977d8535b3",
@@ -556,9 +556,9 @@
       ]
     },
     "08": {
-      "operation": "Retrouver un préfixe et réserver les blocs",
-      "perimetre": "CPU, cache de préfixes",
-      "resultat": "Avec des blocs de 1 152 tokens, le raccourci de recherche du préfixe économise 5,80 µs de CPU au premier passage et 6,11 µs au passage répété.",
+      "operation": "Look up the prefix and reserve blocks",
+      "perimetre": "CPU, prefix cache",
+      "resultat": "With 1,152-token blocks, the prefix-lookup shortcut saved 5.80 µs of CPU time on the first pass and 6.11 µs on the repeat.",
       "rapport_source_sha256": "43b54579f5a822af2851aa1238577a9f87bc0f3d30e354295c7f87ed0cce98ae",
       "preuves_sources": {
         "mesures-reproduction.json": "1b00a5d0e077984ad6e5b0b9e1a84317e33d0ef24c631d5364e84e465952b967",
@@ -571,9 +571,9 @@
       ]
     },
     "09": {
-      "operation": "Préparer les tenseurs du lot",
-      "perimetre": "CPU, préparation du lot",
-      "resultat": "En décodage à une seule requête sans spéculation, réutiliser trois tableaux économise 8,66 puis 8,79 µs de CPU par appel au bloc de préparation.",
+      "operation": "Prepare batch tensors",
+      "perimetre": "CPU, batch preparation",
+      "resultat": "When decoding a single request without speculation, reusing three arrays saved 8.66 and 8.79 µs of CPU time per preparation call in the two series.",
       "rapport_source_sha256": "917f52713f63c94473abb57d7dcc997d8711beb61c589f59a9cc311462bd3314",
       "preuves_sources": {
         "mesures-1.json": "69e2bc50121e7e757f87348cc00b618fd5c8a90a80683312d03172979c293e67",
@@ -586,9 +586,9 @@
       ]
     },
     "10": {
-      "operation": "Chercher l'embedding",
-      "perimetre": "CPU, embedding BF16",
-      "resultat": "Conserver les identifiants en int32 produit les mêmes embeddings BF16 et ramène la médiane de l'appel au runner de 38,74 à 36,39 µs sur CPU.",
+      "operation": "Look up embeddings",
+      "perimetre": "CPU, BF16 embedding",
+      "resultat": "Keeping IDs in int32 produced the same BF16 embeddings and reduced median CPU time per runner call from 38.74 to 36.39 µs.",
       "rapport_source_sha256": "f0f30434577bb1abaddd91a9c92fd0f0b9b9179c83502289044171aa84f33ca2",
       "preuves_sources": {
         "entrees.json": "b39c579da320b81e15bd2d798a0a2bc23d0d13e4dd784e08c7d55566030fb8d5",
@@ -601,9 +601,9 @@
       ]
     },
     "11": {
-      "operation": "Former les quatre flux résiduels",
-      "perimetre": "Trafic logique et parité CPU",
-      "resultat": "Éviter la copie initiale de chaque embedding en quatre exemplaires supprime 16 Kio d'écritures logiques par position, avec parité bit à bit sur le banc BF16.",
+      "operation": "Form four residual streams",
+      "perimetre": "Logical traffic and CPU parity",
+      "resultat": "Avoiding the initial four-way copy of each embedding saved 16 KiB of logical writes per position. The BF16 outputs matched bit for bit on the test panel.",
       "rapport_source_sha256": "2a92fb7d1087305ab5950c829d6204f640b14aa2af383e342d911b1422ba6751",
       "preuves_sources": {
         "compilation-sm120.json": "0e24bb20e39948090cc8724482229fc9371da4ac5e28232220a0f258070ee31e",
@@ -615,9 +615,9 @@
       ]
     },
     "12": {
-      "operation": "Ajouter PLE à la deuxième couche",
-      "perimetre": "Compilation SM120",
-      "resultat": "Pour une ligne PLE FP8 de 128 octets, fixer sa largeur à la compilation réduit de 40 à 36 le nombre d'instructions du noyau de copie SM120.",
+      "operation": "Add PLE at the second layer",
+      "perimetre": "SM120 compilation",
+      "resultat": "For a 128-byte FP8 PLE row, fixing the row width at compile time reduced the SM120 copy kernel from 40 to 36 instructions.",
       "rapport_source_sha256": "9891f7b14a19a8bf78fc67dc615e95a55cb07f0a12ee603143e398e150c09b16",
       "preuves_sources": {
         "localite.json": "a41b32cb61accce26bd38848a7ce203acce201f32d7ec22bb18dbffbac979b9e",
@@ -629,9 +629,9 @@
       ]
     },
     "13": {
-      "operation": "Préparer le sous-bloc d'attention",
-      "perimetre": "Compilation SM120 et parité CPU",
-      "resultat": "Le noyau de mélange compilé pour SM120 perd quatre à cinq instructions sur huit spécialisations, et les 137 216 valeurs BF16 testées sur CPU restent identiques.",
+      "operation": "Prepare the attention sublayer",
+      "perimetre": "SM120 compilation and CPU parity",
+      "resultat": "The mixing kernel used four to five fewer instructions across eight SM120 specializations. All 137,216 BF16 values checked on CPU matched.",
       "rapport_source_sha256": "edc27feb9a8389e0d622e0c7655b2582fb8580008040aa560848b58e6a0c30f3",
       "preuves_sources": {
         "parite.json": "10c5ced8fb8cf1fdce5bd324d6d1e64a64696fdc7f81a2d93b5bb7b0eefc3d40",
@@ -643,9 +643,9 @@
       ]
     },
     "14": {
-      "operation": "GDN, projeter et convoluer",
-      "perimetre": "Compilation SM120 et parité CPU",
-      "resultat": "Pour le cache SD, réutiliser l'historique de convolution ramène de 22 à 13 les instructions de lecture globale sur SM120, avec deux écritures supplémentaires et la parité BF16 sur les cas testés.",
+      "operation": "Project and convolve in GDN",
+      "perimetre": "SM120 compilation and CPU parity",
+      "resultat": "With the SD cache layout, reusing convolution history reduced SM120 global load instructions from 22 to 13 and added two stores. BF16 outputs matched in the cases tested.",
       "rapport_source_sha256": "e7e831a8e3c07e25977be41444aa36352e0af90c0f414d764833c98edd58d12e",
       "preuves_sources": {
         "decode.json": "cdd5375f6d40e0e5a19f297f981bf43c51c62f28a327007f800618d1e9abd75f",
@@ -658,9 +658,9 @@
       ]
     },
     "15": {
-      "operation": "GDN, mettre à jour l'état",
-      "perimetre": "Compilation SM120 et parité CPU",
-      "resultat": "Réutiliser l'adresse de l'état GDN en décodage retire 12 instructions statiques hors NOP et deux registres par thread sur les deux dispositions SM120 compilées.",
+      "operation": "Update the GDN state",
+      "perimetre": "SM120 compilation and CPU parity",
+      "resultat": "Reusing the GDN state address during decode removed 12 static non-NOP instructions and two registers per thread in both layouts compiled for SM120.",
       "rapport_source_sha256": "4ad4035e4c9560d855d02ab4c04e991ceed35a5fac4f772f1b9634aa5568c2a7",
       "preuves_sources": {
         "compilation-sm120.json": "e2796f44c21b5a0ee3cb9a1ca0c13dd79643f19df37532ab892742cca20fc044",
@@ -673,9 +673,9 @@
       ]
     },
     "16": {
-      "operation": "GDN, normaliser, appliquer Z et projeter",
-      "perimetre": "Compilation SM120 et parité CPU",
-      "resultat": "Pour une seule ligne, le noyau de normalisation GDN compilé pour SM120 passe de 146 à 121 instructions, avec parité BF16 jusqu'à la sortie de projection sur CPU.",
+      "operation": "Normalize, apply the Z gate and project in GDN",
+      "perimetre": "SM120 compilation and CPU parity",
+      "resultat": "For a single row, the GDN normalization kernel compiled for SM120 dropped from 146 to 121 instructions. BF16 outputs matched through the projection output on CPU.",
       "rapport_source_sha256": "b9179a23be92c83878ef6b51e78380c7d27674d77381b03d161051ab42ce5ed6",
       "preuves_sources": {
         "arrondi.json": "5a37eaf9455eaa2f93b1c4df1af7612d362371e5d90c2b880c7373d8c19c139a",
@@ -687,9 +687,9 @@
       ]
     },
     "17": {
-      "operation": "QSA, projeter",
-      "perimetre": "CPU et capture du graphe",
-      "resultat": "vLLM regroupe déjà les projections QSA en une multiplication matricielle BF16, et le découpage Python proposé produit le même opérateur après capture du graphe.",
+      "operation": "Project QSA inputs",
+      "perimetre": "CPU and graph capture",
+      "resultat": "vLLM already combines the QSA projections into one BF16 matrix multiplication. The proposed Python split produced the same operator after graph capture.",
       "rapport_source_sha256": "22c9e54d5464a1ddd5c6a8881885c455c3674643ff6ab2bb5f4d80304034f88e",
       "preuves_sources": {
         "mesures-dispatch.json": "f5402e820f6d7577344465496e1e47aeedcd6bb5c448ed29d16a118c350237fb",
@@ -700,9 +700,9 @@
       ]
     },
     "18": {
-      "operation": "QSA, normaliser, tourner et écrire K/V",
-      "perimetre": "Trafic logique, compilation SM120",
-      "resultat": "Pour un token BF16, réutiliser les canaux normalisés évite 4 608 octets de lectures logiques par couche QSA. Le binaire SM120 demande davantage d'échanges de registres entre voies du warp.",
+      "operation": "Normalize Q/K, apply rotary embeddings and write K/V",
+      "perimetre": "Logical traffic and SM120 compilation",
+      "resultat": "For one BF16 token, reusing normalized channels saved 4,608 bytes of logical reads per QSA layer. The SM120 binary required more register exchanges between warp lanes.",
       "rapport_source_sha256": "bde78a7c9f337141ba676323e8a19d6131f2e1d7478c311730528959b434399e",
       "preuves_sources": {
         "coexistence.json": "545972baaaacc77db41705d587f077246c0c2487220e6145294e403f62bfe2af",
@@ -717,9 +717,9 @@
       ]
     },
     "19": {
-      "operation": "QSA, construire l'index comprimé",
-      "perimetre": "Compilation SM120 et parité locale",
-      "resultat": "Sur le profil SM120 à un token avec PDL, la spécialisation des bornes retire 62 instructions statiques, avec des sorties et des caches bit à bit identiques sur les 54 appels du rejeu local.",
+      "operation": "Build the compressed QSA index",
+      "perimetre": "SM120 compilation and local parity",
+      "resultat": "For the single-token SM120 profile with PDL, specializing the bounds removed 62 static instructions. Outputs and caches matched bit for bit across 54 local replay calls.",
       "rapport_source_sha256": "1adfd5c2cdc8ea654bf477d87a48a2ed1613120f35f9797b480f7333bbb872e2",
       "preuves_sources": {
         "coexistence.json": "c8483d6c6b1c45a6cf2a3c2e879915cac143dcea09e28c996c98ee4c1ed7149f",
@@ -732,9 +732,9 @@
       ]
     },
     "20": {
-      "operation": "QSA, sélectionner les blocs",
-      "perimetre": "Trafic logique, compilation SM120",
-      "resultat": "Entre 2 048 et 2 051 tokens visibles, le sélecteur top-k évite 512 écritures FP32 par couche, soit 20 Kio d'écritures logiques sur dix couches QSA pour un pas à une requête.",
+      "operation": "Select QSA blocks",
+      "perimetre": "Logical traffic and SM120 compilation",
+      "resultat": "At 2,048 to 2,051 visible tokens, the top-k selector avoided 512 FP32 writes per layer, saving 20 KiB of logical writes across ten QSA layers in a single-request step.",
       "rapport_source_sha256": "495073173453ebb012c30c4aa7a1161bd105fd7cdd0aee54368fdda9d0b10594",
       "preuves_sources": {
         "binaire-etendu.json": "7dccedf298b267713805ce241a97af7aad3e7b83532d150e9e4372b1483ba0f0",
@@ -749,9 +749,9 @@
       ]
     },
     "21": {
-      "operation": "QSA, calculer l'attention",
-      "perimetre": "Compilation SM120 et parité locale",
-      "resultat": "Avec une tuile au plus par partition, le noyau QSA BF16 compilé pour SM120 passe de trois à deux exponentielles, avec 78 registres par thread dans les deux versions.",
+      "operation": "Compute QSA attention",
+      "perimetre": "SM120 compilation and local parity",
+      "resultat": "With at most one tile per partition, the BF16 QSA kernel compiled for SM120 used two exponentials instead of three. Both versions used 78 registers per thread.",
       "rapport_source_sha256": "01b6663192063259ab43d8fc70ef6183751b55c1dfa66fca680244a94db401eb",
       "preuves_sources": {
         "compilation.json": "4505fba63cf359750d9836c6c2f993913f30f30d512ad8b5efc692e037b75809",
@@ -763,9 +763,9 @@
       ]
     },
     "22": {
-      "operation": "QSA, fusionner les partitions",
-      "perimetre": "Trafic logique, compilation SM120",
-      "resultat": "À 8 191 tokens, la fusion des 33 partitions réduit de 2 112 à 528 le nombre de poids FP32 lus par couche, soit 63 360 octets de lectures logiques évitées sur dix couches par pas.",
+      "operation": "Merge QSA partitions",
+      "perimetre": "Logical traffic and SM120 compilation",
+      "resultat": "At 8,191 tokens, merging 33 partitions read 528 FP32 weights per layer, down from 2,112. This saved 63,360 bytes of logical reads across ten layers per step.",
       "rapport_source_sha256": "a659063bcacf2f8d7d2ea66b28c119a446a258e88561171f8a30bd72f39a02d6",
       "preuves_sources": {
         "verification.json": "f23643b864469c8ecee9901fa96167875cb5e968ea96868848a2eb437f511240"
@@ -776,9 +776,9 @@
       ]
     },
     "23": {
-      "operation": "Projeter la sortie et réinjecter",
-      "perimetre": "Compilation SM120 et parité CPU",
-      "resultat": "Le noyau de réinjection compilé pour SM120 perd 17 instructions et le rejeu CPU préserve bit à bit 4 465 512 valeurs BF16 sur 218 positions synthétiques.",
+      "operation": "Project and reinject the output",
+      "perimetre": "SM120 compilation and CPU parity",
+      "resultat": "The reinjection kernel used 17 fewer SM120 instructions. All 4,465,512 BF16 values across 218 synthetic positions matched bit for bit in CPU replay.",
       "rapport_source_sha256": "2ffc2b9f5dc539655548a294e2e882f4577aff90eb3309992f264fac87236bb2",
       "preuves_sources": {
         "compatibilite.json": "48ebd147c0dcad44234f621336c2406e5119b65abe1239b21e2db678077cc44c",
@@ -793,9 +793,9 @@
       ]
     },
     "24": {
-      "operation": "Router vers les experts",
-      "perimetre": "CPU, routeur",
-      "resultat": "Quand le masque a déjà la bonne longueur, le routeur évite une vue PyTorch par appel et économise 1,63 µs de CPU en médiane appariée dans la première série.",
+      "operation": "Route tokens to experts",
+      "perimetre": "CPU, router",
+      "resultat": "When the mask already had the required length, avoiding one PyTorch view per router call saved a paired median of 1.63 µs of CPU time in the first series.",
       "rapport_source_sha256": "6178208961cc20bf654c8a97dde54451cacfae1c7a736417cd395ab3230c0486",
       "preuves_sources": {
         "comparaison-softmax.json": "0453447c1679b2202de8e840eac7eaf39100ea9254666294bc04df81250b15e6",
@@ -807,9 +807,9 @@
       ]
     },
     "25": {
-      "operation": "Exécuter les experts et agréger",
-      "perimetre": "Comptage d'opérations, compilation SM120",
-      "resultat": "Pour un pas à un token avec les experts Triton FP8, le correctif évite 40 remplissages d'un scalaire int32 sur les 40 couches et supprime la lecture du compteur par les deux noyaux de projection.",
+      "operation": "Run the experts and combine their outputs",
+      "perimetre": "Operation counts and SM120 compilation",
+      "resultat": "For a single-token step with Triton FP8 experts, the patch avoided 40 int32 scalar fills across 40 layers and removed the counter read from both projection kernels.",
       "rapport_source_sha256": "19e209f7f9a96639f2a3eaf4391f0ad79c9c202cf918faf60bc2d50ed467fc10",
       "preuves_sources": {
         "compilation-sm120.json": "0443d83a6d3659cb5e0a951cd6a6f042febb8d7733164e9e86618926daae2d19",
@@ -822,9 +822,9 @@
       ]
     },
     "26": {
-      "operation": "Finir la pile",
-      "perimetre": "Trafic logique et parité locale",
-      "resultat": "Lorsque l'écriture directe dans le tampon MTP est possible, le correctif évite une copie par appel et 32 Kio de trafic logique par position, avec parité bit à bit dans le rejeu.",
+      "operation": "Finish the decoder stack",
+      "perimetre": "Logical traffic and local parity",
+      "resultat": "Writing directly to the MTP buffer saved one copy per eligible call and 32 KiB of logical traffic per position. Outputs matched bit for bit in replay.",
       "rapport_source_sha256": "534cdba09ab893e26afcebb12316ca03ad5a324539301018b44638eeefe47fb9",
       "preuves_sources": {
         "compilation-sm120.json": "497ff6d06015e2b7b7892f714846b4d84a5ba6dc4dd2403728a0c61bd91b644f",
@@ -835,9 +835,9 @@
       ]
     },
     "27": {
-      "operation": "Choisir les positions à évaluer",
-      "perimetre": "CPU, sélection de lignes",
-      "resultat": "À une requête sur une carte, le correctif évite la copie des lignes vers la tête de vocabulaire, avec 48 cas contrôlés sur CPU et 1 489 920 logits BF16 identiques avec des poids synthétiques.",
+      "operation": "Select positions for the vocabulary head",
+      "perimetre": "CPU, row selection",
+      "resultat": "For a single request on one device, the patch avoided copying rows into the vocabulary head. The CPU checks covered 48 cases, and all 1,489,920 BF16 logits from synthetic weights matched.",
       "rapport_source_sha256": "80b7f7b780ffd7d55d44eaaf77ccd31364b45db6cabf80db09f05b93e7e40e25",
       "preuves_sources": {
         "mesures-cpu-rejeu.json": "501f7ca1a04ca2a3eef7f4e7bb82115a9b9ec571889ec71789d203b8d2000c62",
@@ -849,9 +849,9 @@
       ]
     },
     "28": {
-      "operation": "Calculer les logits",
-      "perimetre": "CPU, projection et scores",
-      "resultat": "Supprimer une vue économise 3,00 µs sur CPU avec les logits précalculés. L'essai qui comprend la projection dense favorise chaque version dans quatre des huit paires.",
+      "operation": "Compute logits",
+      "perimetre": "CPU, projection and scores",
+      "resultat": "Removing a view saved 3.00 µs on CPU with precomputed logits. When the timing included the dense projection, each version won four of the eight pairs.",
       "rapport_source_sha256": "de800886a1240a096bfdfb59b02e49d8efb1f64bd004861b8e620c0b271a0337",
       "preuves_sources": {
         "mesures-rejeu.json": "ac564b1092295fd6ac3b6a949b8b945270ff3b57ec01cee6b9693ce71b8e73e6",
@@ -862,9 +862,9 @@
       ]
     },
     "29": {
-      "operation": "Appliquer les contraintes",
-      "perimetre": "CPU, filtrage et échantillonnage",
-      "resultat": "Pour une requête sans traitement actif, le raccourci ajouté au correctif top-k/top-p économise 5,94 puis 4,38 µs de CPU par appel au sampler dans deux processus indépendants.",
+      "operation": "Apply sampling constraints",
+      "perimetre": "CPU, filtering and sampling",
+      "resultat": "For one request with no active processing, the shortcut added to the top-k/top-p patch saved 5.94 and 4.38 µs of CPU time per sampler call in two independent processes.",
       "rapport_source_sha256": "9fe06dffd723e8d69bbcaa36f456dc7bb6c1e53dc363c972712d6014e41fc5bc",
       "preuves_sources": {
         "mesures-rejeu.json": "2765b88e75ca9a0e41511c570c34ed6474299350de2e3477b188192aab8dbedc",
@@ -876,9 +876,9 @@
       ]
     },
     "30": {
-      "operation": "Choisir le prochain ID",
-      "perimetre": "CPU, métadonnées du sampler",
-      "resultat": "Pour une requête sans logprobs, lire directement les paramètres économise 9,10 µs de CPU par appel à get_logprobs_dims, avec les mêmes sorties sur 120 appels au sampler par version.",
+      "operation": "Choose the next token ID",
+      "perimetre": "CPU, sampler metadata",
+      "resultat": "For one request without logprobs, reading the parameters directly saved 9.10 µs of CPU time per call to get_logprobs_dims. Sampler outputs matched across 120 calls per version.",
       "rapport_source_sha256": "b3600a1d15f5e2d14d4e3edb9b26af585a353a719f0319734f8fdeb2730c2288",
       "preuves_sources": {
         "mesures-rejeu.json": "6d400f77d7075f07fb7cc88330fbbc9503f50c45ab9f5c53657f197e2afa7d18",
@@ -890,9 +890,9 @@
       ]
     },
     "31": {
-      "operation": "Éventuellement proposer et vérifier",
-      "perimetre": "Rejeu des propositions, CUDA et serveur RTX",
-      "resultat": "Sur 7 941 tours spéculatifs reconstitués, le proposant n-grammes effectue 74,97 % de comparaisons de tokens actives sous masque en moins tout en conservant les trois identifiants proposés.",
+      "operation": "Draft and verify tokens when speculation is enabled",
+      "perimetre": "Draft replay, CUDA and RTX server",
+      "resultat": "Across 7,941 reconstructed speculative rounds, the n-gram proposer made 74.97% fewer active token comparisons under the mask and returned the same three draft IDs.",
       "rapport_source_sha256": "1510bff5a345ce8b688f7478e23bbdc115f97d60f2064f30c48d061b42191047",
       "preuves_sources": {
         "compilation-sm120.json": "e7a1b8820e1f72c71d298e779823109c780ecc1e848efb39073105035ef9c863",
@@ -905,9 +905,9 @@
       ]
     },
     "32": {
-      "operation": "Mettre à jour la requête",
-      "perimetre": "CPU et compilation SM120",
-      "resultat": "Au dernier rejeu à une requête, le raccourci de restitution des identifiants économise 0,495 µs de CPU par appel en AR et 0,252 µs avec trois propositions n-grammes.",
+      "operation": "Update the request",
+      "perimetre": "CPU and SM120 compilation",
+      "resultat": "In the final single-request replay, returning IDs directly saved 0.495 µs of CPU time per call in autoregressive decoding and 0.252 µs with three n-gram proposals.",
       "rapport_source_sha256": "fd9f29a7d5693216b34a1bb1ce8a2e191330eed9f71ffdc793b3bea911cab3d5",
       "preuves_sources": {
         "compilation-sm120.json": "350775a4bc06ac77fe8f32564cedd4401b7134e629f121b723567c9384202cd9",
@@ -921,9 +921,9 @@
       ]
     },
     "33": {
-      "operation": "Détokeniser au fil de l'eau",
-      "perimetre": "CPU, détokénisation",
-      "resultat": "Les 139 150 fragments sont identiques et le gain CPU atteint 8,6 à 9,5 % sur les groupes appariés de huit requêtes, tandis que les rejeux complets donnent un gain de 8,7 % puis une perte de 1,2 %.",
+      "operation": "Detokenize incrementally",
+      "perimetre": "CPU, detokenization",
+      "resultat": "All 139,150 fragments matched. Paired groups of eight requests used 8.6% to 9.5% less CPU time. The two full replays showed an 8.7% gain and a 1.2% regression.",
       "rapport_source_sha256": "0d87e865f6f1ec83c7c623653bb8fe3afdb9e89ab79078e33ace374874cdb741",
       "preuves_sources": {
         "groupes-12.json": "00a137f2a4b41d9d5cb12b5d21143227985b7a13a10e0a3f57cbff2ec51a727a",
@@ -938,9 +938,9 @@
       ]
     },
     "34": {
-      "operation": "Séparer contenu, raisonnement et outils",
-      "perimetre": "CPU, parseur et serveur RTX",
-      "resultat": "Le parseur restitue les mêmes deltas aux mêmes trames sur 1 536 réponses et économise en médiane appariée 2,048 s de CPU sur le panel, soit 1,33 ms par réponse en moyenne.",
+      "operation": "Separate content, reasoning and tool calls",
+      "perimetre": "CPU, parser and RTX server",
+      "resultat": "Across 1,536 responses, the parser emitted matching deltas on the same frames. The paired median CPU saving was 2.048 s across the panel, or 1.33 ms per response on average.",
       "rapport_source_sha256": "cb7171e91f9fcad016ecf859c826fc0c56070b32a69a1427baf05258305de613",
       "preuves_sources": {
         "cache-checks.json": "17f20b24aeffea3c09446734ca122e5d76d40d9c120faa49ce47df7a9c390053",
@@ -952,9 +952,9 @@
       ]
     },
     "35": {
-      "operation": "Sérialiser, transmettre, libérer",
-      "perimetre": "CPU, sortie ASGI",
-      "resultat": "Sur 96 réponses, les deux changements de sérialisation et de construction des objets économisent ensemble 30,35 ms de CPU (6,62 %) sur le trajet ASGI, en complément du correctif de journalisation.",
+      "operation": "Serialize, stream and release resources",
+      "perimetre": "CPU, ASGI output path",
+      "resultat": "With the logging patch in place, the serialization and object-construction changes together saved 30.35 ms of CPU time (6.62%) over the ASGI path for 96 responses.",
       "rapport_source_sha256": "a0e52984bc2c6447c28ed64256b46f74d251c4d8f95e7885e87abe482139e764",
       "preuves_sources": {
         "confirmation-origine.json": "a56f14bea968e04df8bac1b3265378d5b0540c5be30c027ec401ae6540bc8a70",
@@ -974,6 +974,6 @@
     }
   },
   "tableaux": 64,
-  "mesures_md_sha256": "6a4f9686325827488f5e1557274256908ff254538deb51e9aaf552b0c256f301",
+  "mesures_md_sha256": "63fde5e096bcb5940ee62eddbab7d98e125bae1bd36f5ac6baa678693a745682",
   "archive_sha256": "20cbc38584ffc471bf6f62ef124769820f0c56ce313b2b6decb47f2ab127d296"
 }

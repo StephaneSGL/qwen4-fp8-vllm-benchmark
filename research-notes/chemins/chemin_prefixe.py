@@ -1,30 +1,30 @@
-"""Choix d'un brouillon qui maximise l'espérance du nombre de tokens initiaux acceptés."""
+"""Choose the draft that maximizes the expected length of the accepted prefix."""
 
 import torch
 
 
 def meilleur_prefixe(probabilites):
-    """Entrée [lots, positions, prédécesseurs, candidats]. La ligne 0 représente l'ancre.
+    """Input shape: [batches, positions, predecessors, candidates]. Row 0 is the anchor.
 
-    Les probabilités sont conditionnées au préfixe déjà correct. Leur somme peut
-    être inférieure à 1 si la cible peut choisir un token hors des candidats.
+    Probabilities are conditional on an already correct prefix. They can sum to
+    less than one if the target can choose a token outside the candidate set.
     """
     if probabilites.ndim != 4:
-        raise ValueError("Il faut un tenseur de transitions à quatre dimensions.")
+        raise ValueError("Expected a four-dimensional transition tensor.")
     lots, positions, predecesseurs, candidats = probabilites.shape
     if not positions or not candidats or predecesseurs != candidats:
         raise ValueError(
-            "Le treillis doit avoir des positions et une largeur carrée non nulle."
+            "The lattice must have at least one position and a nonempty square transition matrix."
         )
     if not probabilites.is_floating_point() or not torch.isfinite(probabilites).all():
-        raise ValueError("Toutes les probabilités doivent être des flottants finis.")
+        raise ValueError("All probabilities must be finite floating-point values.")
     if (probabilites < 0).any() or (probabilites.sum(-1) > 1.00001).any():
-        raise ValueError("Masse de probabilité invalide.")
+        raise ValueError("Invalid probability mass.")
     valeur = probabilites.new_zeros((lots, candidats))
     choix = []
     for t in reversed(range(positions)):
-        # Un match ajoute un token et permet de continuer ; un rejet arrête ce bloc.
-        # Le coût d'un passage de vérification est supposé identique pour tous les chemins.
+        # A match adds a token and continues the block. A rejection ends it.
+        # The calculation assumes equal verification-pass cost for all paths.
         valeur, suivant = (probabilites[:, t] * (1 + valeur.unsqueeze(1))).max(dim=-1)
         choix.append(suivant)
     precedent = torch.zeros(lots, dtype=torch.long, device=probabilites.device)
@@ -37,7 +37,7 @@ def meilleur_prefixe(probabilites):
 
 
 def longueur_attendue(probabilites, chemin):
-    """Somme des probabilités de chaque préfixe du chemin."""
+    """Sum the probabilities of all prefixes of the path."""
     lots, positions = chemin.shape
     index = torch.arange(lots, device=chemin.device)
     precedent = torch.zeros(lots, dtype=torch.long, device=chemin.device)

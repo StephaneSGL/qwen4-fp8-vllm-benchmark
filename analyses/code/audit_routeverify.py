@@ -1,4 +1,4 @@
-"""Audit des plis et des prédictions RouteVerify recalculées, sans lire ses scores publiés."""
+"""Audit the RouteVerify folds and refitted predictions independently of its published scores."""
 import argparse
 import csv
 import gzip
@@ -47,7 +47,7 @@ def pair_concordance(scores, rows):
 
 
 def bootstrap_auc(scores, labels, weights):
-    # Les ex aequo reçoivent un demi-crédit, comme roc_auc_score.
+    # Ties receive half credit, following roc_auc_score.
     _, bins = np.unique(scores, return_inverse=True)
     result = []
     for w in weights:

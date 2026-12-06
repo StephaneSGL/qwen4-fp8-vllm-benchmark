@@ -2,7 +2,7 @@
   "source_sha256": "cb16dcd889ce52c267230db1f9ecd400c0c898b14c04f4c4ed0c304f3046741d",
   "rang_max": 7,
   "nombre_fenetres_utilisables": 3,
-  "unite": "un tour de validation de sept propositions",
+  "unite": "one round verifying seven proposed tokens",
   "fenetres": [
     {
       "fin_utc": "2026-12-06T12:49:37+00:00",

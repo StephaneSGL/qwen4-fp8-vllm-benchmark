@@ -1,5 +1,5 @@
 {
-  "machine": "QEMU q35 x86-64, TCG, SMM, 256 Mio, 1 vCPU, aucun réseau",
+  "machine": "QEMU q35 x86-64, TCG, SMM, 256 MiB, 1 vCPU, networking disabled",
   "edk2": "2970e5699ba6267f3384ffab20f96647578aebc8",
   "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
   "gcc": "13.3.0",

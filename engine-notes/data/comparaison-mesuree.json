@@ -1,5 +1,5 @@
 {
-  "nature": "Mesures hardware descriptives. Aucune attribution causale globale.",
+  "nature": "Descriptive hardware measurements. The full dataset does not isolate a causal effect.",
   "ordre": [
     "A1",
     "B2",
@@ -1911,10 +1911,10 @@
     }
   },
   "limites": [
-    "Panel strict choisi après observation. Quatre redémarrages et deux paires dans un seul job. Les répétitions ne sont pas des jobs indépendants.",
-    "Parité stricte: 12 sorties normalisées et motifs de fin identiques pour chaque cas, 8 séquences diagnostiques de 64 IDs identiques. Les flux normaux ne transmettent pas les IDs.",
-    "TTFT serveur disponible par histogramme agrégé sur chaque bloc complet. La moyenne par cas ou sur la sélection stricte est inaccessible.",
-    "VRAM de carte échantillonnée dans les fenêtres de requête. Le maximum du sous-ensemble peut inclure des allocations conservées pendant les cas précédents. Les pics de démarrage et le repos sont des propriétés de la période.",
-    "Captures de fréquence, puissance et température avant/après les blocs. Aucun échantillonnage continu de ces quantités pendant les requêtes. Les comparaisons de VRAM doivent utiliser le même compteur (NVML ou nvidia-smi)."
+    "The strict subset was chosen after inspection. One job contained four server starts and two pairs. Repeated runs in that job are dependent observations.",
+    "Strict parity required matching normalized output and finish reason across 12 responses for each case, and matching token IDs across eight diagnostic sequences of 64 IDs. The ordinary stream does not return token IDs.",
+    "Server time to first token (TTFT) is available as an aggregate histogram for each complete block. The logs do not provide a mean for individual cases or for the strict subset.",
+    "GPU memory was sampled during request windows. A subset peak can include allocations retained from preceding cases. Startup peaks and idle levels are measured per period.",
+    "Clock speed, power and temperature were sampled before and after each block. No continuous samples of these quantities were taken during requests. Compare GPU memory with the same counter in both runs (NVML or nvidia-smi)."
   ]
 }

@@ -1,4 +1,4 @@
-"""Compte rendu d'un dossier d'atelier à partir des seuls reçus émis par ses outils."""
+"""Build a workshop report using only receipts returned by the tools."""
 import json
 
 
@@ -7,7 +7,7 @@ class ClotureRecus:
         self.numero = numero
         self.postes = tuple(postes_ordonnes)
         if not self.postes or len(set(self.postes)) != len(self.postes):
-            raise ValueError("La liste ordonnée des postes doit être non vide et sans doublon")
+            raise ValueError("The ordered station list must be nonempty and contain no duplicates")
         self.liaison_requise = liaison_requise
         self.liaison = None
         self.essais = {}
@@ -15,7 +15,7 @@ class ClotureRecus:
 
     @classmethod
     def depuis_mission(cls, task):
-        """Ces trois métadonnées figurent également dans la consigne et les schémas publics."""
+        """The task instruction and public schemas also contain these three metadata fields."""
         return cls(task.dossier.numero, [poste.identifiant for poste in task.dossier.postes],
                    any(outil['function']['name'] == 'recevoir_liaison' for outil in task.tools))
 
@@ -52,7 +52,7 @@ class ClotureRecus:
             self.protocole_connu = False
 
     def rapport(self):
-        """À appeler après la dernière action de chaque lot demandé par le modèle."""
+        """Call after the last action in each batch requested by the model."""
         if not self.protocole_connu or len(self.essais) != len(self.postes) or (self.liaison_requise and not self.liaison):
             return None
         doc = {'dossier':self.numero, 'etat':'valide', 'essais':{n:self.essais[n] for n in self.postes}}

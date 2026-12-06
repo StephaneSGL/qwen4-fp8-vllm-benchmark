@@ -1,4 +1,4 @@
-"""Nombre d'experts distincts par bloc, comparé à une permutation des tokens."""
+"""Compare the observed distinct-expert count per block with the expected count under random token order."""
 
 import argparse
 import json
@@ -10,14 +10,14 @@ from statistics import mean
 
 def mesurer(routes, largeur=8, experts=256, top_k=8):
     if largeur < 1 or len(routes) < largeur or not 1 <= top_k <= experts:
-        raise ValueError("Largeur, longueur de trace ou configuration invalide")
+        raise ValueError("Invalid block width, trace length or expert configuration")
     for route in routes:
         if len(route) != top_k or len(set(route)) != top_k:
-            raise ValueError("Chaque token doit porter top_k experts routés distincts")
+            raise ValueError("Each token must have top_k distinct routed experts")
         if any(type(e) is not int or not 0 <= e < experts for e in route):
-            raise ValueError("Identifiant d'expert invalide")
+            raise ValueError("Invalid expert ID")
 
-    # Pour que le témoin et l'observation utilisent exactement les mêmes tokens.
+    # Use the same tokens for the control and the observed sequence.
     n = len(routes) // largeur * largeur
     routes = routes[:n]
     effectifs = Counter(e for route in routes for e in route)
@@ -35,7 +35,7 @@ def mesurer(routes, largeur=8, experts=256, top_k=8):
 
 
 def controle():
-    # Même histogramme global, deux ordres qui provoquent des empreintes opposées.
+    # These orders give the smallest and largest footprints for the same overall histogram.
     groupes = [list(range(8 * i, 8 * (i + 1))) for i in range(8)]
     series = {
         "groupes": [g for g in groupes for _ in range(8)],
@@ -48,7 +48,7 @@ def controle():
         resultats["groupes"]["moyenne_si_ordre_aleatoire"]
         == resultats["alternes"]["moyenne_si_ordre_aleatoire"]
     )
-    # Comparaison indépendante de l'espérance à toutes les paires possibles.
+    # Independently check the expectation by enumerating all pairs.
     exemple = [[0, 1], [0, 2], [1, 2], [2, 3], [0, 3], [0, 2]]
     toutes = [len(set(x) | set(y)) for x, y in combinations(exemple, 2)]
     assert (
@@ -63,16 +63,16 @@ def controle():
 
 
 def lire_couche(reponse, couche):
-    """Extrait exclusivement la génération propagée d'une réponse chat à un choix."""
+    """Extract routes for generated tokens that passed through the model in a single-choice chat response."""
     import base64
     import io
     import numpy as np
 
     if len(reponse["choices"]) != 1 or not 0 <= couche < 40:
-        raise ValueError("Une seule réponse et une couche entre 0 et 39 sont requises")
+        raise ValueError("Supply a single choice and a layer index from 0 to 39")
     encodage = reponse["choices"][0].get("routed_experts")
     if not encodage:
-        raise ValueError("Cette réponse ne contient aucune route d'expert")
+        raise ValueError("This response contains no expert routes")
     routes = np.load(
         io.BytesIO(base64.b64decode(encodage, validate=True)), allow_pickle=False
     )
@@ -86,7 +86,7 @@ def lire_couche(reponse, couche):
         or not positions <= len(routes) <= usage["prompt_tokens"] + positions
     ):
         raise ValueError(
-            "Forme ou compte de positions incompatible avec la génération Qwen4 attendue"
+            "Unexpected shape or position count for a Qwen4 completion"
         )
     return routes[-positions:, couche, :].tolist()
 
@@ -94,27 +94,34 @@ def lire_couche(reponse, couche):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     choix = cli.add_mutually_exclusive_group(required=True)
-    choix.add_argument("--controle", action="store_true")
+    choix.add_argument(
+        "--check", "--controle", dest="controle", action="store_true",
+        help="Check the synthetic example",
+    )
     choix.add_argument(
         "--trace",
         type=argparse.FileType("r", encoding="utf8"),
-        help="JSON avec routes d'une seule couche sur un segment de décodage continu",
+        help="JSON file with single-layer routes for a continuous decoding segment",
     )
     choix.add_argument(
-        "--reponse-vllm",
+        "--vllm-response", "--reponse-vllm", dest="reponse_vllm", metavar="FILE",
         type=argparse.FileType("r", encoding="utf8"),
-        help="Réponse chat complète, non streamée, une seule complétion",
+        help="Complete non-streaming chat response with one completion",
     )
     cli.add_argument(
-        "--couche", type=int, help="Couche à analyser dans la réponse vLLM"
+        "--layer", "--couche", dest="couche", type=int, metavar="N",
+        help="Layer index in the vLLM response",
     )
-    cli.add_argument("--largeur", type=int, default=8)
+    cli.add_argument(
+        "--width", "--largeur", dest="largeur", type=int, default=8, metavar="N",
+        help="Tokens per block (default: 8)",
+    )
     args = cli.parse_args()
     if args.controle:
         resultat = controle()
     elif args.reponse_vllm:
         if args.couche is None:
-            cli.error("--couche est requis pour une réponse vLLM")
+            cli.error("--layer is required with --vllm-response")
         donnees = json.load(args.reponse_vllm)
         resultat = mesurer(lire_couche(donnees, args.couche), args.largeur)
         resultat.update({"episode": donnees["id"], "couche": args.couche})

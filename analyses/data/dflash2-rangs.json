@@ -258,6 +258,6 @@
       }
     ]
   },
-  "hypothese_seuil": "Pertes sur les débuts de tour observés en conservant les mêmes sept prédictions. Rendement de référence = 1 ancre + longueur acceptée. Les arrêts de génération, nouveaux points de départ et frais réels ne sont pas rejoués.",
-  "portee": "Les fenêtres des journaux ont des frontières temporelles distinctes des épisodes. Les sept séries Prometheus n’ont pas été conservées à chaque frontière de dossier."
+  "hypothese_seuil": "Losses are calculated at the observed round starts while retaining the same seven predictions. Baseline yield is one anchor plus the accepted prefix length. The replay excludes generation stops, changes in starting positions and runtime overhead.",
+  "portee": "The log windows and episodes cover different time intervals. The retained Prometheus records do not include all seven series at every case boundary."
 }

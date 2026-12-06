@@ -1,5 +1,5 @@
 {
-  "controle": "CPU, lookup du planning, descripteurs FULL avec tailles de capture 1 et capacité de 8 positions. Aucune exécution de noyau CUDA.",
+  "controle": "CPU scheduler lookup with FULL descriptors, a capture size of one and capacity for eight positions. No CUDA kernel ran.",
   "max_sequences": 1,
   "k_modele": 7,
   "descripteurs": {

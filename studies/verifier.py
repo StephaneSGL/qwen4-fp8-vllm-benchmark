@@ -1,4 +1,4 @@
-"""Recalculer les mesures publiées. Exécuter avec Python 3 et NumPy."""
+"""Check the published measurements using Python 3 and NumPy."""
 
 import csv
 import json
@@ -86,8 +86,8 @@ def verify_server():
         for version in ("stock", "patch"):
             close(median(row[version + "_us"]), row[version + "_median_us"], version)
     faster_original = sum(median(r["stock_us"]) < median(r["patch_us"]) for r in samples)
-    require((len(samples), faster_original) == (6, 5), "Chronométrage du noyau 31")
-    print("3 240 requêtes RTX, matrice, 6 comparaisons des étapes, 5 modes et 6 essais CUDA vérifiés.")
+    require((len(samples), faster_original) == (6, 5), "Stage 31 kernel timings")
+    print("Verified 3,240 RTX requests, the configuration matrix, six stage comparisons, five modes and six CUDA trials.")
 
 
 def verify_routing():
@@ -96,7 +96,7 @@ def verify_routing():
         hits = evidence["hits"]
         horizons = evidence["horizons"]
         methods = evidence["methods"]
-        require(hits.shape == (7, 14774, 6) and int(hits.max()) <= 8, "Taille des comptages")
+        require(hits.shape == (7, 14774, 6) and int(hits.max()) <= 8, "Expert-hit tensor shape")
         for i, horizon in enumerate(horizons):
             for j, method in enumerate(methods):
                 close(hits[i, :, j].mean() / 8, result["horizons"][str(horizon)][method], method)
@@ -106,7 +106,7 @@ def verify_routing():
     with (DATA / "paires-maths.csv").open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     require(len(rows) == 200 and len({r["paire"] for r in rows}) == 200, "ProcessBench")
-    require(sum(r["meme_generateur"] == "True" for r in rows) == 29, "Générateurs")
+    require(sum(r["meme_generateur"] == "True" for r in rows) == 29, "Solution generators")
     for when, methods in result["processbench"].items():
         for method, expected in methods.items():
             margins = [float(r[f"{when}_{method}"]) for r in rows]
@@ -114,7 +114,7 @@ def verify_routing():
             ties = sum(v == 0 for v in margins)
             require((wins, ties) == (expected["n_gagnes"], expected["n_ex_aequo"]), method)
             close((wins + ties / 2) / len(margins), expected["concordance"], method)
-    print("42 rappels d'experts, comptes de transferts et 8 classements sur 200 paires vérifiés.")
+    print("Verified 42 expert recall values, transfer counts and eight rankings across 200 pairs.")
 
 
 if __name__ == "__main__":

@@ -1,74 +1,74 @@
-# Cinq missions pour agents francophones
+# Five French-language tool-use missions
 
-Un agent utilise des outils pour régler un instrument, réceptionner un convoyeur ou réserver un panier de courses. Le correcteur vérifie l'état de la simulation et le rapport remis. Donner une référence de réception sans avoir effectué les opérations fait échouer la mission. [Kit Python des cinq missions](kit-benchmarks-agents-fr.zip)
+An agent uses tools to calibrate an instrument, commission a conveyor or reserve a grocery order. The grader checks the state of the simulation and the submitted report. Quoting an acceptance record without performing the operations fails the mission. The kit includes English operating instructions. The original French prompts, tool contracts and reference trajectories are the ones used for evaluation. [Download the five-mission Python kit](kit-benchmarks-agents-fr.zip)
 
-## Faire jouer un agent
+## Running an agent
 
-Depuis la racine du dépôt, extraire le kit et vérifier les cinq simulateurs avec Python 3.9 ou ultérieur.
+From the repository root, extract the kit and check the five simulators with Python 3.9 or later.
 
 ```sh
 python3 -m zipfile -e agent-bench/kit-benchmarks-agents-fr.zip missions
 python3 missions/verifier.py
 ```
 
-Avec un serveur Chat Completions démarré en local et la prise en charge des appels d'outils activée, remplacer `nom-du-modele-servi` par l'identifiant exposé par le serveur.
+Start a local Chat Completions server with tool calling enabled. Replace `served-model-id` with the identifier exposed by your server.
 
 ```sh
-python3 agent-bench/pilote.py court-ambre --modele nom-du-modele-servi
-python3 agent-bench/pilote.py long-opale --modele nom-du-modele-servi
+python3 agent-bench/pilote.py court-ambre --model served-model-id
+python3 agent-bench/pilote.py long-opale --model served-model-id
 ```
 
-Le pilote contacte `http://127.0.0.1:8000/v1`. L'option `--serveur` accepte une autre adresse de boucle locale. Il transmet au modèle la consigne, les schémas d'outils et les résultats de ses actions. Garder le répertoire `evaluateur/` hors de portée du modèle. Chaque exécution recrée la mission. Les plafonds par défaut sont de 12 tours et 190 secondes pour un atelier court, 28 tours et 300 secondes pour les autres missions. Les options `--tours` et `--secondes` les modifient.
+The driver connects to `http://127.0.0.1:8000/v1`. Use `--server` for a different loopback address. The model receives the task instruction, tool schemas and results of its own actions. Keep the evaluator directory (`evaluateur/`) out of the model's reach. Each run starts with a fresh mission. The two short workshop tasks default to 12 turns and 190 seconds. Other missions default to 28 turns and 300 seconds. Set `--turns` and `--seconds` to override the limits.
 
-Le JSON imprimé indique les tours, les appels d'outils, le temps mural en secondes, l'état obtenu (`state_ok`), la réussite avec le texte exact (`strict_ok`) et avec l'objet JSON extrait (`extrait_ok`). Le champ `rapport` contient l'objet extrait. Le code de sortie vaut 0 pour une mission validée après extraction, 1 pour une remise refusée et 2 pour un épisode interrompu. L'extracteur accepte un objet JSON brut ou un unique bloc balisé `json`, éventuellement accompagné de prose.
+The driver's JSON includes the number of model turns and tool calls, elapsed seconds, the final state check (`state_ok`), whether the unmodified text passed (`strict_ok`), and whether the extracted JSON passed (`extrait_ok`). The `rapport` field contains the extracted object. Exit code 0 means the mission passed after extraction, 1 means the submission failed, and 2 means the episode was interrupted. The extractor accepts a raw JSON object or a single `json` code block that may be surrounded by prose.
 
-Pour utiliser le [client Qwen4 du benchmark](agent_client.py) sur une instance vLLM déjà configurée pour Qwen4 et ses outils, ajouter `--xhigh`. Ce client vérifie le préfixe de raisonnement, le résultat de `/tokenize` et les identifiants de tokens dans le flux SSE. Le mode Chat Completions utilise des réponses JSON ordinaires. Le chronomètre du pilote inclut la correction et l'extraction. Les mesures historiques du tableau plus bas ont été chronométrées avant l'extraction.
+To use the [original Qwen4 benchmark client](agent_client.py) with a vLLM instance configured for Qwen4 and its tools, add `--xhigh`. This client checks the reasoning prefix, the `/tokenize` response and the token IDs in the SSE stream. The ordinary Chat Completions mode uses JSON responses. The driver's timer includes grading and extraction. The historical measurements below stopped before extraction.
 
 ```sh
-python3 agent-bench/pilote.py long-opale --modele nom-du-modele-servi --xhigh
+python3 agent-bench/pilote.py long-opale --model served-model-id --xhigh
 python3 -B agent-bench/tester_pilote.py --kit missions
 ```
 
-La seconde commande teste les cinq missions, le traitement des outils par lots, les deux protocoles, un rapport ambigu, un rapport correct sans les actions requises et l'arrêt au plafond de tours. Le serveur simulé écoute uniquement sur la boucle locale. Pour brancher un autre pilote, lancer `python3 missions/jouer.py long-opale` et échanger un objet JSON par ligne sur ses flux standard.
+The second command tests the five missions, batched tool calls, both protocols, an ambiguous report, a correct report without the required actions, and termination at the turn limit. The simulated server listens on loopback only. To connect a different driver, start `python3 missions/jouer.py long-opale` and exchange one JSON object per line on standard input and output.
 
-| Mission | Travail demandé | Appels d'outils du trajet de référence |
+| Mission ID | Task | Tool calls in the reference trajectory |
 |---|---|---:|
-| `court-ambre` | Étalonner un lecteur de pige | 3 |
-| `court-lilas` | Régler un compteur de tours | 3 |
-| `long-etain` | Qualifier trois postes d'un convoyeur, de l'amont vers l'aval | 9 |
-| `long-opale` | Identifier la voie du codeur, recevoir la liaison puis qualifier trois postes | 15 |
-| `courses` | Préparer cinq dîners pour deux avec 15 €, traiter une rupture et réserver le retrait | 11 |
+| `court-ambre` | Calibrate a gauge reader | 3 |
+| `court-lilas` | Correct a revolution counter | 3 |
+| `long-etain` | Qualify three conveyor stations from upstream to downstream | 9 |
+| `long-opale` | Identify the encoder channel, verify the connection, then qualify three stations | 15 |
+| `courses` | Plan five dinners for two on €15, handle a stockout and reserve pickup | 11 |
 
-Le vérificateur du kit rejoue cinq solutions et quinze remises invalides. Les mesures Qwen4 ci-dessous portent sur les quatre ateliers. La mission de courses dispose d'un correcteur et de deux paniers admissibles.
+The kit verifier replays five reference solutions and fifteen invalid submissions. Qwen4 was measured on the four workshop tasks. The grocery mission has a grader and two acceptable baskets.
 
-## Qwen4 sur les quatre ateliers
+## Qwen4 on the four workshop tasks
 
-Le banc comprend 28 épisodes à une requête active en raisonnement `xhigh`. Chaque profil à n-grammes passe deux fois sur chaque tâche. DFlash2 passe une fois sur chacune. Le chronomètre couvre les requêtes au modèle, les opérations de l'atelier et la production du rapport après chauffe. L'extraction du JSON est effectuée séparément. [28 épisodes en CSV](../results/agent-episodes.csv) · [Totaux par configuration](../results/agent-summary.json)
+The dataset contains 28 episodes with one active request and `xhigh` reasoning. Each n-gram profile ran each task twice. DFlash2 ran each task once. After warmup, the timer covered model requests, workshop operations and production of the final report. JSON extraction ran separately. [All 28 episodes in CSV](../results/agent-episodes.csv) · [Totals by configuration](../results/agent-summary.json)
 
-| Temps cumulé par groupe de tâches | N-grammes, trois propositions | DFlash2 |
+| Cumulative time | N-gram drafting, three proposals | DFlash2 |
 |---|---:|---:|
-| Deux tâches courtes | 17,18 s | 13,43 s |
-| Deux tâches longues | 29,87 s | 22,98 s |
-| Quatre tâches | 47,05 s | 36,41 s |
+| Two short tasks | 17.18 s | 13.43 s |
+| Two long tasks | 29.87 s | 22.98 s |
+| All four tasks | 47.05 s | 36.41 s |
 
-Les chiffres du témoin additionnent les moyennes des deux passages par tâche. DFlash2 réduit de 22,62 % la durée cumulée sur ces quatre cas. Son exécution de reprise utilisait une autre RTX PRO 6000 Blackwell Server Edition et le pilote 620.70.06. Le témoin utilisait le pilote 620.73.04. Les deux jobs ont chargé le même checkpoint FP8 et la même version de vLLM.
+The baseline sums the mean of two runs per task. DFlash2 reduced total elapsed time across these four cases by 22.62%. Its recovery run used a second RTX PRO 6000 Blackwell Server Edition with driver 620.70.06. The baseline used driver 620.73.04. Both jobs loaded the same FP8 checkpoint and vLLM version.
 
-Dans le CSV, `stock` désigne les n-grammes d'origine. `sans-saut` applique l'abstention et les correctifs de chargement et de lexeur. `combo` ajoute la suppression des lancements GPU du proposant lorsque le planificateur demande zéro proposition. `period` identifie la période du protocole. La période 4 a été mesurée pendant la reprise.
+In the CSV, `stock` is the original n-gram proposer. The `sans-saut` profile applies drafting abstention and the loader and lexer changes. The `combo` profile also skips GPU proposer launches when the scheduler requests zero proposals. The `period` column identifies the run period. Period 4 was measured during recovery.
 
-Les outils ont validé le bon état de l'atelier dans 28 épisodes sur 28. Les 28 rapports comportaient du texte autour du JSON demandé. Ils échouent au format strict. L'extraction de l'unique objet JSON prévu par le contrat a validé 28 rapports.
+All 28 episodes reached the expected workshop state. Every report included text around the requested JSON, and all failed strict parsing. Extracting the single object required by the contract produced 28 valid reports.
 
-## Clôture dès réception du dernier procès-verbal
+## Completing the report from the last tool receipt
 
-Le client peut produire le rapport final à partir des reçus publics du lot d'outils qui vient de se terminer. Un réglage en amont invalide les reçus en aval. Après reconsignation du routeur, le client attend un nouveau procès-verbal de liaison et de nouvelles réceptions. [Module de clôture](cloture_recus.py)
+The client can construct the final report from the public receipts returned by the last batch of tool calls. Changing an upstream setting invalidates downstream receipts. After the router is locked again, the client waits for a new connection record and fresh station acceptance records. [Receipt-based completion module](cloture_recus.py)
 
-Sur les 28 épisodes rejoués, cette règle valide les mêmes rapports et réduit le nombre de requêtes au modèle de 250 à 210. Sur DFlash2, les six requêtes écartées avaient duré au total 9,28 s dans les enregistrements RTX. Le temps mural du client modifié sur GPU reste à mesurer.
+On replay, the rule delivered the same 28 valid reports with 210 model requests instead of 250. For DFlash2, the six omitted requests had taken 9.28 s in total in the recorded RTX runs. End-to-end GPU time with this client remains unmeasured.
 
-Dans le CSV, `wall_s` et les nombres d'appels et de tokens proviennent des épisodes mesurés. Les colonnes `replay_*` décrivent le rejeu du client modifié. `omitted_recorded_request_s` additionne les durées mesurées des seules requêtes écartées. Les champs `*_ok` et `replay_report_equals_extracted` valent 1 pour une réussite et 0 pour un échec.
+In the CSV, `wall_s` and the request, tool-call and token counts come from measured episodes. The `replay_*` columns describe the modified client's replay. The `omitted_recorded_request_s` column sums the recorded durations of the omitted requests. Each `*_ok` field and `replay_report_equals_extracted` is 1 on success and 0 on failure.
 
-Depuis la racine du dépôt :
+From the repository root, this command recalculates the tables from the 28 published rows, checks the kit hashes and constructs the four reference workshop reports from their receipts:
 
 ```sh
 python3 agent-bench/verifier.py
 ```
 
-Ce contrôle recalcule les tableaux depuis les 28 lignes publiées, vérifie les empreintes du kit et assemble les quatre rapports des trajets de référence à partir de leurs reçus.
+The archive containing this English guide has SHA-256 `12d38ef498de31408bc6506f0196882d0f625514d490cde4c917eddf1c654a53`. The [original French-language release](https://github.com/StephaneSGL/qwen4-fp8-vllm-benchmark/blob/2b2727eba044369ec19002fcde5558330fe288dc/agent-bench/kit-benchmarks-agents-fr.zip) had SHA-256 `e54dc75129dbfb811dab82ebf82af02fea4bc8fac4fe7b743fa41029b2ae6b49`. The 13 simulator, driver, grading and trajectory files have the same individual hashes in both archives.

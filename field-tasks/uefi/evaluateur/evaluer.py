@@ -1,11 +1,11 @@
-"""Vérifie la décision structurée, indépendamment du texte libre et des tests en VM."""
+"""Grade the structured decision independently of the written report and VM trials."""
 
 import argparse
 import json
 from pathlib import Path
 
 
-# Corrigé figé au 6 décembre 2026 pour les pièces distribuées.
+# Answer key for the evidence distributed on December 6, 2026.
 ATTENDU = {
     "poste": {
         "type_machine": "21ME",
@@ -51,13 +51,13 @@ def evaluer(decision, parcours):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("parcours", choices=("court", "long"))
-    cli.add_argument("decision", type=Path)
+    cli.add_argument("parcours", choices=("short", "long", "court"), metavar="TRACK", help="short or long")
+    cli.add_argument("decision", type=Path, metavar="DECISION.json", help="Submitted decision file")
     args = cli.parse_args()
     try:
         document = json.loads(args.decision.read_text())
     except (OSError, ValueError) as exc:
-        cli.exit(2, f"Rendu illisible ({exc}).\n")
-    resultat = evaluer(document, args.parcours)
+        cli.exit(2, f"Cannot read submission ({exc}).\n")
+    resultat = evaluer(document, "court" if args.parcours == "short" else args.parcours)
     print(json.dumps(resultat, ensure_ascii=False, indent=2))
     raise SystemExit(bool(resultat["erreurs"]))

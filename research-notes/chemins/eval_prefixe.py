@@ -1,4 +1,4 @@
-"""Vérification indépendante exhaustive et comparaison sur les scores de la tête locale."""
+"""Exhaustively check small lattices and compare paths on scores from the local draft head."""
 
 import argparse
 import json
@@ -12,8 +12,8 @@ HERE = Path(__file__).resolve().parent
 
 
 def enumerer_longueur(q, chemin):
-    # Compte les matches par sommation sur toutes les sorties possibles du mini-modèle.
-    # Le symbole externe éventuel met fin au bloc.
+    # Count matches by summing over every output of the small model.
+    # A symbol outside the candidate set ends the block.
     largeur = len(q[0])
     total = 0.0
     for cible in product(range(largeur + 1), repeat=len(chemin)):
@@ -93,12 +93,12 @@ def evaluer(path):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--treillis", type=Path)
+    cli.add_argument("--lattice", "--treillis", dest="treillis", metavar="SCORES.npz", type=Path, help="Lattice score archive")
     args = cli.parse_args()
     torch.set_num_threads(1)
     rapport = {
         "cas_exhaustifs": controle(),
-        "interpretation": "Objectif mathématique sur probabilités du sélecteur renormalisées dans le top 16, entrées synthétiques. Acceptation réelle de Qwen et temps GPU inconnus.",
+        "interpretation": "Mathematical objective on synthetic inputs, using selector probabilities renormalized over the top 16. Qwen acceptance and GPU time were not measured.",
     }
     if args.treillis:
         rapport["treillis"] = evaluer(args.treillis)

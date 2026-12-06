@@ -1,4 +1,4 @@
-"""Recalcule les chiffres du banc d'atelier et vérifie quatre trajets de référence."""
+"""Recalculate workshop totals and verify the four reference trajectories."""
 import argparse
 import csv
 import hashlib
@@ -14,7 +14,7 @@ HERE = Path(__file__).resolve().parent
 RESULTS = HERE.parent / "results"
 TASKS = ("court-ambre", "court-lilas", "long-etain", "long-opale")
 ORDER = ("stock", "combo", "sans-saut", "dflash2", "sans-saut", "combo", "stock")
-KIT_SHA256 = "e54dc75129dbfb811dab82ebf82af02fea4bc8fac4fe7b743fa41029b2ae6b49"
+KIT_SHA256 = "12d38ef498de31408bc6506f0196882d0f625514d490cde4c917eddf1c654a53"
 
 
 def load_episodes():
@@ -80,7 +80,7 @@ def check_reference_receipts():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--json", action="store_true", help="Écrire la synthèse recalculée sur la sortie standard.")
+    parser.add_argument("--json", action="store_true", help="Write the recalculated summary to standard output.")
     options = parser.parse_args()
     data = summary(load_episodes())
     check_reference_receipts()
@@ -88,4 +88,4 @@ if __name__ == "__main__":
         print(json.dumps(data, ensure_ascii=False, indent=2))
     else:
         assert data == json.loads((RESULTS / "agent-summary.json").read_bytes())
-        print("28 épisodes, 4 trajets de réception et empreintes du kit vérifiés.")
+        print("Verified 28 episodes, four acceptance trajectories and the kit checksums.")

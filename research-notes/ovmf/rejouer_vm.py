@@ -1,4 +1,4 @@
-"""Vérification du diagnostic x64 dans deux VM Q35 avec NVRAM jetable."""
+"""Check the x64 diagnostic on two Q35 VMs with disposable NVRAM."""
 import argparse
 import hashlib
 import json
@@ -48,7 +48,7 @@ def demarrer(qemu, code, modele, application, dossier, lectures):
                 raise RuntimeError(processus.stderr.read().decode(errors='replace'))
             time.sleep(.05)
         else:
-            raise RuntimeError(f"Console OVMF incomplète pour {modele.name}: {brut[-900:]!r}")
+            raise RuntimeError(f"Incomplete OVMF console log for {modele.name}: {brut[-900:]!r}")
     finally:
         if processus.poll() is None:
             processus.terminate()
@@ -65,18 +65,18 @@ def demarrer(qemu, code, modele, application, dossier, lectures):
     termine = 'UEFI-DIAG-END' in lignes
     champs = None
     if lectures is None:
-        exiger(rejet and not commence and not termine, f'Rejet attendu : {lignes}')
+        exiger(rejet and not commence and not termine, f'Expected OVMF to reject the image: {lignes}')
     else:
         exiger(not rejet and lignes.count('UEFI-DIAG-BEGIN') == lignes.count('UEFI-DIAG-END') == 1,
-               f'Exécution complète attendue : {lignes}')
+               f'Expected the diagnostic to run to completion: {lignes}')
         contenu = lignes[lignes.index('UEFI-DIAG-BEGIN') + 1:lignes.index('UEFI-DIAG-END')]
         champs = dict(ligne.split('=', 1) for ligne in contenu)
         exiger(len(contenu) == len(champs) and set(champs) == {
             'SecureBoot', 'SetupMode', 'FirmwareVendor', 'FirmwareRevision', 'UefiRevision'
-        }, 'Champs manquants ou dupliqués')
+        }, 'Missing or duplicate fields')
         exiger((champs['SecureBoot'], champs['SetupMode']) == lectures and bool(champs['FirmwareVendor']) and
                all(re.fullmatch('0x[0-9A-F]{8}', champs[k]) for k in ('UefiRevision', 'FirmwareRevision')),
-               f'Lecture inattendue : {champs}')
+               f'Unexpected variable values: {champs}')
     return {'modele_variables': modele.name, 'sha256_modele': sha(modele), 'sha256_efi_charge': sha(boot),
             'application_executee': commence, 'lecture_achevee': termine, 'rejet_ovmf': rejet,
             'valeurs_lues': champs, 'serie_depuis_mise_sous_tension_jusqu_au_verdict_du_gestionnaire': lignes, 'valide': True}
@@ -84,7 +84,7 @@ def demarrer(qemu, code, modele, application, dossier, lectures):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("application", type=Path)
-    parser.add_argument("ovmf", type=Path, help="Dossier des images OVMF 4M x64 du paquet Ubuntu")
+    parser.add_argument("ovmf", type=Path, help="Directory containing the Ubuntu package's x64 OVMF 4M images")
     parser.add_argument("--qemu", default="qemu-system-x86_64")
     args = parser.parse_args()
     image = args.ovmf.resolve() / "OVMF_CODE_4M.secboot.fd"

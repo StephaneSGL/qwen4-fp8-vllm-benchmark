@@ -1,4 +1,4 @@
-"""Rejoue les expériences Pythia hors ligne dans un répertoire temporaire."""
+"""Replay the Pythia experiments offline in a temporary directory."""
 import argparse
 import hashlib
 import json
@@ -23,7 +23,7 @@ STEPS = [
 def verify(work):
     for name, expected in hashes()["outputs"].items():
         if hashlib.sha256((work / name).read_bytes()).hexdigest() != expected:
-            raise ValueError(f"Résultat différent : {name}")
+            raise ValueError(f"Output differs: {name}")
     name = "causal/results.json"
     versions = []
     for base in (ROOT, work):
@@ -31,7 +31,7 @@ def verify(work):
         del stats["elapsed_seconds"]
         versions.append(stats)
     if versions[0] != versions[1]:
-        raise ValueError(f"Résultat causal différent : {name}")
+        raise ValueError(f"Causal result differs: {name}")
 
 
 def hashes():
@@ -39,11 +39,11 @@ def hashes():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("poids", type=Path, help="Dossier contenant les cinq fichiers Pythia de la révision épinglée")
+    parser.add_argument("poids", type=Path, metavar="WEIGHTS", help="Directory containing the five files from the pinned Pythia revision")
     base = parser.parse_args().poids.resolve()
     for name, expected in hashes()["base"].items():
         if hashlib.sha256((base / name).read_bytes()).hexdigest() != expected:
-            raise ValueError(f"Poids ou tokenizer différents : {name}")
+            raise ValueError(f"Weights or tokenizer differ: {name}")
     env = dict(os.environ, HF_HUB_OFFLINE="1", PYTHONDONTWRITEBYTECODE="1",
                TOKENIZERS_PARALLELISM="false")
     start = time.monotonic()
@@ -67,7 +67,7 @@ def main():
         verify(work)
     use = resource.getrusage(resource.RUSAGE_CHILDREN)
     report = {
-        "perimetre": "Rejeu local des deux grilles Pythia, export, vérification, patching et composition, démarrages Python compris. Poids déjà disponibles. Hors recherche bibliographique, développement et préflight Qwen.",
+        "perimetre": "Local replay with weights already present. Time includes both Pythia parameter grids, export, verification, patching, composition and Python startup. Literature review, development and Qwen preflight are outside the timed interval.",
         "duree_totale_s": round(time.monotonic() - start, 3),
         "secondes_cpu_utilisateur_et_systeme": round(use.ru_utime + use.ru_stime, 3),
         "pic_memoire_processus_Mio": round(use.ru_maxrss / 1024, 2),

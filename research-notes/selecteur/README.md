@@ -1,26 +1,26 @@
-# Choisir entre génération ordinaire, MTP et DFlash2
+# Choosing ordinary decoding, MTP or DFlash2
 
-Les archives du benchmark du 5 décembre donnent pour chaque tâche le temps et le verdict du correcteur. Avec le cache BF16, DFlash2 a terminé plus vite que le témoin sur **chacune des onze tâches de validation**, pour les deux consignes. Les réussites sont identiques tâche par tâche. Même un sélecteur qui connaîtrait les durées à l'avance et changerait de moteur instantanément gagnerait **0 seconde** sur DFlash2 fixe.
+The December 5 benchmark recorded each task's elapsed time and grade. With a BF16 cache, DFlash2 finished faster than the baseline on **all eleven validation tasks** under both instructions. The two modes passed the same individual tasks. Even a selector that knew both completion times in advance and could switch engines instantly would have saved **0 seconds** over fixed DFlash2.
 
-| Condition, onze tâches et échecs compris | Tâches réussies par mode | Témoin BF16, s par réussite | DFlash2, s par réussite |
+| Instruction, all 11 tasks including failures | Tasks passed per mode | BF16 baseline, s per success | DFlash2, s per success |
 |---|---:|---:|---:|
-| Consigne d'origine | 3 | 6,145 | 3,479 |
-| Consigne de format | 5 | 1,098 | 0,731 |
-| Origine puis consigne de format pour les échecs | 5 | 4,269 | 2,399 |
+| Original instruction | 3 | 6.145 | 3.479 |
+| Format instruction | 5 | 1.098 | 0.731 |
+| Original, then format instruction on failure | 5 | 4.269 | 2.399 |
 
-La dernière ligne associe deux séries enregistrées séparément. Elle compte dix-neuf tentatives par mode, soit 21,346 s et 11,994 s. L'expérience MTP disponible utilisait un cache NVFP4. Le troisième bras MTP avec cache BF16 et les temps d'un sélecteur actif sur GPU restent à mesurer. [Douze comparaisons par split et consigne](relecture.json)
+The last row combines two separately recorded series. It counts 19 attempts per mode, totaling 21.346 s and 11.994 s, respectively. The available MTP experiment used an NVFP4 cache. MTP with a BF16 cache and the timings of a live GPU selector remain unmeasured. [Twelve comparisons by data split and instruction](relecture.json)
 
-## Piloter un nouveau test
+## Running a selector comparison
 
-Le corpus comprend 24 requêtes de calibration et 36 requêtes de test réparties entre code et traitement de données. Le sélecteur estime la durée des requêtes arrivées et leur probabilité de réussite, puis impute aux requêtes en attente les coûts d'arrêt et de démarrage du moteur. À charge connue, il conserve le moteur résident si le changement promet moins de 5 % de gain. Une campagne couvrant les trois moteurs fixes et le sélecteur sur du matériel donné peut ainsi faire apparaître le coût des bascules. [Corpus et correction](CORPUS.md) · [Sélecteur](selector.py) · [Pilote de campagne](campaign.py)
+The corpus contains 24 calibration requests and 36 test requests, split evenly between code and data processing. The selector estimates runtime and probability of success for requests that have arrived, then charges queued requests for engine shutdown and startup time. At a known load, it keeps the resident engine if switching promises less than a 5% gain. Comparing all three fixed engines against the selector on the same hardware captures this switching cost. [Corpus and grading](CORPUS.md) · [Selector](selector.py) · [Campaign driver](campaign.py)
 
-Les tests CPU comprennent un transport simulé avec le parseur SSE du benchmark, les correcteurs et les journaux de changement de moteur. Les 720 exécutions de tâches de cette simulation contrôlent l'orchestration. La médiane du seul choix Python était de 16,96 µs pour une requête et 105,36 µs pour une file de douze. [Contrôle CPU enregistré](cpu-observe.json)
+CPU checks used simulated transport with the benchmark SSE parser, graders and engine-switch logs. The simulation executed 720 tasks to check orchestration. The Python selection step alone took a median 16.96 µs for one request and 105.36 µs for a queue of twelve. [Recorded CPU check](cpu-observe.json)
 
-Ces commandes se lancent à la racine du dépôt, sans GPU.
+Both commands run from the repository root on CPU.
 
 ```bash
 python3 -B research-notes/selecteur/retrospective.py .
 python3 -B -m unittest discover -s research-notes/selecteur -p 'test_*.py'
 ```
 
-Le contrôle d'intégration `cpu_check.py` et le pilote de campagne vérifient le manifeste du banc d'origine. Leur paramètre de dépôt amont doit désigner la révision `603bf0c9bea6177678c7c403743b8c61df900d01`. [Banc d'origine](https://github.com/StephaneSGL/qwen4-fp8-vllm-benchmark/tree/603bf0c9bea6177678c7c403743b8c61df900d01)
+The `cpu_check.py` integration check and the campaign driver verify the original benchmark manifest. Their upstream repository parameter must point to revision `603bf0c9bea6177678c7c403743b8c61df900d01`. [Original benchmark](https://github.com/StephaneSGL/qwen4-fp8-vllm-benchmark/tree/603bf0c9bea6177678c7c403743b8c61df900d01)

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ $# -ne 2 ]]; then
-    echo 'Usage : bash construire.sh /chemin/vers/edk2 /chemin/vers/Diagnostic.efi' >&2
+    echo 'Usage: bash construire.sh /path/to/edk2 /path/to/Diagnostic.efi' >&2
     exit 2
 fi
 edk=$(realpath "$1")
@@ -10,7 +10,7 @@ sortie=$(realpath -m "$2")
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 export SOURCE_DATE_EPOCH=0 LC_ALL=C
-# Les chemins relatifs du lien ELF maintiennent également le nom du module stable.
+# Relative paths at ELF link time also keep the module name stable.
 cd "$tmp"
 gcc -m64 '-DEFIAPI=__attribute__((ms_abi))' -maccumulate-outgoing-args \
     -mno-red-zone -mcmodel=small -fpie -fshort-wchar -ffreestanding -fno-builtin \
