@@ -1,0 +1,12 @@
+--- a/vllm/models/qwen4_exp/nvidia/model.py
++++ b/vllm/models/qwen4_exp/nvidia/model.py
+@@ -123,6 +123,9 @@
+     that cache directly, so only QSA layers need the final path component
+     moved to the owner's persistent `_k_scale`/`_v_scale` buffers.
+     """
++    if not name.endswith("_scale"):
++        return name
++
+     scale_suffixes = {
+         "k_proj.k_scale": "_k_scale",
+         "k_proj.output_scale": "_k_scale",

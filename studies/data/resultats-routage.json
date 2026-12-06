@@ -1,0 +1,422 @@
+{
+  "horizons": {
+    "1": {
+      "global": 0.22276465412210641,
+      "previous": 0.19900670096114798,
+      "route_transition": 0.38658284824692024,
+      "lexical": 0.4388029646676594,
+      "lexical_plus_route": 0.45629145796669823,
+      "fallback": 0.4549377284418573
+    },
+    "2": {
+      "global": 0.22255313388385,
+      "previous": 0.17652633003925816,
+      "route_transition": 0.292955529985109,
+      "lexical": 0.3309953296331393,
+      "lexical_plus_route": 0.3418843914985786,
+      "fallback": 0.34108061459320427
+    },
+    "4": {
+      "global": 0.22355997021795046,
+      "previous": 0.18666237985650466,
+      "route_transition": 0.2550426424800325,
+      "lexical": 0.2689183701096521,
+      "lexical_plus_route": 0.27237884120752676,
+      "fallback": 0.271363544063896
+    },
+    "8": {
+      "global": 0.2229592527413023,
+      "previous": 0.17216901313117638,
+      "route_transition": 0.23458440503587383,
+      "lexical": 0.23784181670502233,
+      "lexical_plus_route": 0.2391701638012725,
+      "fallback": 0.23884019222959252
+    },
+    "16": {
+      "global": 0.22325538107486123,
+      "previous": 0.17122140246378773,
+      "route_transition": 0.22690198998240152,
+      "lexical": 0.22339921483687558,
+      "lexical_plus_route": 0.2241268444564776,
+      "fallback": 0.22361919588466225
+    },
+    "32": {
+      "global": 0.22305232164613512,
+      "previous": 0.160746920265331,
+      "route_transition": 0.22649587112494923,
+      "lexical": 0.21775585488019494,
+      "lexical_plus_route": 0.21773893326113442,
+      "fallback": 0.21759509949912006
+    },
+    "64": {
+      "global": 0.21166407201841073,
+      "previous": 0.14902023825639638,
+      "route_transition": 0.21682516583186678,
+      "lexical": 0.20776363882496277,
+      "lexical_plus_route": 0.2081612968728848,
+      "fallback": 0.20799208068227967
+    }
+  },
+  "premier_horizon_toutes_transitions": {
+    "n": 19445,
+    "recall": {
+      "global": 0.20573412188223195,
+      "previous": 0.206672666495243,
+      "route_transition": 0.4059976857804063,
+      "lexical": 0.4606582669066598,
+      "lexical_plus_route": 0.4789084597582926,
+      "fallback": 0.47800205708408333
+    }
+  },
+  "couche": 0,
+  "tours_uniques": 85,
+  "departs_communs": 14774,
+  "tours_avec_depart_commun": 58,
+  "cache_lru": {
+    "128-asc": {
+      "none": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 132661,
+        "demand_misses": 23579,
+        "prefetch_transfers": 0,
+        "transfers_total": 23579
+      },
+      "lexical2": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 133749,
+        "demand_misses": 22491,
+        "prefetch_transfers": 1625,
+        "transfers_total": 24116
+      },
+      "fallback2": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 133776,
+        "demand_misses": 22464,
+        "prefetch_transfers": 1654,
+        "transfers_total": 24118
+      },
+      "lexical8": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 138688,
+        "demand_misses": 17552,
+        "prefetch_transfers": 14600,
+        "transfers_total": 32152
+      },
+      "fallback8": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 139246,
+        "demand_misses": 16994,
+        "prefetch_transfers": 15351,
+        "transfers_total": 32345
+      }
+    },
+    "16-asc": {
+      "none": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 42081,
+        "demand_misses": 114159,
+        "prefetch_transfers": 0,
+        "transfers_total": 114159
+      },
+      "lexical2": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 50012,
+        "demand_misses": 106228,
+        "prefetch_transfers": 15444,
+        "transfers_total": 121672
+      },
+      "fallback2": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 50226,
+        "demand_misses": 106014,
+        "prefetch_transfers": 15483,
+        "transfers_total": 121497
+      },
+      "lexical8": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 75890,
+        "demand_misses": 80350,
+        "prefetch_transfers": 106010,
+        "transfers_total": 186360
+      },
+      "fallback8": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 78231,
+        "demand_misses": 78009,
+        "prefetch_transfers": 106469,
+        "transfers_total": 184478
+      }
+    },
+    "32-asc": {
+      "none": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 65660,
+        "demand_misses": 90580,
+        "prefetch_transfers": 0,
+        "transfers_total": 90580
+      },
+      "lexical2": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 70727,
+        "demand_misses": 85513,
+        "prefetch_transfers": 9822,
+        "transfers_total": 95335
+      },
+      "fallback2": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 70858,
+        "demand_misses": 85382,
+        "prefetch_transfers": 9953,
+        "transfers_total": 95335
+      },
+      "lexical8": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 90346,
+        "demand_misses": 65894,
+        "prefetch_transfers": 79153,
+        "transfers_total": 145047
+      },
+      "fallback8": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 92580,
+        "demand_misses": 63660,
+        "prefetch_transfers": 80937,
+        "transfers_total": 144597
+      }
+    },
+    "64-asc": {
+      "none": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 100265,
+        "demand_misses": 55975,
+        "prefetch_transfers": 0,
+        "transfers_total": 55975
+      },
+      "lexical2": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 102674,
+        "demand_misses": 53566,
+        "prefetch_transfers": 4846,
+        "transfers_total": 58412
+      },
+      "fallback2": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 102748,
+        "demand_misses": 53492,
+        "prefetch_transfers": 4941,
+        "transfers_total": 58433
+      },
+      "lexical8": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 112102,
+        "demand_misses": 44138,
+        "prefetch_transfers": 43370,
+        "transfers_total": 87508
+      },
+      "fallback8": {
+        "tokens": 19530,
+        "transitions": 19445,
+        "demand_hits": 113816,
+        "demand_misses": 42424,
+        "prefetch_transfers": 45212,
+        "transfers_total": 87636
+      }
+    }
+  },
+  "processbench": {
+    "avant": {
+      "generateur": {
+        "concordance": 0.6225,
+        "n_gagnes": 110,
+        "n_ex_aequo": 29,
+        "IC95_concordance": [
+          0.56,
+          0.6825625000000002
+        ]
+      },
+      "temoin": {
+        "concordance": 0.66,
+        "n_gagnes": 132,
+        "n_ex_aequo": 0,
+        "IC95_concordance": [
+          0.595,
+          0.725
+        ]
+      },
+      "routes": {
+        "concordance": 0.57,
+        "n_gagnes": 114,
+        "n_ex_aequo": 0,
+        "IC95_concordance": [
+          0.505,
+          0.635
+        ]
+      },
+      "temoin_routes": {
+        "concordance": 0.645,
+        "n_gagnes": 129,
+        "n_ex_aequo": 0,
+        "IC95_concordance": [
+          0.58,
+          0.71
+        ]
+      }
+    },
+    "apres": {
+      "generateur": {
+        "concordance": 0.6225,
+        "n_gagnes": 110,
+        "n_ex_aequo": 29,
+        "IC95_concordance": [
+          0.56,
+          0.6825625000000002
+        ]
+      },
+      "temoin": {
+        "concordance": 0.72,
+        "n_gagnes": 144,
+        "n_ex_aequo": 0,
+        "IC95_concordance": [
+          0.66,
+          0.78
+        ]
+      },
+      "routes": {
+        "concordance": 0.67,
+        "n_gagnes": 134,
+        "n_ex_aequo": 0,
+        "IC95_concordance": [
+          0.605,
+          0.735
+        ]
+      },
+      "temoin_routes": {
+        "concordance": 0.71,
+        "n_gagnes": 142,
+        "n_ex_aequo": 0,
+        "IC95_concordance": [
+          0.65,
+          0.77
+        ]
+      }
+    }
+  },
+  "processbench_ajout_routes_avant": {
+    "difference": -0.015,
+    "IC95": [
+      -0.065,
+      0.035
+    ]
+  },
+  "chained": {
+    "population": {
+      "train": {
+        "questions": 308,
+        "frontieres": 2886,
+        "premieres_erreurs": 269,
+        "prevalence": 0.0932085932085932
+      },
+      "val": {
+        "questions": 104,
+        "frontieres": 941,
+        "premieres_erreurs": 98,
+        "prevalence": 0.10414452709883103
+      },
+      "test": {
+        "questions": 88,
+        "frontieres": 788,
+        "premieres_erreurs": 84,
+        "prevalence": 0.1065989847715736
+      }
+    },
+    "test": {
+      "texte_position": {
+        "AUROC": 0.7248714826839827,
+        "AP": 0.2075156512287793,
+        "AUROC_meme_t": 0.5850500294290759,
+        "paires_meme_t": 3398,
+        "Brier": 0.11432618812914706,
+        "IC95_AUROC_AP": [
+          [
+            0.6713509731329811,
+            0.7808619744272276
+          ],
+          [
+            0.15410719583792107,
+            0.3001692169145166
+          ]
+        ]
+      },
+      "texte_position_routes": {
+        "AUROC": 0.7221996753246754,
+        "AP": 0.1791814099397398,
+        "AUROC_meme_t": 0.5656268393172453,
+        "paires_meme_t": 3398,
+        "Brier": 0.0912826716234927,
+        "IC95_AUROC_AP": [
+          [
+            0.6598558246859673,
+            0.7817286100820688
+          ],
+          [
+            0.1315185142592621,
+            0.28076725793509505
+          ]
+        ]
+      },
+      "routes": {
+        "AUROC": 0.7097368777056277,
+        "AP": 0.17404283548947697,
+        "AUROC_meme_t": 0.5918187168922896,
+        "paires_meme_t": 3398,
+        "Brier": 0.09222841213964192,
+        "IC95_AUROC_AP": [
+          [
+            0.6519904426020895,
+            0.7665072631743179
+          ],
+          [
+            0.13186603120509993,
+            0.24619270949912742
+          ]
+        ]
+      }
+    },
+    "ajout_routes": {
+      "AUROC": {
+        "difference": -0.0026718073593073877,
+        "IC95": [
+          -0.032127398113998645,
+          0.027759460681580705
+        ]
+      },
+      "AP": {
+        "difference": -0.028334241289039497,
+        "IC95": [
+          -0.06743377609510894,
+          0.008576799969853704
+        ]
+      },
+      "difference_AUROC_meme_t": -0.01942319011183058
+    }
+  }
+}

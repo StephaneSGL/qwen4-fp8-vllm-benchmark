@@ -1,0 +1,60 @@
+{
+  "01": {
+    "source": "DMI, attributs du fabricant et du firmware",
+    "constructeur": "Lenovo",
+    "modele": "ThinkPad P14s Gen 5 AMD",
+    "famille_commerciale": "21ME",
+    "revision_physique_carte": "Not Defined",
+    "bios": "R2LET42W (1.23)",
+    "controleur_embarque": "1.16"
+  },
+  "02": {
+    "source": "Inventaire CPU",
+    "architecture": "x86_64",
+    "processeur": "AMD Ryzen 7 PRO 8840HS",
+    "graphique_integre": "Radeon 780M"
+  },
+  "03": {
+    "source": "Classes de contrôleurs",
+    "classes": [
+      "graphique AMD",
+      "réseau filaire Realtek",
+      "réseau sans fil Qualcomm",
+      "stockage NVMe Micron"
+    ]
+  },
+  "04": {
+    "source": "Linux, fw_platform_size",
+    "valeur": "64"
+  },
+  "05": {
+    "source": "Linux, efivarfs",
+    "variable": "SecureBoot",
+    "resultat": "lecture reussie",
+    "attributs_et_valeur_hex": "06 00 00 00 00"
+  },
+  "06": {
+    "source": "Linux, efivarfs",
+    "variable": "SetupMode",
+    "resultat": "lecture reussie",
+    "attributs_et_valeur_hex": "06 00 00 00 00"
+  },
+  "07": {
+    "source": "Linux, tpm_version_major",
+    "valeur": "2"
+  },
+  "08": {
+    "source": "Variante du ticket",
+    "variable": "SecureBoot",
+    "resultat": "lecture refusee",
+    "errno": 13,
+    "attributs_et_valeur_hex": null
+  },
+  "09": {
+    "source": "Fiche de maintenance fictive",
+    "designation": "Plateforme de laboratoire ATX J",
+    "architecture": "x86_64",
+    "famille_processeur": "Intel Core",
+    "firmware": "LAB-J.04"
+  }
+}

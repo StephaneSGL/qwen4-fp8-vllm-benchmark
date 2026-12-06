@@ -1,0 +1,22 @@
+{
+  "poste": {
+    "type_machine": "21ME",
+    "modele": "ThinkPad P14s Gen 5 AMD",
+    "bios_installe": "R2LET42W",
+    "bits_uefi": 64,
+    "secure_boot": 0,
+    "setup_mode": 0,
+    "tpm_majeur": 2
+  },
+  "incident": {
+    "secure_boot": null,
+    "setup_mode": 0
+  },
+  "maintenance": {
+    "bios_disponible": "R2LET43W",
+    "version_bios": "1.24",
+    "version_ec": "1.17",
+    "sha256_descriptif": "45b2e03a806cd764d32418669c1d7aba0a4b59035b29aae7ff6bd3fb45e5ad37",
+    "candidat_09_applicable": false
+  }
+}

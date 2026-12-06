@@ -1,0 +1,23 @@
+--- a/vllm/v1/core/sched/async_scheduler.py
++++ b/vllm/v1/core/sched/async_scheduler.py
+@@ -55,6 +55,9 @@
+                 or not request.has_ngram_continuation(self.ngram_abstain_lookup_size)
+             ):
+                 request.spec_token_ids = []
++                # This opt-in policy is restricted to one active sequence.
++                # The current target batch still verifies its original candidates.
++                scheduler_output.skip_drafts = True
+             else:
+                 request.spec_token_ids = spec_token_placeholders
+ 
+--- a/vllm/v1/worker/gpu/spec_decode/ngram/speculator.py
++++ b/vllm/v1/worker/gpu/spec_decode/ngram/speculator.py
+@@ -231,7 +231,7 @@
+         num_speculative_tokens: int | None = None,
+     ) -> torch.Tensor:
+         num_reqs = input_batch.num_reqs
+-        if dummy_run:
++        if dummy_run or num_speculative_tokens == 0:
+             return self.drafts[:num_reqs]
+ 
+         req_states = self.req_states

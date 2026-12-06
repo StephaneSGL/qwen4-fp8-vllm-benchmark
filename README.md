@@ -6,6 +6,16 @@ We ran Qwen4 FP8 on one RTX PRO 6000. With DFlash2, it went from **134.05 to 213
 
 [Dataset on Hugging Face](https://huggingface.co/datasets/StephaneGSL/qwen4-fp8-vllm-benchmark) · [Per-request data](./data/benchmark.jsonl) · [Results by task](./results/README.md) · [Full protocol](./PROTOCOLE.md)
 
+## French tool-use benchmark
+
+Four workshop tasks require an agent to adjust simulated equipment, obtain acceptance records and return a JSON report. With DFlash2 the four tasks took **36.41 s** in total, compared with **47.05 s** for n-gram drafting. The two longer tasks accounted for 22.98 s and 29.87 s respectively. The n-gram times use the mean of two runs per task. DFlash2 ran once per task, on a second RTX PRO 6000 Blackwell with a different driver. All times start after warmup.
+
+All 28 episodes across four configurations reached the correct equipment state. All 28 reports passed after extracting the JSON object, and all 28 failed a strict JSON parse of the full answer. In an offline replay, finishing the report from the tool receipts reduced model calls from 250 to 210 and preserved all 28 reports. [Episode data](./results/agent-episodes.csv) · [Results by configuration](./results/agent-summary.json)
+
+The [five-mission Python kit](./agent-bench/README.md) includes the four workshops and a grocery task for two people on a €15 budget. A separate [UEFI maintenance task](./field-tasks/uefi/README.md) includes hardware evidence, manufacturer references and a scored answer key. Qwen4 timings cover the workshops.
+
+[Server measurements](./studies/serveur.md) · [Expert routing and math errors](./studies/routage.md) · [llama.cpp replay and Granite results](./studies/essais-complementaires.md) · [French benchmark report (PDF)](./reports/bilan-2026-12-06.pdf)
+
 ## MTP and prefix caching
 
 All four runs used the same FP8 weights and an NVFP4 KV cache. The four prompts shared their first 4,908 tokens. Each ran twice, after two warmup requests.
@@ -47,12 +57,6 @@ python3 -B reproduce_dflash_pair.py
 ```
 
 The first pilot used prompts too short to fill a cache block. The long-prefix run finished five setups before a logging bug stopped the DFlash2 head download. Both setups completed in the corrected BF16 run. There's also a separate Tencent DSpine bridge with CPU tests. Its throughput on the actual Qwen4 and Tencent weights hasn't been measured. [Tencent bridge notes](./speculation_qwen4/PONT_TENCENT.md)
-
-## Earlier Qwen3.8 fine-tuning
-
-![Qwen3.8-27B coding results on 24 development problems, 12 solved by the base and 13 with V11.](./assets/qwen38-finetuning.png)
-
-On a separate 24-problem coding set, the abliterated Qwen3.8-27B base solved 12 problems. Adding the V11 Python LoRA brought that to 13, with four problems gained and three lost. A later adapter reached 1,464 training steps. [Qwen3.8 figure and evaluations](./results/QWEN38_FINETUNING.md) · [Aggregate counts](./results/qwen38-finetuning.json)
 
 ## Credits and licenses
 

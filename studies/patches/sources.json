@@ -1,0 +1,91 @@
+{
+  "version": "0.1.dev26393+gf247de72b",
+  "image": "vllm/vllm-openai@sha256:5db74326d369be645e368454e81e0fd46e5bc0b383996254838bd776ebcd88ae",
+  "paquet_banc_agent_avant_sha256": "1c5192e85f053995910b1be4bec359226bc0003b2dbfba80dfc6654b14d8b4c3",
+  "correctifs": {
+    "01-remap-qsa.patch": {
+      "base": "vllm-stock",
+      "diff_sha256": "51c68f15417b95be05f2feb304bbe34546ebddf58348ecbe664b969d3d31863d",
+      "fichiers": {
+        "vllm/models/qwen4_exp/nvidia/model.py": {
+          "avant": "7231086ca7f183da3806f30ffc9eb4f9e697c81e6471c206a715fcd2dd8a18cb",
+          "apres": "2b32f3d4f76d3d970ebd950fb7170e67636a4a76cfcc82eed5ef6599307fe741"
+        }
+      }
+    },
+    "31-scan-ngram.patch": {
+      "base": "vllm-stock",
+      "diff_sha256": "5c511daa47641b398f31bca6cf92ee5fac2a4c37da4fab94e1c8304d423afaf7",
+      "fichiers": {
+        "vllm/v1/worker/gpu/spec_decode/ngram/speculator.py": {
+          "avant": "ca599d3e0e8f34213e16d34d0e5ad583212a59b5e080bdd2a6cab801b951c6eb",
+          "apres": "940bed8b70b33fe965c7b4a260ef19695e6dc2f21e24416b4356d761d261021d"
+        }
+      }
+    },
+    "34-lexeur.patch": {
+      "base": "vllm-stock",
+      "diff_sha256": "3ed6e06351db2ef31107ed900343eb3e642fd9f7ef2c995d5d4e561baccb67a7",
+      "fichiers": {
+        "vllm/parser/engine/streaming_parser_engine.py": {
+          "avant": "a17df2f43c3605ce0999c35a9d299df6e8cd9aaf482cc4d51a8d832764251089",
+          "apres": "27782ffb21515c129f9e529ff30753906b71f918fa8108bb0fae2c9dc7d61e3c"
+        }
+      }
+    },
+    "abstention.patch": {
+      "base": "vllm-stock",
+      "diff_sha256": "c069d8ed26e275d93617298ca05f0f784002b67dfca6fc13ec9fc1178cb283e7",
+      "fichiers": {
+        "vllm/config/speculative.py": {
+          "avant": "30c9d65f39c752d7af58db67d22373f809caf76f4a086eaf6a3295f951aa08a2",
+          "apres": "47c84e79a5e19c0f4c006662d3033912e0379efff2cf7b79530be62cd2c629c5"
+        },
+        "vllm/config/vllm.py": {
+          "avant": "053652343f08e915865de0fb2c301f22f87077b2b6f26466abf4397f088eb991",
+          "apres": "6d16644f30c0782cc87400a66a9118ff6d66d4dc26725aac8430b5296d9c340c"
+        },
+        "vllm/v1/core/sched/scheduler.py": {
+          "avant": "68c62516adbaad23cd4eb7e866c84f4f7a8cbe2a642b259d8fb0446f0d7dcd6d",
+          "apres": "676df96f61899b21d7af5e016d49fe1a2d1183237b22e9a2533a09d95472abee"
+        },
+        "vllm/v1/request.py": {
+          "avant": "462b356b603c5da5bcf685d2bd62822bcf0bf1a9a82b89234bbbe89b4da7955c",
+          "apres": "544640ea8ab9686c66c8b9719b8ff31983b10471648184390b83328141619fb1"
+        },
+        "vllm/v1/core/sched/async_scheduler.py": {
+          "avant": "e5bbb50bffd21672493288361160354938fd0c45588ab6ae2197ab7d7dfcba91",
+          "apres": "2d1d6937a75e2a239ab95e336a43be8db6729af5b39917e7308c9a6fa4a24bfd"
+        }
+      }
+    },
+    "saute-proposeur.patch": {
+      "base": "abstention.patch",
+      "diff_sha256": "5d109d5772fc666d8ecb3b19202399e5e330a582c139e1efacc20e61135170d5",
+      "fichiers": {
+        "vllm/v1/core/sched/async_scheduler.py": {
+          "avant": "2d1d6937a75e2a239ab95e336a43be8db6729af5b39917e7308c9a6fa4a24bfd",
+          "apres": "f7653f0ff84bbda458d2130188cda642b1021406c3c28765fd7ae1fd2a5ce223"
+        },
+        "vllm/v1/worker/gpu/spec_decode/ngram/speculator.py": {
+          "avant": "ca599d3e0e8f34213e16d34d0e5ad583212a59b5e080bdd2a6cab801b951c6eb",
+          "apres": "9c07d624bd0285ef38783d2d9381eda6f50fb0d9aa479e1222d5490ec8d87fab"
+        }
+      }
+    },
+    "capture-nom.patch": {
+      "base": "banc-agent-original",
+      "diff_sha256": "c50c546a2ef50cb46c34a73dfe4ae57ba77d5dedc315fbef0ab31bc35877ff7f",
+      "fichiers": {
+        "worker.py": {
+          "avant": "77e4c8c014c9db9c8c7cbfabcda16af1b3965f643fef97cfb4ab8efeefbf29b8",
+          "apres": "01ba7fd359bf3a021976a47453d52043b56b5096c6ddf4a4592b38fa0ae7028a"
+        },
+        "vllm_dflash_trial.py": {
+          "avant": "0bb950ae28f7f2dbd860a64d28e1388e120224ede5428acfab0d1a83ab6e780a",
+          "apres": "0c7bf1f77c38d5cfda28f9a19457a04266d24b19feccb0f8fc2fd305cd2b1794"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+--- a/worker.py
++++ b/worker.py
+@@ -74,9 +74,9 @@
+         # The parent process has a global deadline. Only the probe subprocess sees the overlay.
+         prior = df.event
+         evidence = []
+-        def capture(name, **fields):
+-            evidence.append(dict(event=name, **fields))
+-            prior(name, **fields)
++        def capture(event_type, /, **fields):
++            evidence.append(dict(event=event_type, **fields))
++            prior(event_type, **fields)
+         df.event = capture
+         try:
+             draft, env = df.prepare(bundle,work/'dflash2-head',env)
+--- a/vllm_dflash_trial.py
++++ b/vllm_dflash_trial.py
+@@ -26,8 +26,8 @@
+ LICENSE_SHA = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+ 
+ 
+-def event(name, **fields):
+-    print(json.dumps({"schema": "qwen4-vllm/1", "event": name, **fields},
++def event(event_type, /, **fields):
++    print(json.dumps({"schema": "qwen4-vllm/1", "event": event_type, **fields},
+                      sort_keys=True, ensure_ascii=False), flush=True)
+ 
+ 
