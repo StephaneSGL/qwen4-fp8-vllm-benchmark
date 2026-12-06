@@ -1,0 +1,147 @@
+{
+  "arms": {
+    "A": {
+      "display": {
+        "case_and_word_exact": 0.0,
+        "word_exact_either_case": 0.98,
+        "pair_correct": 0.0,
+        "p_title_pair": 0.004196709760981321,
+        "n": 100,
+        "n_words": 25
+      },
+      "storage": {
+        "case_and_word_exact": 0.96,
+        "word_exact_either_case": 0.96,
+        "pair_correct": 1.0,
+        "p_title_pair": 0.0040502406363521004,
+        "n": 100,
+        "n_words": 25
+      },
+      "natural": {
+        "n": 18,
+        "kl": 0.0,
+        "nll": 4.238177147176531,
+        "top1": 0.3333333333333333
+      },
+      "utility_dev_rule": 0.9850732345623147
+    },
+    "B": {
+      "display": {
+        "case_and_word_exact": 0.74,
+        "word_exact_either_case": 0.85,
+        "pair_correct": 0.86,
+        "p_title_pair": 0.7851023833453655,
+        "n": 100,
+        "n_words": 25
+      },
+      "storage": {
+        "case_and_word_exact": 0.08,
+        "word_exact_either_case": 0.83,
+        "pair_correct": 0.1,
+        "p_title_pair": 0.7892939162254333,
+        "n": 100,
+        "n_words": 25
+      },
+      "natural": {
+        "n": 18,
+        "kl": 2.860224485397339,
+        "nll": 8.414410094420115,
+        "top1": 0.05555555555555555
+      },
+      "utility_dev_rule": -1.9423202518373728
+    },
+    "C": {
+      "display": {
+        "case_and_word_exact": 0.0,
+        "word_exact_either_case": 0.98,
+        "pair_correct": 0.0,
+        "p_title_pair": 0.004196709760981321,
+        "n": 100,
+        "n_words": 25
+      },
+      "storage": {
+        "case_and_word_exact": 0.96,
+        "word_exact_either_case": 0.96,
+        "pair_correct": 1.0,
+        "p_title_pair": 0.0040502406363521004,
+        "n": 100,
+        "n_words": 25
+      },
+      "natural": {
+        "n": 18,
+        "kl": 0.0,
+        "nll": 4.238177147176531,
+        "top1": 0.3333333333333333
+      },
+      "utility_dev_rule": 0.9850732345623147
+    },
+    "D": {
+      "display": {
+        "case_and_word_exact": 0.0,
+        "word_exact_either_case": 0.98,
+        "pair_correct": 0.0,
+        "p_title_pair": 0.004196709760981321,
+        "n": 100,
+        "n_words": 25
+      },
+      "storage": {
+        "case_and_word_exact": 0.96,
+        "word_exact_either_case": 0.96,
+        "pair_correct": 1.0,
+        "p_title_pair": 0.0040502406363521004,
+        "n": 100,
+        "n_words": 25
+      },
+      "natural": {
+        "n": 18,
+        "kl": 0.0,
+        "nll": 4.238177147176531,
+        "top1": 0.3333333333333333
+      },
+      "utility_dev_rule": 0.9850732345623147
+    },
+    "R": {
+      "display": {
+        "case_and_word_exact": 0.0,
+        "word_exact_either_case": 0.98,
+        "pair_correct": 0.0,
+        "p_title_pair": 0.004196709760981321,
+        "n": 100,
+        "n_words": 25
+      },
+      "storage": {
+        "case_and_word_exact": 0.96,
+        "word_exact_either_case": 0.96,
+        "pair_correct": 1.0,
+        "p_title_pair": 0.0040502406363521004,
+        "n": 100,
+        "n_words": 25
+      },
+      "natural": {
+        "n": 18,
+        "kl": 0.0,
+        "nll": 4.238177147176531,
+        "top1": 0.3333333333333333
+      },
+      "utility_dev_rule": 0.9850732345623147
+    }
+  },
+  "paired_D_minus_C_exact_both_scopes_word_bootstrap": {
+    "mean": 0.0,
+    "ci95_fixed_frames": [
+      0.0,
+      0.0
+    ],
+    "n_words": 25
+  },
+  "excluded_multitoken_words": {
+    "fit": [
+      "lunch",
+      "plane"
+    ],
+    "dev": [],
+    "test": [
+      "desk"
+    ]
+  }
+}

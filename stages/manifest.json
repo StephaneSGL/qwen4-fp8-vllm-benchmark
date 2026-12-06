@@ -1,0 +1,979 @@
+{
+  "format": 1,
+  "checkpoint": "47573dd0a42e3e771d6e204a77ec04cb1ccdbb63",
+  "version_vllm": "0.1.dev26393+gf247de72b",
+  "couche_sha256": "bd5b5a3d2a3a73eb250041f821be1e681afbba9f113bd66dec26af723556d825",
+  "fichiers_originaux_sha256": {
+    "vllm/entrypoints/openai/chat_completion/protocol.py": "3a4fddca7c3c741d7f39dd95e99ba06948eaafcbd19a6362f6eb8eb0e1dd77a3",
+    "vllm/entrypoints/openai/chat_completion/serving.py": "32430522fe5036821976ef94b82514ad31c6e5a20178100c58b4673851c66251",
+    "vllm/entrypoints/serve/engine/protocol.py": "1939afd36c9544535ad1e592e32ae376c4e9b980b0d78f7d75ce70bc22d5d7b2",
+    "vllm/model_executor/layers/fused_moe/experts/triton_moe.py": "c09901fdbf594bc6d4760c546e77b4c32f2226a48b31db2048a2cb15472bf69c",
+    "vllm/model_executor/layers/fused_moe/fused_moe.py": "42823bace6b83907529adbe6380ac332862e188a4281565f93b8e6057cdd6d5b",
+    "vllm/model_executor/layers/fused_moe/router/base_router.py": "ecc25fd904498d16e8658cd22f642f2d7600d0d5a7be8d07273664e69aef9043",
+    "vllm/model_executor/layers/linear.py": "086d7846cbe362d96f90276641462bde294f5c4af19c3f20fc3a79a8503cace0",
+    "vllm/model_executor/layers/logits_processor.py": "4bc7741ec90326792f47841c06f476b9d786301cd5cf85aa5ef8f5bc1ade65bc",
+    "vllm/model_executor/layers/mamba/ops/causal_conv1d.py": "f94ea0c6a966dbbca3964a4e4c6ae381afbc8e00aee7b6084eb3c55fa2a29063",
+    "vllm/model_executor/layers/quantization/utils/fp8_utils.py": "da94451790f3a24fb9ad0ada7b11f6c5e8ccb22c2360094b4cd424c0f4a6fb25",
+    "vllm/model_executor/layers/vocab_parallel_embedding.py": "0d781e812fbaa4d37373d48dffdc1afaa5a4fe2585791f51dda83017ba4edc53",
+    "vllm/model_executor/warmup/qwen4_exp_qsa_warmup.py": "7df661c414179305c918d36f2ac90111a8c09e4a102881b2b6e2017613c2ab4e",
+    "vllm/models/qwen3_5/common/fused_gdn_gated_norm.py": "b4fd30ccfdad195454f05ecdae23da87b54c453d2404dcda5deb0a857af626ff",
+    "vllm/models/qwen4_exp/common/ngram_embedding.py": "fbaab0f3b0056a36415b2d93aaa0b03435ee355d5a9920a553dd7583efeb8bc5",
+    "vllm/models/qwen4_exp/nvidia/hyperconnection.py": "32927826670ec210d6fd2c8ed055067cf47b705436ec13109ed238313a217ac9",
+    "vllm/models/qwen4_exp/nvidia/model.py": "7231086ca7f183da3806f30ffc9eb4f9e697c81e6471c206a715fcd2dd8a18cb",
+    "vllm/models/qwen4_exp/nvidia/model_state.py": "0a0400d7aa519ba55d146bf00bcfa3aa22f54383a38280948df30608020dbc2a",
+    "vllm/models/qwen4_exp/nvidia/ops/hc.py": "b0bd17ccabd09ef9df6c366c8de7af04b491728d146b7bb694f2255173dba450",
+    "vllm/models/qwen4_exp/nvidia/ops/qsa.py": "2ea1f4311de602f63574ed0856e1b9e32caff062ac6b4a255e1331e8f13cc046",
+    "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py": "797514a28795df414cf9d7266c6156d6e36485a149445abf1462ac0f115a69d6",
+    "vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py": "f0e141422d5bb8d58b820cc3eb0746497d61fbf5e0338413c553f76ecefe05a9",
+    "vllm/models/qwen4_exp/nvidia/qsa.py": "a62db57d12bd854d0d7057d3d6c14fbbab30cbeea53e5f466ed159a476f8b8a6",
+    "vllm/models/qwen4_exp/nvidia/qsa_indexer.py": "25b3568b555e7aa9df70136217968484cbf075ce0158145ecccb7b82731c320f",
+    "vllm/multimodal/image.py": "030fcb5e141ebfac42f02e47dce757b4516e7d18be1177b1eb7a32e2d23ef05e",
+    "vllm/parser/engine/streaming_parser_engine.py": "a17df2f43c3605ce0999c35a9d299df6e8cd9aaf482cc4d51a8d832764251089",
+    "vllm/third_party/flash_linear_attention/ops/fused_recurrent.py": "0e9da0158383f5c15526e42e752e9b1f2d1c7e3a0d06cfd73bfa070936d1a9e2",
+    "vllm/tokenizers/detokenizer_utils.py": "2041499ea181d35e7f1ad4d0b7e4593122771a685a1e660ae12d9ffaefbfc3eb",
+    "vllm/v1/core/kv_cache_manager.py": "ff998bba692660098811f3ae9f84e0ee2233a67fe3822b6861e18e5f655edee3",
+    "vllm/v1/core/sched/request_queue.py": "466b3326e681842cd5a531f508de58e29b6afdcbffe5be93fb04be7d81edf0df",
+    "vllm/v1/core/single_type_kv_cache_manager.py": "19d5a18dd317a20dfd27be33a8c506e479e2a14d5f9c08d6faacdf7cffe48ebb",
+    "vllm/v1/worker/gpu/async_utils.py": "260d9de31fdea3e4206480957d9d6d973f44a326be29a493e8557246332cdd5b",
+    "vllm/v1/worker/gpu/cudagraph_utils.py": "264f4898e359c99d2a0e86d16910fd8837198264d7da4cf9686e0f4d50802217",
+    "vllm/v1/worker/gpu/input_batch.py": "de4115b7e9e169ff920acccf20a137582321ed696e9802aa7b48f074cd6aac4b",
+    "vllm/v1/worker/gpu/model_runner.py": "522842542a8246ef2eff9cd8fbf7b90de2a17fc8a05babb6c7fec1a93dd4249d",
+    "vllm/v1/worker/gpu/sample/logit_bias.py": "39dc683f5dc58ee7a266702b1ddcd1e1e1f44457d5ff689a88bae3401305f5c2",
+    "vllm/v1/worker/gpu/sample/logprob.py": "e03dfbc87c3e88b32f9874a11321c1331e92ca5bfea0b34d9ea4db55df243b54",
+    "vllm/v1/worker/gpu/sample/penalties.py": "71b027bcdf6222d202768e6c5f220372c63d8d04822f22c9dab28ba518dfa06b",
+    "vllm/v1/worker/gpu/sample/sampler.py": "c50478df49c67ce4fd761ed9fa2b5285757daa1c4696991d8d12ba2073a7858a",
+    "vllm/v1/worker/gpu/sample/states.py": "e4d07f9b845d76026dbf5f80caf61ea1fe5fdbfad082b79f49f685be39721e4c",
+    "vllm/v1/worker/gpu/sample/thinking_budget.py": "89d4255450c1659c6d3f49dbfc0e8af5035904cdd98e3e8fc0a1bd21650203d0",
+    "vllm/v1/worker/gpu/spec_decode/ngram/speculator.py": "ca599d3e0e8f34213e16d34d0e5ad583212a59b5e080bdd2a6cab801b951c6eb",
+    "segment_cache_qwen4.py": "d8634ee5e49ad035d363690510d688b16ccbd6fa4d350118d42c90fd78ab0531",
+    "encoding_qwen4.py": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7"
+  },
+  "fichiers_archive_sha256": {
+    "etape-01/conversion.patch": "a99049e351e74fd9a2460164ac9b45ff7a1cabbb19b5c431bd13d91dc06b3518",
+    "etape-01/remap-qsa.patch": "51c68f15417b95be05f2feb304bbe34546ebddf58348ecbe664b969d3d31863d",
+    "etape-02/dispatch.patch": "2651f5553fbb34c531ef9e1b323f2b7e241fa9713d5ee87f85987955fa85354c",
+    "etape-02/qsa.patch": "5f454b0bae496ff8256a4eb06e7ade347b3538078f2ee88fd1f20876c1321a1b",
+    "etape-03/defauts-arret.patch": "629c510ad9cc4125fbe848b4baf874d047f9fbbe2fd13ab366b84b308adce0b1",
+    "etape-04/rendu.patch": "df5997fc97fa7626173cc36e712e6e894c8cc99f65fbce79d47074f8e2ef7884",
+    "etape-05/etape-05.patch": "f1d6b7f8bba6651460f6055ba7be61e8745fed83003c536d69c1779bf7d6aebc",
+    "etape-06/masque-rgba.patch": "7ad086493d41796a66b1e0980f967c0138a86129688fdc520001a8107fbc7b23",
+    "etape-07/file-fcfs.patch": "640843a24d1d58a9101442c4e55b22570caee0fa85fcdd55441b75c95fe75b61",
+    "etape-08/alloc.patch": "f916cbfb72001573fa891fcd2fca2fd186b4b30f536cc1d78a83570a59a77431",
+    "etape-08/prefixe.patch": "546ca9c8d03e95f9b800a7e33f982b963ad842e427df9c72479c997c983bc975",
+    "etape-09/lot-unitaire.patch": "a9ee9ca635ac5080ee3c8fd41293ad83ac570b12bb402f5284691126e7891430",
+    "etape-10/embedding-int32.patch": "50893e89b63599fd94a95a54131e7e94e71aafbaa3fa58284bd8ee1b3584170c",
+    "etape-11/entree-compacte.patch": "e694f0c2d5cb95e53253db776b864abebc65b1d7e904a39f84fa15c49c798524",
+    "etape-12/largeur-ligne-ple.patch": "0eb88c6b951cfa99820f1dfd2bc1fcc290af35977d5177aa8bdb86f004b3c764",
+    "etape-13/injection-scalaire.patch": "fe2bdbbaf97ea9075ad1855295cd7b25671dd5aaa806a3f75c01eeb32aa29d30",
+    "etape-14/conv-historique.patch": "6348cfb436c794e62b52784b6e8b3ce3d7ab213ae7d9a83ed2aea358937b8be4",
+    "etape-15/adresse-etat.patch": "d4fbd87c6773dcaa20cc223278141c5c6ace2f87259e516987ba772a935435da",
+    "etape-16/etape-16.incremental.patch": "e543b71341338db7aa9cecf7403204bbb97436c3cc23b0b3a648eb9b89665d9b",
+    "etape-17/dispatch-split.patch": "360ba264493ac88374b3da9b997fc7a97e38ec284eb3658258d21138af21ca43",
+    "etape-18/reutiliser-norme.patch": "d31b204cde0d9ee6316a5cdd5bcc9de9d70fd5b9d7e62816d1abb665f025c52f",
+    "etape-18/variante-segments.patch": "a3e525f568f1271f0ed9195f5f83f6b255c5ed575ba7a1bb6f4f311d352b4aa9",
+    "etape-19/mono-token.patch": "f3499abe7934dc1f417f0b847b8c84e450fcae8fdd1f5aaefea4c11417a412e4",
+    "etape-20/etape-20-sur-v2.patch": "e2382e3026ef027fa12bbd270362abfd8556fd2bfd499333912717ff2e5f32c3",
+    "etape-21/tuile-unique.patch": "22e3ec82be7ece160f96b586f6317b319a3fa47627d16bd6ba27e40b7590a417",
+    "etape-22/apres-partitions-vides.patch": "163147695e6535b666ffeca7aac710ed038382fb0a109d2e36a073ac4fd3fc90",
+    "etape-22/qsa-fusion.patch": "2770fd78c45dba065468836355eea3fcbace9064c6f3f5edd7e52f4fe272d268",
+    "etape-23/dispatch.patch": "78afb20df4446fab4bd844b4e7d124f3863e5710acf689e622d5a6bd7121667b",
+    "etape-23/strides.patch": "0c44cba0d6e9aa3856ad435c3796fe71e95eba0ca37081722804716282ca6253",
+    "etape-24/masque-routage.patch": "877d1b3960208e59fb4e35cc6635dc17c5e7e85862c28af32dbe4dfceae6bfe6",
+    "etape-25/etape-25.patch": "7c9e934afb47c922f6837ce1085150c426d4e2f68c2fb887c60b57fda50aa9e4",
+    "etape-26/mtp-direct.patch": "41ad7b0449f472d8f4d0d2ee425d5d71ce061d450ac17067d8807470c47aead0",
+    "etape-27/selection-lignes.patch": "d90cc2fb1200222f6ca1439f8c4d3d1204699603095cac6d93b7bf0f5a0c86d3",
+    "etape-28/vue-vocabulaire.patch": "0da8a88e4a98d3e377bb6647a032410afc9bd1875fe6a3c68cdeddab33d2c9ff",
+    "etape-29/gardes-hote.patch": "6bc23412c22963322bc7b92770352c3d9ffdfe450d6aa9c77046a54b35d9db0a",
+    "etape-30/metadata.patch": "cdf37225efa3ecef56ff430da22b5f989d9be8fa3352dd2f780d8ab3d4d612b9",
+    "etape-31/scan-ngram.patch": "5c511daa47641b398f31bca6cf92ee5fac2a4c37da4fab94e1c8304d423afaf7",
+    "etape-32/historique.patch": "1452784366cac0a4ab543ff7d37be1fa0eb8afc46ef291a53f20b11c82fc167d",
+    "etape-32/sortie-lot-un.patch": "b1a4822fb6a7d8efbb2d1be89da7d69cd34d9526a612c31f76435c55af989f1a",
+    "etape-33/depuis-lecture-unique.patch": "bd865a2003467e7c322c7747ac319fa4c2f8c8b0b7dff0bad5542445dca1135b",
+    "etape-33/etape-33.patch": "94ad2381fe0e7d5d14e43b7643986bf13c804eb416ccd3b69e0b84959008377f",
+    "etape-34/lexeur.patch": "3ed6e06351db2ef31107ed900343eb3e642fd9f7ef2c995d5d4e561baccb67a7",
+    "etape-35/champs-connus.patch": "e17ffb36ac133037d9535eeab8438816312a2f79a28388f00d7e3939351b4983",
+    "etape-35/serialiseur-direct.patch": "37076cfd5f5e9ec2d816281e4557a292af5572d1b0f6ee12492d9d04cc9c19c0",
+    "bases/ensemble-8.patch": "3d07c1fa1be501dcbe52c0ca3ca0e2b0a73b8a944427503348ebf942be0a9db0",
+    "bases/filtre-lot-un.patch": "cad94a8b217de6adb283bbad0d959833f5e31e39bcd11cb25d6ac804d1c848e7",
+    "bases/detokenisation.patch": "1a8ed1a0cd229e5f16405641f98f3911c59636d4325acaeef3332e7f234dfafa",
+    "bases/journal-stream.patch": "aa527e0ec680ca5c800438f8cfdc7e80e81a31b316d514d03c9ae70b59a4cca7",
+    "bases/hc-sortie.patch": "8064d2a5d43ce23f4f906c84428d04b0d525b2438d5fcd47c72ffe27b5b2cb52",
+    "bases/gdn-porte-stridee.patch": "4940aae1d5e424557722b0a6480454a5f8437928f6b20e6b529ac061a88cfdce",
+    "bases/qsa-empty-splits.patch": "15f8ed6ecfd00a0af3f9ebc1e45e86363d3d39f167dc860182acdad8aa7728cf",
+    "bases/gate-decode.patch": "861d1fe90a6d8020e149c3bc825ade4debbaeb1dd1c8e4b879a49d434261eca1",
+    "bases/compteur-ar.patch": "f1b20bcfdcb3ed64c045b6f1c8cb9d101c6a29c6f14c841573d12a440489b8fc",
+    "bases/qsa-short-sm120.patch": "12424cfa62a1f30417cd0ec40b097c3f458814f4905e0aaba09e891404caa1cf",
+    "bases/segment_cache_qwen4.py": "d8634ee5e49ad035d363690510d688b16ccbd6fa4d350118d42c90fd78ab0531"
+  },
+  "correctifs": {
+    "etape-01/conversion.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/model_executor/layers/quantization/utils/fp8_utils.py": "eb29b531dfd9b5da1f8bdb7c2902ba0dcb177530784d6fd96e5c735113046a64"
+      },
+      "sha256": "a99049e351e74fd9a2460164ac9b45ff7a1cabbb19b5c431bd13d91dc06b3518"
+    },
+    "etape-01/remap-qsa.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/model.py": "2b32f3d4f76d3d970ebd950fb7170e67636a4a76cfcc82eed5ef6599307fe741"
+      },
+      "sha256": "51c68f15417b95be05f2feb304bbe34546ebddf58348ecbe664b969d3d31863d"
+    },
+    "etape-02/dispatch.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/worker/gpu/cudagraph_utils.py": "11339085275e64b2d8a6fec164c962371129ca9a7e590ababd6ac324aabae9b6"
+      },
+      "sha256": "2651f5553fbb34c531ef9e1b323f2b7e241fa9713d5ee87f85987955fa85354c"
+    },
+    "etape-02/qsa.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/qsa.py": "3d6248b7359a6c72f8c0969e6f076aeb8678d204aa882693846ecf40c00e496e"
+      },
+      "sha256": "5f454b0bae496ff8256a4eb06e7ade347b3538078f2ee88fd1f20876c1321a1b"
+    },
+    "etape-03/defauts-arret.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/entrypoints/openai/chat_completion/protocol.py": "bb83fb53fb1b135c88f9ece20f95691fae9aaf439d0b043e7cf96fbc3fa0e25e"
+      },
+      "sha256": "629c510ad9cc4125fbe848b4baf874d047f9fbbe2fd13ab366b84b308adce0b1"
+    },
+    "etape-04/rendu.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "encoding_qwen4.py": "6ae0e001ef7bd29c304ab206948a1ed11f6de1cf208790869343271d118cc371"
+      },
+      "sha256": "df5997fc97fa7626173cc36e712e6e894c8cc99f65fbce79d47074f8e2ef7884"
+    },
+    "etape-05/etape-05.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "segment_cache_qwen4.py": "6ba4d736ae9cf1ab5198750ecba2bfa44831204441262e4a0c6c3c0e18e10b4f"
+      },
+      "sha256": "f1d6b7f8bba6651460f6055ba7be61e8745fed83003c536d69c1779bf7d6aebc"
+    },
+    "etape-06/masque-rgba.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/multimodal/image.py": "ed0faee8419bda76457995c0bcaa92a7f3e02c6115cefb02e65ae19a0b78b20b"
+      },
+      "sha256": "7ad086493d41796a66b1e0980f967c0138a86129688fdc520001a8107fbc7b23"
+    },
+    "etape-07/file-fcfs.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/core/sched/request_queue.py": "a566a81e7c39f8da5f2983efd7f3ee9e188a71bb42f421fddfa542807393c08c"
+      },
+      "sha256": "640843a24d1d58a9101442c4e55b22570caee0fa85fcdd55441b75c95fe75b61"
+    },
+    "etape-08/alloc.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/core/single_type_kv_cache_manager.py": "04ba01cb7c4c0822dfe379ce8bb39ebadfe890057f7b5cdbbb1664d3bde30999"
+      },
+      "sha256": "f916cbfb72001573fa891fcd2fca2fd186b4b30f536cc1d78a83570a59a77431"
+    },
+    "etape-08/prefixe.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/core/kv_cache_manager.py": "e7eaec44edb532fd0884711d3dbd8dc7c0bdb1d15f424cca68cba4338a517439"
+      },
+      "sha256": "546ca9c8d03e95f9b800a7e33f982b963ad842e427df9c72479c997c983bc975"
+    },
+    "etape-09/lot-unitaire.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/worker/gpu/model_runner.py": "8c34da8272c710fc53fc18a307c9ce1d49373724ebee68cc5c46f6a4578c0908"
+      },
+      "sha256": "a9ee9ca635ac5080ee3c8fd41293ad83ac570b12bb402f5284691126e7891430"
+    },
+    "etape-10/embedding-int32.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/model_executor/layers/vocab_parallel_embedding.py": "140a79d945253e5c52805a40c57b13c8c9aec07b28a139064e6a097f0b6d6906"
+      },
+      "sha256": "50893e89b63599fd94a95a54131e7e94e71aafbaa3fa58284bd8ee1b3584170c"
+    },
+    "etape-11/entree-compacte.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/hyperconnection.py": "007f1d79c34609bda7581241d9cb1f8b4facfa83617aebafe77a629409a9789b",
+        "vllm/models/qwen4_exp/nvidia/model.py": "a4a3e41c58b0cd3c14cdf78e5d3e27563b9f59efa27b84b6a4fe59a6d3a958ab",
+        "vllm/models/qwen4_exp/nvidia/ops/hc.py": "015f42d0ca885b4560a29cac7a04819a6987a558dcd2fcca631c98ca87f93bbe"
+      },
+      "sha256": "e694f0c2d5cb95e53253db776b864abebc65b1d7e904a39f84fa15c49c798524"
+    },
+    "etape-12/largeur-ligne-ple.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/common/ngram_embedding.py": "1f0c7732ea53d1b4d0cfa92c60ca7b90dd16c49b602e40dd0907bc24b50d28e3"
+      },
+      "sha256": "0eb88c6b951cfa99820f1dfd2bc1fcc290af35977d5177aa8bdb86f004b3c764"
+    },
+    "etape-13/injection-scalaire.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/hc.py": "9b171ba40d8796651f8d1b11820537e4414dabc0aea59eca467d7f9605acc519"
+      },
+      "sha256": "fe2bdbbaf97ea9075ad1855295cd7b25671dd5aaa806a3f75c01eeb32aa29d30"
+    },
+    "etape-14/conv-historique.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/model_executor/layers/mamba/ops/causal_conv1d.py": "f9792df1046211a4714ea412201456c97197f03fe3e5fd2add12dc9989472a28"
+      },
+      "sha256": "6348cfb436c794e62b52784b6e8b3ce3d7ab213ae7d9a83ed2aea358937b8be4"
+    },
+    "etape-15/adresse-etat.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/third_party/flash_linear_attention/ops/fused_recurrent.py": "c7f98f764db399f49f21d9fc1f55356525706d8124cdc5e37e43fa50780ac79f"
+      },
+      "sha256": "d4fbd87c6773dcaa20cc223278141c5c6ace2f87259e516987ba772a935435da"
+    },
+    "etape-16/etape-16.incremental.patch": {
+      "parents": [
+        "bases/gdn-porte-stridee.patch"
+      ],
+      "apres_sha256": {
+        "vllm/models/qwen3_5/common/fused_gdn_gated_norm.py": "fd27caf069d8a23697fa2f2c006fe0e0391990b63baaedde039b1d5bbf4d7c57",
+        "vllm/models/qwen4_exp/nvidia/model.py": "03f7c96ba91f75c72e6f65c77f129f2cfc046c32d7066f4e25156d149d46a7ac"
+      },
+      "sha256": "e543b71341338db7aa9cecf7403204bbb97436c3cc23b0b3a648eb9b89665d9b"
+    },
+    "etape-17/dispatch-split.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/qsa.py": "a047dede1c3f1c74859ed58c9fc65e99cd717536abd7c5a3d469a334c15d52c9"
+      },
+      "sha256": "360ba264493ac88374b3da9b997fc7a97e38ec284eb3658258d21138af21ca43"
+    },
+    "etape-18/reutiliser-norme.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py": "0b0a974dce8998109de0604728093510eebffb2d734a4ce20b201bd568d8fdb0"
+      },
+      "sha256": "d31b204cde0d9ee6316a5cdd5bcc9de9d70fd5b9d7e62816d1abb665f025c52f"
+    },
+    "etape-18/variante-segments.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py": "5daa61d88bfd4f1e8d0e53eeca45178f8053b1a4f7be8a9d9188437c50ba62b6"
+      },
+      "sha256": "a3e525f568f1271f0ed9195f5f83f6b255c5ed575ba7a1bb6f4f311d352b4aa9"
+    },
+    "etape-19/mono-token.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py": "d2df915e8ab9bba410f05d50f155087af44745f8df6cf46e4405d612c94d1fd1"
+      },
+      "sha256": "f3499abe7934dc1f417f0b847b8c84e450fcae8fdd1f5aaefea4c11417a412e4"
+    },
+    "etape-20/etape-20-sur-v2.patch": {
+      "parents": [
+        "bases/qsa-short-sm120.patch"
+      ],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py": "98af94ded4d401f2a2322dc1234a2f06edd67b2f6c3b074cbe29713a11144045"
+      },
+      "sha256": "e2382e3026ef027fa12bbd270362abfd8556fd2bfd499333912717ff2e5f32c3"
+    },
+    "etape-21/tuile-unique.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/qsa.py": "01e4e5162513110e495a4251fdd39935cf60114c3d131a52ce142a9b6efb6bef"
+      },
+      "sha256": "22e3ec82be7ece160f96b586f6317b319a3fa47627d16bd6ba27e40b7590a417"
+    },
+    "etape-22/apres-partitions-vides.patch": {
+      "parents": [
+        "bases/qsa-empty-splits.patch"
+      ],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/qsa.py": "0a8e1dc89ddb1bb9e6b1ad9e1cf63d67e89f625019583496b1986cb6d5b0ee9c"
+      },
+      "sha256": "163147695e6535b666ffeca7aac710ed038382fb0a109d2e36a073ac4fd3fc90"
+    },
+    "etape-22/qsa-fusion.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/qsa.py": "0a8e1dc89ddb1bb9e6b1ad9e1cf63d67e89f625019583496b1986cb6d5b0ee9c"
+      },
+      "sha256": "2770fd78c45dba065468836355eea3fcbace9064c6f3f5edd7e52f4fe272d268"
+    },
+    "etape-23/dispatch.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/model_executor/layers/linear.py": "a05b031d0fa0cc5bf304cf26b6dabf71a955a7319eaffc0b338b6d4e7d9bab45"
+      },
+      "sha256": "78afb20df4446fab4bd844b4e7d124f3863e5710acf689e622d5a6bd7121667b"
+    },
+    "etape-23/strides.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/ops/hc.py": "c67b1024a9af9978426e0e95f7e70f5b53e025c3144a9b2be0acc36380f93363"
+      },
+      "sha256": "0c44cba0d6e9aa3856ad435c3796fe71e95eba0ca37081722804716282ca6253"
+    },
+    "etape-24/masque-routage.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/model_executor/layers/fused_moe/router/base_router.py": "efdabe6543c8e4309b25426c76cbeee77bbd4c8826a6be20b9d0d7e58df54ef2"
+      },
+      "sha256": "877d1b3960208e59fb4e35cc6635dc17c5e7e85862c28af32dbe4dfceae6bfe6"
+    },
+    "etape-25/etape-25.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/model_executor/layers/fused_moe/experts/triton_moe.py": "15c54cecc90bb04380e71013247d23cc1014728ca362db7c77ece8052077a017",
+        "vllm/model_executor/layers/fused_moe/fused_moe.py": "a49091d503e0f112331254bbb27a2c770f1ed36541f875f4a93f50bd8687a682"
+      },
+      "sha256": "7c9e934afb47c922f6837ce1085150c426d4e2f68c2fb887c60b57fda50aa9e4"
+    },
+    "etape-26/mtp-direct.patch": {
+      "parents": [
+        "bases/hc-sortie.patch"
+      ],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/hyperconnection.py": "0832f3ebb0b1e55c394b22594b2188b99d9dcd0304c019a12335f3db950b9129",
+        "vllm/models/qwen4_exp/nvidia/model.py": "8bdf63162a83c439a9eff5203c327edba20e5150aba715387c7bd5e352058d80",
+        "vllm/models/qwen4_exp/nvidia/ops/hc.py": "2bf82d9b78ed8e169586a388e38602d66c4c601ac005456cbfb3cffdcce958b3"
+      },
+      "sha256": "41ad7b0449f472d8f4d0d2ee425d5d71ce061d450ac17067d8807470c47aead0"
+    },
+    "etape-27/selection-lignes.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/models/qwen4_exp/nvidia/model_state.py": "1f58bf93d7e1f666d8832b61fb663e652ba4ff52cdef9d5467c67d378daf784e",
+        "vllm/v1/worker/gpu/model_runner.py": "2a7dd7e51c5495fe1f36b48d84a94352c7e1f532ecaa996e1d4b81cf378de88e"
+      },
+      "sha256": "d90cc2fb1200222f6ca1439f8c4d3d1204699603095cac6d93b7bf0f5a0c86d3"
+    },
+    "etape-28/vue-vocabulaire.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/model_executor/layers/logits_processor.py": "601fa4f656f46de5e97519dab0fb98cf6224ab0b2b3cbac1d3c9d6d7fa13b9e5"
+      },
+      "sha256": "0da8a88e4a98d3e377bb6647a032410afc9bd1875fe6a3c68cdeddab33d2c9ff"
+    },
+    "etape-29/gardes-hote.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/worker/gpu/sample/batch_flags.py": "8882816833725a87e42ae7a11d726302596621634dbf67de0e9f30891046c0e9",
+        "vllm/v1/worker/gpu/sample/logit_bias.py": "d14d87bf4a2b217c59dc32c4bf10477b40b71f6aafccc1789d88e1a718c71ce2",
+        "vllm/v1/worker/gpu/sample/penalties.py": "4e5598cb024e0b2bc208c415aef38e6c0f8449a1288dfeedc2ad204545a46525",
+        "vllm/v1/worker/gpu/sample/sampler.py": "817deb5f42da56c50e17d2d829ade64be6576f72d6f9e5e1b4deae89c1270673",
+        "vllm/v1/worker/gpu/sample/thinking_budget.py": "170f38346076060da5c8f9c07d7d12662b7de34b0a7bb4a9ca5675af0d13fa4c"
+      },
+      "sha256": "6bc23412c22963322bc7b92770352c3d9ffdfe450d6aa9c77046a54b35d9db0a"
+    },
+    "etape-30/metadata.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/worker/gpu/sample/logprob.py": "22be2138145e42d45992ea4232bbb1fab343c5c534a75b05d34e7f17a25ea488",
+        "vllm/v1/worker/gpu/sample/states.py": "968b5c59ac1da3152142e2ef4e9a798bf9a80741124906e23993d0f51ff5cc96"
+      },
+      "sha256": "cdf37225efa3ecef56ff430da22b5f989d9be8fa3352dd2f780d8ab3d4d612b9"
+    },
+    "etape-31/scan-ngram.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/worker/gpu/spec_decode/ngram/speculator.py": "940bed8b70b33fe965c7b4a260ef19695e6dc2f21e24416b4356d761d261021d"
+      },
+      "sha256": "5c511daa47641b398f31bca6cf92ee5fac2a4c37da4fab94e1c8304d423afaf7"
+    },
+    "etape-32/historique.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/worker/gpu/input_batch.py": "7a56a99528eb4c18611bfb55a6e25864516610962c50296959fc93c5bd68eec8"
+      },
+      "sha256": "1452784366cac0a4ab543ff7d37be1fa0eb8afc46ef291a53f20b11c82fc167d"
+    },
+    "etape-32/sortie-lot-un.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/v1/worker/gpu/async_utils.py": "59696a8d97962fac3c463f057e7889c30735fdf22d662abc4ef1de7986d9d07f"
+      },
+      "sha256": "b1a4822fb6a7d8efbb2d1be89da7d69cd34d9526a612c31f76435c55af989f1a"
+    },
+    "etape-33/depuis-lecture-unique.patch": {
+      "parents": [
+        "bases/detokenisation.patch"
+      ],
+      "apres_sha256": {
+        "vllm/tokenizers/detokenizer_utils.py": "0554c1cc3277272d68a0536cdd2b668d1c66c51f39d493c65c54d9f8ef8e1c69"
+      },
+      "sha256": "bd865a2003467e7c322c7747ac319fa4c2f8c8b0b7dff0bad5542445dca1135b"
+    },
+    "etape-33/etape-33.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/tokenizers/detokenizer_utils.py": "0554c1cc3277272d68a0536cdd2b668d1c66c51f39d493c65c54d9f8ef8e1c69"
+      },
+      "sha256": "94ad2381fe0e7d5d14e43b7643986bf13c804eb416ccd3b69e0b84959008377f"
+    },
+    "etape-34/lexeur.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/parser/engine/streaming_parser_engine.py": "27782ffb21515c129f9e529ff30753906b71f918fa8108bb0fae2c9dc7d61e3c"
+      },
+      "sha256": "3ed6e06351db2ef31107ed900343eb3e642fd9f7ef2c995d5d4e561baccb67a7"
+    },
+    "etape-35/champs-connus.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/entrypoints/serve/engine/protocol.py": "b945159db40c2eb85ede1e9b6e9c4f8b3e2355be31c44fcdd87d9a06cebd436d"
+      },
+      "sha256": "e17ffb36ac133037d9535eeab8438816312a2f79a28388f00d7e3939351b4983"
+    },
+    "etape-35/serialiseur-direct.patch": {
+      "parents": [],
+      "apres_sha256": {
+        "vllm/entrypoints/openai/chat_completion/serving.py": "0043dbd216f93c6712928e958048ce551317443a00ee98e106ed497c49018b4a"
+      },
+      "sha256": "37076cfd5f5e9ec2d816281e4557a292af5572d1b0f6ee12492d9d04cc9c19c0"
+    }
+  },
+  "etapes": {
+    "01": {
+      "operation": "Charger les poids",
+      "perimetre": "CPU au chargement, serveur RTX",
+      "resultat": "Filtrer les noms des 62 462 poids texte économise 391,44 ms de CPU en médiane appariée au démarrage. Sur le lot local, le mappage mémoire devance la lecture intégrale dans les 24 comparaisons.",
+      "rapport_source_sha256": "66083b9a72329ad15b7627e32d78a4a29b7b36569201a71b2cd2fd49e8978863",
+      "preuves_sources": {
+        "conversion-cpu-conf.json": "c7cf153ac2a8007a97fddd10b464ae1679eda0ea013c18ee2a229eaeab76a54d",
+        "conversion-cpu.json": "336719c725690e96272e2b84f77f62d2c508eb23ab9c589cfaf27ede54d32bf7",
+        "lectures.json": "1f118ccfcb062b0a83bea8e95de96958b3092211091b10a88880ba9b8987f8da",
+        "mesures-remap.json": "4a0391a02e2f5a46c105b87d4d1095689fb99a07fdd369b0ec5290fe118e53b3",
+        "parcours.json": "6f6bbfd1797ac0c1139b8422b881c40945ae0572b2a3e6479aad0629c51eec75",
+        "rejeu/conversion-cpu-conf.json": "13e51c610c26c0b9a853b5d1b3fd6fa3c5edee24a30951cdf7ac16672bdd5479",
+        "rejeu/conversion-cpu.json": "ad584a93fe007f993c0fc06b03dc93cca8a6fc2d05096dda22d337c926cfe6e3",
+        "rejeu/lectures.json": "68c69dd862ce7853b89ce3ea0fcdcbd51106d09ab9078199f550785ed8b59bfe",
+        "rejeu/mesures-remap.json": "e7cb6bf50fe549cdf3cebfc4d1841d68de43a2527291ff2adbb8cfd3a879195f",
+        "rejeu/parcours.json": "6f36be60c7bea193d07cebadaae29e81adfde52ca1debfedfdce1ec793f90b61",
+        "rejeu/verification.json": "8036f1d3042ffaf3738942aa12e60dc463b4d37e749f6372829aa554e8119d82",
+        "verification.json": "a41ecce762725ed3864a8acb07f6945a619c0f9124bbb3cb95562ce2d213bca4"
+      },
+      "diffs": [
+        "etape-01/conversion.patch",
+        "etape-01/remap-qsa.patch"
+      ]
+    },
+    "02": {
+      "operation": "Initialiser les noyaux et les pools",
+      "perimetre": "CPU, choix du graphe",
+      "resultat": "Pour une requête à un token, le raccourci de sélection du graphe économise entre 0,317 et 0,435 µs de CPU par décision dans les deux séries.",
+      "rapport_source_sha256": "8ed768515f912165ec17c3bc415f40d7a16d424e64540eaaebb99b7d3bdab0f9",
+      "preuves_sources": {
+        "contexte.json": "9b7ea8a19ebdfdfd363edb9c30589e624cc254de15bdd83a5a8a5da4777a6e26",
+        "mesures-dispatch-1.json": "c661e6bb8509f59633914c495bbd971320fea86077bffdcd384dad903e7bf792",
+        "mesures-dispatch-2.json": "91e8658ff1a4926dbac806f2694fe7a5394d790417cac62c4aee9e97b5594c6d",
+        "verification-qsa-ensemble.json": "140572eb389a58d7a054edb1670212b1d7bcb01090cbd83b537cb89c83f84dc7",
+        "verification-qsa.json": "6a07ad54b699df58e20fceec2e45a6e091409fcbc6ecfda563aa3adddfb7c4d5"
+      },
+      "diffs": [
+        "etape-02/dispatch.patch",
+        "etape-02/qsa.patch"
+      ]
+    },
+    "03": {
+      "operation": "Recevoir la requête",
+      "perimetre": "CPU, validation HTTP",
+      "resultat": "Sur 96 requêtes archivées, créer directement les deux listes par défaut économise 8,92 µs de CPU par requête en médiane appariée.",
+      "rapport_source_sha256": "cd038301d64e8b97cbff7644fec7c18c0bea7c07d137c503d9a4806a0e8e7b84",
+      "preuves_sources": {
+        "confirmation.json": "ce154b33f0254aa2e87d2b73319a276da1a51098d863e1f16be3d48657cb3372",
+        "mesures.json": "b937072077252d14e60e8427d0d5bf14035b9d50f0aff26408c975ea8a8e73e2",
+        "verification-http.json": "a57a0dc7f9c3d28a4edfd2af3e1db7c4376130bd837965812da4cf40ffa35c44",
+        "verification.json": "3719e968ffab2b3b10f10909a1939045f28677853805fa5a59379f54e4944544"
+      },
+      "diffs": [
+        "etape-03/defauts-arret.patch"
+      ]
+    },
+    "04": {
+      "operation": "Rendre la conversation",
+      "perimetre": "CPU, rendu du prompt",
+      "resultat": "La copie spécialisée de l'historique économise 22,90 µs de CPU par requête sur les 14 tours avec outils, et les 32 requêtes reproduisent leurs 37 423 identifiants de tokens.",
+      "rapport_source_sha256": "e69513c6539b29b304dda670577642e29b9f12ed3965bbf21d3531001038aa9a",
+      "preuves_sources": {
+        "cache-bpe.json": "eeea18f82f7a26dd6e03354b8b22a61ded4962fb966d983f9f7cd734e0ceb3dd",
+        "essais-schemas-314.json": "e9710ed0f051e4f17e3c3b38362d72b450d59d7a1c483fd9e1079d70e14544b5",
+        "essais-schemas.json": "d1ce8768921dd3d77dbab83c7da3f793daeda0b917688f27a94c1d5860be2708",
+        "mesures.json": "c22642706d44bca0e48f32ac1493c1ea12bfeb95c0b9bb3e7131d530d7d5ead9",
+        "rendu-314.json": "d3285010565788f201f6d1da912788f15776b783a5deab8a91e791518201044e",
+        "verification.json": "e77ce377c2189484c40c4b4b5869675b47de1d34beec3e2bcd83e279e3a9f3ed"
+      },
+      "diffs": [
+        "etape-04/rendu.patch"
+      ]
+    },
+    "05": {
+      "operation": "Tokeniser",
+      "perimetre": "CPU, encodage",
+      "resultat": "Sur 32 requêtes, réutiliser des morceaux de texte dès le premier encodage économise 104 µs par requête en médiane appariée. Le gain vient surtout de longs segments numériques répétitifs.",
+      "rapport_source_sha256": "31fa71f1a8ed949e819837549a64d7cab0a9a85337ba2cb65d080f48fa395292",
+      "preuves_sources": {
+        "mesures-controle.json": "b136f11d0cfbc8d2f67f04d92477417a04c002288f6ddc01370456de1127ef60",
+        "mesures.json": "5d1e46dfa6716148c6b7b5b0621d3d2a4891edccc6c36d9af7c11628816bddb7",
+        "verification.json": "01e71192319d183ec713a9702dc30482faed169d513eb4cb6a5f1870740da526"
+      },
+      "diffs": [
+        "etape-05/etape-05.patch"
+      ]
+    },
+    "06": {
+      "operation": "Prétraiter un média éventuel",
+      "perimetre": "CPU, préparation d'image",
+      "resultat": "Sur un PNG transparent de 1 024 × 768 pixels, lire directement le canal alpha réduit de 23,9 % le temps de composition sur CPU, avec des tenseurs identiques.",
+      "rapport_source_sha256": "3a1cbe10a23caf7f512f2a8eae6b83561c4fefb24a9aec0c73f7b45becfb5ebf",
+      "preuves_sources": {
+        "checkpoint-extra/preprocessor_config.json": "87f21cf5bc2c54d3932ae6f9c1a7a7bae4fa08f622a78b92242ff291f1aaad3b",
+        "checkpoint-extra/processor_config.json": "7d9a7834fe6f1b1510142f99002d51cef1654761976925642f08997b4dc276af",
+        "checkpoint-extra/video_preprocessor_config.json": "c84e9c5e79d3d05b7cdd19362a03d9b41cc1cc1af4c41b7ddabe399c1628a85a",
+        "mesures.json": "3513ddd5ccacd080ffd404c88c290e4773889ca3f4dd4456b8c05147b4b5b2e8",
+        "verification.json": "5252615ebd59b14e199ff1122ed0b3988fccc6788a8bf9e015bd0024316f4eea"
+      },
+      "diffs": [
+        "etape-06/masque-rgba.patch"
+      ]
+    },
+    "07": {
+      "operation": "Admettre et planifier",
+      "perimetre": "CPU, ordonnanceur",
+      "resultat": "Pour une requête en décodage, lire directement la longueur de la file économise 1,78 puis 2,00 µs de CPU par appel à l'ordonnanceur dans les deux séries.",
+      "rapport_source_sha256": "9697b485bac47bb2925f3be1664b791a1ff369d87e951c88e12afa2864ac7f8a",
+      "preuves_sources": {
+        "mesures-repetition.json": "abe3d8d39dcef811bab2a94473a214ad754a4401d25650528df95d977d8535b3",
+        "mesures.json": "b579a3e7c09a59cd6fd103a714c3ba1ba1950b03f44f22a46f6f3bda2e18417a",
+        "verification.json": "e4b45dfb478239f7e57d79d05aeda2b093468ed62524c3ebfde9356da958473a"
+      },
+      "diffs": [
+        "etape-07/file-fcfs.patch"
+      ]
+    },
+    "08": {
+      "operation": "Retrouver un préfixe et réserver les blocs",
+      "perimetre": "CPU, cache de préfixes",
+      "resultat": "Avec des blocs de 1 152 tokens, le raccourci de recherche du préfixe économise 5,80 µs de CPU au premier passage et 6,11 µs au passage répété.",
+      "rapport_source_sha256": "43b54579f5a822af2851aa1238577a9f87bc0f3d30e354295c7f87ed0cce98ae",
+      "preuves_sources": {
+        "mesures-reproduction.json": "1b00a5d0e077984ad6e5b0b9e1a84317e33d0ef24c631d5364e84e465952b967",
+        "mesures.json": "8ecca058678de664fc7ea2a5cb94a1cd78d05686fa12c043c1c81b40fc413205",
+        "verification.json": "0dd406c419c7593162aceae6b433ff5520e30fe096e84f2aed14e038f4e6c3c8"
+      },
+      "diffs": [
+        "etape-08/alloc.patch",
+        "etape-08/prefixe.patch"
+      ]
+    },
+    "09": {
+      "operation": "Préparer les tenseurs du lot",
+      "perimetre": "CPU, préparation du lot",
+      "resultat": "En décodage à une seule requête sans spéculation, réutiliser trois tableaux économise 8,66 puis 8,79 µs de CPU par appel au bloc de préparation.",
+      "rapport_source_sha256": "917f52713f63c94473abb57d7dcc997d8711beb61c589f59a9cc311462bd3314",
+      "preuves_sources": {
+        "mesures-1.json": "69e2bc50121e7e757f87348cc00b618fd5c8a90a80683312d03172979c293e67",
+        "mesures-2.json": "9e967fba7841f925093e3b14da37f06b73adcf8e2994c8ab25230704b5e89715",
+        "mesures-initiales.json": "4864cc0aa6204b0a3d61fe7c3db23b31e1ed1bd7074bc76873ded307d3b26159",
+        "verification.json": "436a35335403e53ee82d0ff10aa45ae194cc292dedd5b3ddf77f1ae44cbd1632"
+      },
+      "diffs": [
+        "etape-09/lot-unitaire.patch"
+      ]
+    },
+    "10": {
+      "operation": "Chercher l'embedding",
+      "perimetre": "CPU, embedding BF16",
+      "resultat": "Conserver les identifiants en int32 produit les mêmes embeddings BF16 et ramène la médiane de l'appel au runner de 38,74 à 36,39 µs sur CPU.",
+      "rapport_source_sha256": "f0f30434577bb1abaddd91a9c92fd0f0b9b9179c83502289044171aa84f33ca2",
+      "preuves_sources": {
+        "entrees.json": "b39c579da320b81e15bd2d798a0a2bc23d0d13e4dd784e08c7d55566030fb8d5",
+        "mesures-cpu.json": "d6efbab03ef30bcace3c0da11aba4f48fc552554034aca5d724606fc25b29639",
+        "statistiques.json": "efd3e91cef0c617abb1ab534a2628253727061ccb25f28a340148d8689ac8216",
+        "verification-tampon.json": "79ee5f48273eda0591d429ea6036c0bfebe6526c722e9f0f5174fc6a663b0db4"
+      },
+      "diffs": [
+        "etape-10/embedding-int32.patch"
+      ]
+    },
+    "11": {
+      "operation": "Former les quatre flux résiduels",
+      "perimetre": "Trafic logique et parité CPU",
+      "resultat": "Éviter la copie initiale de chaque embedding en quatre exemplaires supprime 16 Kio d'écritures logiques par position, avec parité bit à bit sur le banc BF16.",
+      "rapport_source_sha256": "2a92fb7d1087305ab5950c829d6204f640b14aa2af383e342d911b1422ba6751",
+      "preuves_sources": {
+        "compilation-sm120.json": "0e24bb20e39948090cc8724482229fc9371da4ac5e28232220a0f258070ee31e",
+        "verification-entree.json": "c5e3f64dddbbe102a2c7c0ef6091f7e6a78f55477684c6990f2823e37cc4a067",
+        "verification-noyaux.json": "7a273cbe0adca33dac961fd76fabc32d6f937e9d8e19353c46c0364e90483d52"
+      },
+      "diffs": [
+        "etape-11/entree-compacte.patch"
+      ]
+    },
+    "12": {
+      "operation": "Ajouter PLE à la deuxième couche",
+      "perimetre": "Compilation SM120",
+      "resultat": "Pour une ligne PLE FP8 de 128 octets, fixer sa largeur à la compilation réduit de 40 à 36 le nombre d'instructions du noyau de copie SM120.",
+      "rapport_source_sha256": "9891f7b14a19a8bf78fc67dc615e95a55cb07f0a12ee603143e398e150c09b16",
+      "preuves_sources": {
+        "localite.json": "a41b32cb61accce26bd38848a7ce203acce201f32d7ec22bb18dbffbac979b9e",
+        "sm120.json": "4389309b9ac7500ce02411dbc18132b07fe44faae6ace8700d0b4aff16de16c9",
+        "verification.json": "b0669834d43b83596bff3d6821a0158b8efb6e90d2dc4e28e54cb821dc1668cb"
+      },
+      "diffs": [
+        "etape-12/largeur-ligne-ple.patch"
+      ]
+    },
+    "13": {
+      "operation": "Préparer le sous-bloc d'attention",
+      "perimetre": "Compilation SM120 et parité CPU",
+      "resultat": "Le noyau de mélange compilé pour SM120 perd quatre à cinq instructions sur huit spécialisations, et les 137 216 valeurs BF16 testées sur CPU restent identiques.",
+      "rapport_source_sha256": "edc27feb9a8389e0d622e0c7655b2582fb8580008040aa560848b58e6a0c30f3",
+      "preuves_sources": {
+        "parite.json": "10c5ced8fb8cf1fdce5bd324d6d1e64a64696fdc7f81a2d93b5bb7b0eefc3d40",
+        "provenance.json": "2ee6c5764ee0a4d6f1f39651765512555b104f378a03df5788fbb6c48c014ca5",
+        "sm120.json": "f564a0ca10ac0d8f66a5e17d04f74b25d31c83a993943e20145ffe364017120d"
+      },
+      "diffs": [
+        "etape-13/injection-scalaire.patch"
+      ]
+    },
+    "14": {
+      "operation": "GDN, projeter et convoluer",
+      "perimetre": "Compilation SM120 et parité CPU",
+      "resultat": "Pour le cache SD, réutiliser l'historique de convolution ramène de 22 à 13 les instructions de lecture globale sur SM120, avec deux écritures supplémentaires et la parité BF16 sur les cas testés.",
+      "rapport_source_sha256": "e7e831a8e3c07e25977be41444aa36352e0af90c0f414d764833c98edd58d12e",
+      "preuves_sources": {
+        "decode.json": "cdd5375f6d40e0e5a19f297f981bf43c51c62f28a327007f800618d1e9abd75f",
+        "entree.json": "c002cb13246ae050336a398b7c4ca2af397b4d6612d8d60561dac4f2c739d6a0",
+        "prefill.json": "fdb4d130aa85604d069c56f935e0078c533e7f23ff89879e0d8080f7c4eb6f18",
+        "sm120.json": "0e02507d9c4b3937422dbf76df1808903a02868441443dfb045551599f40dbe6"
+      },
+      "diffs": [
+        "etape-14/conv-historique.patch"
+      ]
+    },
+    "15": {
+      "operation": "GDN, mettre à jour l'état",
+      "perimetre": "Compilation SM120 et parité CPU",
+      "resultat": "Réutiliser l'adresse de l'état GDN en décodage retire 12 instructions statiques hors NOP et deux registres par thread sur les deux dispositions SM120 compilées.",
+      "rapport_source_sha256": "4ad4035e4c9560d855d02ab4c04e991ceed35a5fac4f772f1b9634aa5568c2a7",
+      "preuves_sources": {
+        "compilation-sm120.json": "e2796f44c21b5a0ee3cb9a1ca0c13dd79643f19df37532ab892742cca20fc044",
+        "cpu.json": "991b060a73a6acee7e22fe75ee55c8fb1562aebd650257561a41a93686256b9d",
+        "precision.json": "671e94f57e6e67911669326ae36a0274c012c4ff7ce8acabe06a800ad4074f74",
+        "sm120.json": "5f7fbdc7d77ff1260e59c95e4e417e50c38cf8c1ec870a2dbbbef58e1bfd2514"
+      },
+      "diffs": [
+        "etape-15/adresse-etat.patch"
+      ]
+    },
+    "16": {
+      "operation": "GDN, normaliser, appliquer Z et projeter",
+      "perimetre": "Compilation SM120 et parité CPU",
+      "resultat": "Pour une seule ligne, le noyau de normalisation GDN compilé pour SM120 passe de 146 à 121 instructions, avec parité BF16 jusqu'à la sortie de projection sur CPU.",
+      "rapport_source_sha256": "b9179a23be92c83878ef6b51e78380c7d27674d77381b03d161051ab42ce5ed6",
+      "preuves_sources": {
+        "arrondi.json": "5a37eaf9455eaa2f93b1c4df1af7612d362371e5d90c2b880c7373d8c19c139a",
+        "cpu.json": "edcdf6f81e5e97e40d32ce16a016b72a66dd6563bf356062449b3263be91f503",
+        "sm120.json": "354e2a5c22fffe3a1a94823dd2e9f4ddddc9cb89e428b0aca971cbf773da880d"
+      },
+      "diffs": [
+        "etape-16/etape-16.incremental.patch"
+      ]
+    },
+    "17": {
+      "operation": "QSA, projeter",
+      "perimetre": "CPU et capture du graphe",
+      "resultat": "vLLM regroupe déjà les projections QSA en une multiplication matricielle BF16, et le découpage Python proposé produit le même opérateur après capture du graphe.",
+      "rapport_source_sha256": "22c9e54d5464a1ddd5c6a8881885c455c3674643ff6ab2bb5f4d80304034f88e",
+      "preuves_sources": {
+        "mesures-dispatch.json": "f5402e820f6d7577344465496e1e47aeedcd6bb5c448ed29d16a118c350237fb",
+        "mesures-projection.json": "d449e399d9976a26f15441d280f2b1fb9d264e15be088dc839615efd746facf3"
+      },
+      "diffs": [
+        "etape-17/dispatch-split.patch"
+      ]
+    },
+    "18": {
+      "operation": "QSA, normaliser, tourner et écrire K/V",
+      "perimetre": "Trafic logique, compilation SM120",
+      "resultat": "Pour un token BF16, réutiliser les canaux normalisés évite 4 608 octets de lectures logiques par couche QSA. Le binaire SM120 demande davantage d'échanges de registres entre voies du warp.",
+      "rapport_source_sha256": "bde78a7c9f337141ba676323e8a19d6131f2e1d7478c311730528959b434399e",
+      "preuves_sources": {
+        "coexistence.json": "545972baaaacc77db41705d587f077246c0c2487220e6145294e403f62bfe2af",
+        "compilation-segments.json": "bd18c1a35a23601e248bf29c57fd401157d8155364cd8d2cea8bc5819c222c56",
+        "compilation-sm120.json": "c34f5346af5102ed179812cc97909573d2364099847ac8a4780291546a37d384",
+        "verification-segments.json": "280c31cb00178cd75a8be35dcb71824e3ae2025bd16866e228923127b5e75314",
+        "verification.json": "280c31cb00178cd75a8be35dcb71824e3ae2025bd16866e228923127b5e75314"
+      },
+      "diffs": [
+        "etape-18/reutiliser-norme.patch",
+        "etape-18/variante-segments.patch"
+      ]
+    },
+    "19": {
+      "operation": "QSA, construire l'index comprimé",
+      "perimetre": "Compilation SM120 et parité locale",
+      "resultat": "Sur le profil SM120 à un token avec PDL, la spécialisation des bornes retire 62 instructions statiques, avec des sorties et des caches bit à bit identiques sur les 54 appels du rejeu local.",
+      "rapport_source_sha256": "1adfd5c2cdc8ea654bf477d87a48a2ed1613120f35f9797b480f7333bbb872e2",
+      "preuves_sources": {
+        "coexistence.json": "c8483d6c6b1c45a6cf2a3c2e879915cac143dcea09e28c996c98ee4c1ed7149f",
+        "sm120.json": "aed05d2bd7621a1d8490076b0fe5774e8013f5db5a9f70fb66c27b367879cfee",
+        "traces.json": "e423924cae83cff1675af20839430ff21eece8fd4184413f6c135abfd9bd5642",
+        "verification.json": "5cb90ec84accfd1adcfb957c8b2e7025d87c0bd3eb6d088600d3af4f434200c9"
+      },
+      "diffs": [
+        "etape-19/mono-token.patch"
+      ]
+    },
+    "20": {
+      "operation": "QSA, sélectionner les blocs",
+      "perimetre": "Trafic logique, compilation SM120",
+      "resultat": "Entre 2 048 et 2 051 tokens visibles, le sélecteur top-k évite 512 écritures FP32 par couche, soit 20 Kio d'écritures logiques sur dix couches QSA pour un pas à une requête.",
+      "rapport_source_sha256": "495073173453ebb012c30c4aa7a1161bd105fd7cdd0aee54368fdda9d0b10594",
+      "preuves_sources": {
+        "binaire-etendu.json": "7dccedf298b267713805ce241a97af7aad3e7b83532d150e9e4372b1483ba0f0",
+        "binaire.json": "20ff3ca4e86103f8f8067184e8a88f7fffa1d486033975c03b1531ae5232bd89",
+        "compilation.json": "ed9c513ba7188f247a7b48587f1cec0d27c746d0731aabb0847f1a2f6a0bb95a",
+        "longueurs.json": "e16defb6b0253979b89520ca1f124d799c78946bd34e7075caf9aea19f58b1ef",
+        "oracle-sonde.json": "477ddda43ec72323e1d2251e4599a03982da2c3a75b89118cee56cbe2af474f0",
+        "verification.json": "3a8409928e613278184db6bcf4e8cef148c557b7630d5a8cc83daaf3762b7edd"
+      },
+      "diffs": [
+        "etape-20/etape-20-sur-v2.patch"
+      ]
+    },
+    "21": {
+      "operation": "QSA, calculer l'attention",
+      "perimetre": "Compilation SM120 et parité locale",
+      "resultat": "Avec une tuile au plus par partition, le noyau QSA BF16 compilé pour SM120 passe de trois à deux exponentielles, avec 78 registres par thread dans les deux versions.",
+      "rapport_source_sha256": "01b6663192063259ab43d8fc70ef6183751b55c1dfa66fca680244a94db401eb",
+      "preuves_sources": {
+        "compilation.json": "4505fba63cf359750d9836c6c2f993913f30f30d512ad8b5efc692e037b75809",
+        "oracle.json": "b1db6948e87474ac7ddddbee5d4a131336f69647998e5d2fec63920bf6ef3e8c",
+        "provenance.json": "9b2b6f2a691550c7ef3eed26de9cefb6b51f1e3dcfd0e97992c65e4c6a11f78e"
+      },
+      "diffs": [
+        "etape-21/tuile-unique.patch"
+      ]
+    },
+    "22": {
+      "operation": "QSA, fusionner les partitions",
+      "perimetre": "Trafic logique, compilation SM120",
+      "resultat": "À 8 191 tokens, la fusion des 33 partitions réduit de 2 112 à 528 le nombre de poids FP32 lus par couche, soit 63 360 octets de lectures logiques évitées sur dix couches par pas.",
+      "rapport_source_sha256": "a659063bcacf2f8d7d2ea66b28c119a446a258e88561171f8a30bd72f39a02d6",
+      "preuves_sources": {
+        "verification.json": "f23643b864469c8ecee9901fa96167875cb5e968ea96868848a2eb437f511240"
+      },
+      "diffs": [
+        "etape-22/apres-partitions-vides.patch",
+        "etape-22/qsa-fusion.patch"
+      ]
+    },
+    "23": {
+      "operation": "Projeter la sortie et réinjecter",
+      "perimetre": "Compilation SM120 et parité CPU",
+      "resultat": "Le noyau de réinjection compilé pour SM120 perd 17 instructions et le rejeu CPU préserve bit à bit 4 465 512 valeurs BF16 sur 218 positions synthétiques.",
+      "rapport_source_sha256": "2ffc2b9f5dc539655548a294e2e882f4577aff90eb3309992f264fac87236bb2",
+      "preuves_sources": {
+        "compatibilite.json": "48ebd147c0dcad44234f621336c2406e5119b65abe1239b21e2db678077cc44c",
+        "dispatch-rejeu.json": "5916ed2ee58e939978db1ce597e7a65549b46f500d4514b5ef661f3a8b82d899",
+        "dispatch.json": "40bdff7778e1495d3e8a447d8a2323f71978e25474cd38dcb63f83338e26ba6f",
+        "parite.json": "4de38945c696535385146a6935e3281c87936918d700f40f7529f7a979674894",
+        "sm120.json": "636f41c704a04afdf2e20506f8a020fcee4a103ca324b7558215f37f83c1f29b"
+      },
+      "diffs": [
+        "etape-23/dispatch.patch",
+        "etape-23/strides.patch"
+      ]
+    },
+    "24": {
+      "operation": "Router vers les experts",
+      "perimetre": "CPU, routeur",
+      "resultat": "Quand le masque a déjà la bonne longueur, le routeur évite une vue PyTorch par appel et économise 1,63 µs de CPU en médiane appariée dans la première série.",
+      "rapport_source_sha256": "6178208961cc20bf654c8a97dde54451cacfae1c7a736417cd395ab3230c0486",
+      "preuves_sources": {
+        "comparaison-softmax.json": "0453447c1679b2202de8e840eac7eaf39100ea9254666294bc04df81250b15e6",
+        "contre-mesure.json": "2286aef4f51f5ebe234ef469ed05bf2c78f63ed7d8d56f36b9cb674c547a5d81",
+        "mesures.json": "e16b0c12ae81213a23563ed45b955774b422d75e80c2182cafecfdfe7362b260"
+      },
+      "diffs": [
+        "etape-24/masque-routage.patch"
+      ]
+    },
+    "25": {
+      "operation": "Exécuter les experts et agréger",
+      "perimetre": "Comptage d'opérations, compilation SM120",
+      "resultat": "Pour un pas à un token avec les experts Triton FP8, le correctif évite 40 remplissages d'un scalaire int32 sur les 40 couches et supprime la lecture du compteur par les deux noyaux de projection.",
+      "rapport_source_sha256": "19e209f7f9a96639f2a3eaf4391f0ad79c9c202cf918faf60bc2d50ed467fc10",
+      "preuves_sources": {
+        "compilation-sm120.json": "0443d83a6d3659cb5e0a951cd6a6f042febb8d7733164e9e86618926daae2d19",
+        "matrice-recalculee.json": "00b5624d2c85866454cd1def13050a5641184e18d411dc28bb582eac2b358a07",
+        "preparation.json": "e371266d4a63273c489a51a5fbdf4c67d7bd5b820d5002e49c457552f521c7db",
+        "verification-numerique.json": "4055ab841613abe9e29e9063a448a7a4f6c03c24aa4f6f4c38a4e84fa5aa9928"
+      },
+      "diffs": [
+        "etape-25/etape-25.patch"
+      ]
+    },
+    "26": {
+      "operation": "Finir la pile",
+      "perimetre": "Trafic logique et parité locale",
+      "resultat": "Lorsque l'écriture directe dans le tampon MTP est possible, le correctif évite une copie par appel et 32 Kio de trafic logique par position, avec parité bit à bit dans le rejeu.",
+      "rapport_source_sha256": "534cdba09ab893e26afcebb12316ca03ad5a324539301018b44638eeefe47fb9",
+      "preuves_sources": {
+        "compilation-sm120.json": "497ff6d06015e2b7b7892f714846b4d84a5ba6dc4dd2403728a0c61bd91b644f",
+        "verification.json": "7154c1fe7c0e4d7d03b754e75150a7f5e0434243640ba85fb33fedc383394ad7"
+      },
+      "diffs": [
+        "etape-26/mtp-direct.patch"
+      ]
+    },
+    "27": {
+      "operation": "Choisir les positions à évaluer",
+      "perimetre": "CPU, sélection de lignes",
+      "resultat": "À une requête sur une carte, le correctif évite la copie des lignes vers la tête de vocabulaire, avec 48 cas contrôlés sur CPU et 1 489 920 logits BF16 identiques avec des poids synthétiques.",
+      "rapport_source_sha256": "80b7f7b780ffd7d55d44eaaf77ccd31364b45db6cabf80db09f05b93e7e40e25",
+      "preuves_sources": {
+        "mesures-cpu-rejeu.json": "501f7ca1a04ca2a3eef7f4e7bb82115a9b9ec571889ec71789d203b8d2000c62",
+        "mesures-cpu.json": "b22569e4b8c05164aa13fecf792180e845665c857bb551e106ebed7f308941f3",
+        "verification.json": "0e3469ec2fd83366777c247cb7cd8f1013590538a92947661e813cd60619c51d"
+      },
+      "diffs": [
+        "etape-27/selection-lignes.patch"
+      ]
+    },
+    "28": {
+      "operation": "Calculer les logits",
+      "perimetre": "CPU, projection et scores",
+      "resultat": "Supprimer une vue économise 3,00 µs sur CPU avec les logits précalculés. L'essai qui comprend la projection dense favorise chaque version dans quatre des huit paires.",
+      "rapport_source_sha256": "de800886a1240a096bfdfb59b02e49d8efb1f64bd004861b8e620c0b271a0337",
+      "preuves_sources": {
+        "mesures-rejeu.json": "ac564b1092295fd6ac3b6a949b8b945270ff3b57ec01cee6b9693ce71b8e73e6",
+        "mesures.json": "4cbc8810cd8aa885153589dde86e715fd6f74c799d86e926dccff047c2b6f268"
+      },
+      "diffs": [
+        "etape-28/vue-vocabulaire.patch"
+      ]
+    },
+    "29": {
+      "operation": "Appliquer les contraintes",
+      "perimetre": "CPU, filtrage et échantillonnage",
+      "resultat": "Pour une requête sans traitement actif, le raccourci ajouté au correctif top-k/top-p économise 5,94 puis 4,38 µs de CPU par appel au sampler dans deux processus indépendants.",
+      "rapport_source_sha256": "9fe06dffd723e8d69bbcaa36f456dc7bb6c1e53dc363c972712d6014e41fc5bc",
+      "preuves_sources": {
+        "mesures-rejeu.json": "2765b88e75ca9a0e41511c570c34ed6474299350de2e3477b188192aab8dbedc",
+        "mesures.json": "e9c1ca85337c4408d7b5952f4c5493ed1cb9521665032a6d93533ab9bf16f033",
+        "verification.json": "587f644e36c55b16ce8a8d372b366ca1ff31d2bccdd7b14b14dc7f258a9ff038"
+      },
+      "diffs": [
+        "etape-29/gardes-hote.patch"
+      ]
+    },
+    "30": {
+      "operation": "Choisir le prochain ID",
+      "perimetre": "CPU, métadonnées du sampler",
+      "resultat": "Pour une requête sans logprobs, lire directement les paramètres économise 9,10 µs de CPU par appel à get_logprobs_dims, avec les mêmes sorties sur 120 appels au sampler par version.",
+      "rapport_source_sha256": "b3600a1d15f5e2d14d4e3edb9b26af585a353a719f0319734f8fdeb2730c2288",
+      "preuves_sources": {
+        "mesures-rejeu.json": "6d400f77d7075f07fb7cc88330fbbc9503f50c45ab9f5c53657f197e2afa7d18",
+        "mesures.json": "c1cb04dcd230000b05f8d5269a8933b948c656509cde8a87a7a9b4250c740dcc",
+        "verification.json": "6b7563044ae2787704b2a64ac8de1204c52f4d70795c9cb3fe265ee03f7fb005"
+      },
+      "diffs": [
+        "etape-30/metadata.patch"
+      ]
+    },
+    "31": {
+      "operation": "Éventuellement proposer et vérifier",
+      "perimetre": "Rejeu des propositions, CUDA et serveur RTX",
+      "resultat": "Sur 7 941 tours spéculatifs reconstitués, le proposant n-grammes effectue 74,97 % de comparaisons de tokens actives sous masque en moins tout en conservant les trois identifiants proposés.",
+      "rapport_source_sha256": "1510bff5a345ce8b688f7478e23bbdc115f97d60f2064f30c48d061b42191047",
+      "preuves_sources": {
+        "compilation-sm120.json": "e7a1b8820e1f72c71d298e779823109c780ecc1e848efb39073105035ef9c863",
+        "rejeu-historique.json": "89a645e9cb93dfecda639d69bb41b14625b39e1aef65ae20e1ce64cfaa8a3b0f",
+        "verification-etat.json": "e62d1b9a1014318cc3502119bad93dc98001700caea1f530516972b5fe81cadc",
+        "verification-proposant.json": "63695ed31aadc0eac0f9149b821f42bcfad9067a102f535e4838fa9f83cd81f1"
+      },
+      "diffs": [
+        "etape-31/scan-ngram.patch"
+      ]
+    },
+    "32": {
+      "operation": "Mettre à jour la requête",
+      "perimetre": "CPU et compilation SM120",
+      "resultat": "Au dernier rejeu à une requête, le raccourci de restitution des identifiants économise 0,495 µs de CPU par appel en AR et 0,252 µs avec trois propositions n-grammes.",
+      "rapport_source_sha256": "fd9f29a7d5693216b34a1bb1ce8a2e191330eed9f71ffdc793b3bea911cab3d5",
+      "preuves_sources": {
+        "compilation-sm120.json": "350775a4bc06ac77fe8f32564cedd4401b7134e629f121b723567c9384202cd9",
+        "mesures-cpu-premier-rejeu.json": "24ecb0ec0d3c33c8e5dcf4abb29339cb325265885b208d564f771164765ec2fc",
+        "mesures-cpu.json": "aab336ce285327a56fab833d8df6d836afd3affd8da3c7e929d7ca86b62f5454",
+        "verification-etat.json": "b7ca1ab99829dd7ee832a62f138fbe296aac82995f9ba10b57e1efe9e6faec9b"
+      },
+      "diffs": [
+        "etape-32/historique.patch",
+        "etape-32/sortie-lot-un.patch"
+      ]
+    },
+    "33": {
+      "operation": "Détokeniser au fil de l'eau",
+      "perimetre": "CPU, détokénisation",
+      "resultat": "Les 139 150 fragments sont identiques et le gain CPU atteint 8,6 à 9,5 % sur les groupes appariés de huit requêtes, tandis que les rejeux complets donnent un gain de 8,7 % puis une perte de 1,2 %.",
+      "rapport_source_sha256": "0d87e865f6f1ec83c7c623653bb8fe3afdb9e89ab79078e33ace374874cdb741",
+      "preuves_sources": {
+        "groupes-12.json": "00a137f2a4b41d9d5cb12b5d21143227985b7a13a10e0a3f57cbff2ec51a727a",
+        "groupes-6.json": "45f61f47929198e4609583258a384e0c7c7b2eaaa543e6894510b2543560b2a1",
+        "mesures-confirmation.json": "0b52c3d4f86aed1c5e6f44b4716c3adf319a723f7d1ba731c424ece5389a81d5",
+        "mesures.json": "c828b1d9d59f1b7e4fb6c0a22730b983d5ea279e94435d53daa92aee870e2c19",
+        "verification.json": "60a34a0a6d1c88d9952f79b4e1fde9439ead3d5568e1b8cae445552d0e22f388"
+      },
+      "diffs": [
+        "etape-33/depuis-lecture-unique.patch",
+        "etape-33/etape-33.patch"
+      ]
+    },
+    "34": {
+      "operation": "Séparer contenu, raisonnement et outils",
+      "perimetre": "CPU, parseur et serveur RTX",
+      "resultat": "Le parseur restitue les mêmes deltas aux mêmes trames sur 1 536 réponses et économise en médiane appariée 2,048 s de CPU sur le panel, soit 1,33 ms par réponse en moyenne.",
+      "rapport_source_sha256": "cb7171e91f9fcad016ecf859c826fc0c56070b32a69a1427baf05258305de613",
+      "preuves_sources": {
+        "cache-checks.json": "17f20b24aeffea3c09446734ca122e5d76d40d9c120faa49ce47df7a9c390053",
+        "mesures.json": "ed948be4cb1d9a9c9260f0df14d6ccd91d6035a4af99f713451bb4dcf2402280",
+        "verification.json": "429693834888661bfc52b00e5296472fc80138712cc458c3b5edab6a1cf378ac"
+      },
+      "diffs": [
+        "etape-34/lexeur.patch"
+      ]
+    },
+    "35": {
+      "operation": "Sérialiser, transmettre, libérer",
+      "perimetre": "CPU, sortie ASGI",
+      "resultat": "Sur 96 réponses, les deux changements de sérialisation et de construction des objets économisent ensemble 30,35 ms de CPU (6,62 %) sur le trajet ASGI, en complément du correctif de journalisation.",
+      "rapport_source_sha256": "a0e52984bc2c6447c28ed64256b46f74d251c4d8f95e7885e87abe482139e764",
+      "preuves_sources": {
+        "confirmation-origine.json": "a56f14bea968e04df8bac1b3265378d5b0540c5be30c027ec401ae6540bc8a70",
+        "confirmation-serialisation.json": "b01722109fb6de6b615ca07150a3b4b79a388afc5d51312027e03fac5acda3f9",
+        "confirmation.json": "f1870e098520a6c2d8bc4b031b3753557b674af73a7ee798cf308cd8563a29c3",
+        "mesure-serialiseur.json": "99480117e3620a5e2bdb2b3b8f1c8d3c7c7dcd8db9e8bf7983ba5b78369dd6b1",
+        "mesures.json": "bd62b4f7231bca710407cd907001b105728859ec35bd7b2e69773ae5cdaa7631",
+        "verification-champs.json": "7c8727752af59c2b32d90c704ace5521d60816134fb1bbffdd5d4664e2ec687a",
+        "verification-cycle.json": "21a99eda2818619f801bd220be290e361980780d7260634fc953a59b018454fe",
+        "verification-flux-pydantic-213.json": "605ee0bc4ae73ae1ac80a6c737fb01246fc77e8c90c94fb5e124e30cc02995a6",
+        "verification-flux.json": "6b88f6930562086fa729eb89b0bd2f951d85bd6e0d6964ea7dd9c1850bb8acee"
+      },
+      "diffs": [
+        "etape-35/champs-connus.patch",
+        "etape-35/serialiseur-direct.patch"
+      ]
+    }
+  },
+  "tableaux": 64,
+  "mesures_md_sha256": "6a4f9686325827488f5e1557274256908ff254538deb51e9aaf552b0c256f301",
+  "archive_sha256": "20cbc38584ffc471bf6f62ef124769820f0c56ce313b2b6decb47f2ab127d296"
+}

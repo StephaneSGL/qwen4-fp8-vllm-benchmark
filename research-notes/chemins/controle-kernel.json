@@ -1,0 +1,30 @@
+{
+  "triton": "3.6.0",
+  "invoke": "Triton CPU interpreter, stock walk at T=0 and native edge kernel",
+  "verified": {
+    "plat": {
+      "paths": 256,
+      "token_ids": 1792,
+      "realized_logits": 28672
+    },
+    "intermediaire": {
+      "paths": 256,
+      "token_ids": 1792,
+      "realized_logits": 28672
+    },
+    "separe": {
+      "paths": 256,
+      "token_ids": 1792,
+      "realized_logits": 28672
+    }
+  },
+  "native_edge_fp32_scores_checked": 7168,
+  "native_fp32_max_abs_difference": 1.1324882507324219e-06,
+  "unmodified_bf16_interpreter_max_abs_error": 320658472960.0,
+  "unmodified_bf16_interpreter_supported": false,
+  "source_sha256": {
+    "v1/worker/gpu/spec_decode/dflash2/speculator.py": "4da44961cbf751814360b36137a94366647aa3e0d4106d56f53407b3ab116f80",
+    "v1/worker/gpu/sample/gumbel.py": "820184641a0e4ea48bd837d66724a85f1f6fc2edc3bc1354577e2d635c0a68f1",
+    "model_executor/models/qwen3_dflash2.py": "ad979f22cd9bfeae8ee4ba640ac4f26f319264f915e8af869f693c5b9363137f"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "test": "Qwen4 architecture with random synthetic weights and MTP; CPU only",
+  "model_sha256": "a6e33f6da6e6e37efa011fe7a830d21d0695e04bfc1a27ebcd685647a2164318",
+  "profile": "mtp",
+  "responses": 8,
+  "speculative_counters": {
+    "llamacpp:spec_decode_num_draft_tokens_total": 5118.0,
+    "llamacpp:spec_decode_num_accepted_tokens_total": 0.0
+  }
+}

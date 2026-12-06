@@ -1,0 +1,835 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "campagnes": {
+    "temoins": {
+      "traces": 192,
+      "stock": {
+        "tours": 15906,
+        "positions": 63624,
+        "K3": 15906,
+        "absence_tours": 12032,
+        "absence_utiles": 12,
+        "absence_tokens_supplementaires": 12,
+        "motif_tours": 3874,
+        "motif_utiles": 1807,
+        "motif_tokens_supplementaires": 3867
+      },
+      "signal": {
+        "tours": 15916,
+        "positions": 27568,
+        "K3": 3884
+      },
+      "taux_abstention_signal": 0.7559688363910531,
+      "fraction_tours_avec_gain_si_motif": 0.4664429530201342,
+      "fraction_tours_avec_gain_si_absence": 0.0009973404255319148,
+      "placebo_frequence_appariee": {
+        "cible_abstention": 0.7559688363910531,
+        "resume": {
+          "tours": {
+            "min": 17965,
+            "mediane": 18037.0,
+            "max": 18090
+          },
+          "positions": {
+            "min": 31120,
+            "mediane": 31240.5,
+            "max": 31326
+          },
+          "taux_abstention": {
+            "min": 0.7558417050563357,
+            "mediane": 0.7559934630777381,
+            "max": 0.7561393805309735
+          }
+        },
+        "graines": [
+          {
+            "tours": 18021,
+            "positions": 31215,
+            "K3": 4398,
+            "seed": 0,
+            "taux_abstention": 0.7559513900449476
+          },
+          {
+            "tours": 18041,
+            "positions": 31244,
+            "K3": 4401,
+            "seed": 1,
+            "taux_abstention": 0.7560556510171277
+          },
+          {
+            "tours": 18017,
+            "positions": 31214,
+            "K3": 4399,
+            "seed": 2,
+            "taux_abstention": 0.7558417050563357
+          },
+          {
+            "tours": 18033,
+            "positions": 31227,
+            "K3": 4398,
+            "seed": 3,
+            "taux_abstention": 0.7561137913824655
+          },
+          {
+            "tours": 18059,
+            "positions": 31280,
+            "K3": 4407,
+            "seed": 4,
+            "taux_abstention": 0.7559665540727615
+          },
+          {
+            "tours": 17999,
+            "positions": 31181,
+            "K3": 4394,
+            "seed": 5,
+            "taux_abstention": 0.7558753264070226
+          },
+          {
+            "tours": 18039,
+            "positions": 31245,
+            "K3": 4402,
+            "seed": 6,
+            "taux_abstention": 0.7559731692444149
+          },
+          {
+            "tours": 18086,
+            "positions": 31322,
+            "K3": 4412,
+            "seed": 7,
+            "taux_abstention": 0.7560544067234325
+          },
+          {
+            "tours": 18059,
+            "positions": 31274,
+            "K3": 4405,
+            "seed": 8,
+            "taux_abstention": 0.7560773021762002
+          },
+          {
+            "tours": 18072,
+            "positions": 31302,
+            "K3": 4410,
+            "seed": 9,
+            "taux_abstention": 0.7559760956175299
+          },
+          {
+            "tours": 18056,
+            "positions": 31277,
+            "K3": 4407,
+            "seed": 10,
+            "taux_abstention": 0.7559260079751883
+          },
+          {
+            "tours": 18019,
+            "positions": 31210,
+            "K3": 4397,
+            "seed": 11,
+            "taux_abstention": 0.755979799100949
+          },
+          {
+            "tours": 18053,
+            "positions": 31265,
+            "K3": 4404,
+            "seed": 12,
+            "taux_abstention": 0.7560516257685703
+          },
+          {
+            "tours": 17974,
+            "positions": 31135,
+            "K3": 4387,
+            "seed": 13,
+            "taux_abstention": 0.7559252253254701
+          },
+          {
+            "tours": 18090,
+            "positions": 31326,
+            "K3": 4412,
+            "seed": 14,
+            "taux_abstention": 0.7561083471531233
+          },
+          {
+            "tours": 18048,
+            "positions": 31260,
+            "K3": 4404,
+            "seed": 15,
+            "taux_abstention": 0.7559840425531915
+          },
+          {
+            "tours": 18001,
+            "positions": 31171,
+            "K3": 4390,
+            "seed": 16,
+            "taux_abstention": 0.7561246597411255
+          },
+          {
+            "tours": 18005,
+            "positions": 31181,
+            "K3": 4392,
+            "seed": 17,
+            "taux_abstention": 0.7560677589558455
+          },
+          {
+            "tours": 18080,
+            "positions": 31307,
+            "K3": 4409,
+            "seed": 18,
+            "taux_abstention": 0.7561393805309735
+          },
+          {
+            "tours": 17988,
+            "positions": 31155,
+            "K3": 4389,
+            "seed": 19,
+            "taux_abstention": 0.7560040026684456
+          },
+          {
+            "tours": 18035,
+            "positions": 31238,
+            "K3": 4401,
+            "seed": 20,
+            "taux_abstention": 0.7559744940393679
+          },
+          {
+            "tours": 18040,
+            "positions": 31243,
+            "K3": 4401,
+            "seed": 21,
+            "taux_abstention": 0.7560421286031043
+          },
+          {
+            "tours": 18033,
+            "positions": 31233,
+            "K3": 4400,
+            "seed": 22,
+            "taux_abstention": 0.7560028836022847
+          },
+          {
+            "tours": 17965,
+            "positions": 31120,
+            "K3": 4385,
+            "seed": 23,
+            "taux_abstention": 0.7559142777623156
+          }
+        ]
+      },
+      "placebo_taux_autre_campagne": {
+        "cible_abstention": 0.752821377610585,
+        "resume": {
+          "tours": {
+            "min": 17930,
+            "mediane": 18033.0,
+            "max": 18080
+          },
+          "positions": {
+            "min": 31223,
+            "mediane": 31400.0,
+            "max": 31484
+          },
+          "taux_abstention": {
+            "min": 0.7526780263084865,
+            "mediane": 0.752836800849958,
+            "max": 0.7529581689906116
+          }
+        },
+        "graines": [
+          {
+            "tours": 17972,
+            "positions": 31298,
+            "K3": 4442,
+            "seed": 0,
+            "taux_abstention": 0.7528377476073893
+          },
+          {
+            "tours": 18041,
+            "positions": 31415,
+            "K3": 4458,
+            "seed": 1,
+            "taux_abstention": 0.752896180921235
+          },
+          {
+            "tours": 18017,
+            "positions": 31385,
+            "K3": 4456,
+            "seed": 2,
+            "taux_abstention": 0.7526780263084865
+          },
+          {
+            "tours": 18033,
+            "positions": 31398,
+            "K3": 4455,
+            "seed": 3,
+            "taux_abstention": 0.7529529196473133
+          },
+          {
+            "tours": 18054,
+            "positions": 31443,
+            "K3": 4463,
+            "seed": 4,
+            "taux_abstention": 0.7527971640633655
+          },
+          {
+            "tours": 17999,
+            "positions": 31352,
+            "K3": 4451,
+            "seed": 5,
+            "taux_abstention": 0.7527084838046558
+          },
+          {
+            "tours": 18039,
+            "positions": 31416,
+            "K3": 4459,
+            "seed": 6,
+            "taux_abstention": 0.7528133488552581
+          },
+          {
+            "tours": 18080,
+            "positions": 31484,
+            "K3": 4468,
+            "seed": 7,
+            "taux_abstention": 0.7528761061946903
+          },
+          {
+            "tours": 18066,
+            "positions": 31458,
+            "K3": 4464,
+            "seed": 8,
+            "taux_abstention": 0.7529060112919296
+          },
+          {
+            "tours": 18034,
+            "positions": 31402,
+            "K3": 4456,
+            "seed": 9,
+            "taux_abstention": 0.7529111677941666
+          },
+          {
+            "tours": 18056,
+            "positions": 31448,
+            "K3": 4464,
+            "seed": 10,
+            "taux_abstention": 0.7527691626052282
+          },
+          {
+            "tours": 17930,
+            "positions": 31223,
+            "K3": 4431,
+            "seed": 11,
+            "taux_abstention": 0.75287228109314
+          },
+          {
+            "tours": 18045,
+            "positions": 31422,
+            "K3": 4459,
+            "seed": 12,
+            "taux_abstention": 0.7528955389304517
+          },
+          {
+            "tours": 18009,
+            "positions": 31365,
+            "K3": 4452,
+            "seed": 13,
+            "taux_abstention": 0.7527902715309012
+          },
+          {
+            "tours": 18058,
+            "positions": 31447,
+            "K3": 4463,
+            "seed": 14,
+            "taux_abstention": 0.7528519215860007
+          },
+          {
+            "tours": 18048,
+            "positions": 31431,
+            "K3": 4461,
+            "seed": 15,
+            "taux_abstention": 0.7528257978723404
+          },
+          {
+            "tours": 18001,
+            "positions": 31342,
+            "K3": 4447,
+            "seed": 16,
+            "taux_abstention": 0.7529581689906116
+          },
+          {
+            "tours": 17984,
+            "positions": 31319,
+            "K3": 4445,
+            "seed": 17,
+            "taux_abstention": 0.7528358540925266
+          },
+          {
+            "tours": 18002,
+            "positions": 31355,
+            "K3": 4451,
+            "seed": 18,
+            "taux_abstention": 0.7527496944783914
+          },
+          {
+            "tours": 17988,
+            "positions": 31326,
+            "K3": 4446,
+            "seed": 19,
+            "taux_abstention": 0.7528352234823216
+          },
+          {
+            "tours": 17985,
+            "positions": 31323,
+            "K3": 4446,
+            "seed": 20,
+            "taux_abstention": 0.7527939949958299
+          },
+          {
+            "tours": 18040,
+            "positions": 31414,
+            "K3": 4458,
+            "seed": 21,
+            "taux_abstention": 0.7528824833702883
+          },
+          {
+            "tours": 18033,
+            "positions": 31404,
+            "K3": 4457,
+            "seed": 22,
+            "taux_abstention": 0.7528420118671325
+          },
+          {
+            "tours": 17965,
+            "positions": 31291,
+            "K3": 4442,
+            "seed": 23,
+            "taux_abstention": 0.7527414416921793
+          }
+        ]
+      }
+    },
+    "matrice": {
+      "traces": 192,
+      "stock": {
+        "tours": 15402,
+        "positions": 61608,
+        "K3": 15402,
+        "absence_tours": 11605,
+        "absence_utiles": 15,
+        "absence_tokens_supplementaires": 18,
+        "motif_tours": 3797,
+        "motif_utiles": 1766,
+        "motif_tokens_supplementaires": 3771
+      },
+      "signal": {
+        "tours": 15418,
+        "positions": 26851,
+        "K3": 3811
+      },
+      "taux_abstention_signal": 0.752821377610585,
+      "fraction_tours_avec_gain_si_motif": 0.46510402949697127,
+      "fraction_tours_avec_gain_si_absence": 0.0012925463162429987,
+      "placebo_frequence_appariee": {
+        "cible_abstention": 0.752821377610585,
+        "resume": {
+          "tours": {
+            "min": 17404,
+            "mediane": 17468.5,
+            "max": 17514
+          },
+          "positions": {
+            "min": 30307,
+            "mediane": 30422.5,
+            "max": 30498
+          },
+          "taux_abstention": {
+            "min": 0.7526715812332133,
+            "mediane": 0.7528669821293903,
+            "max": 0.7530524505588994
+          }
+        },
+        "graines": [
+          {
+            "tours": 17408,
+            "positions": 30314,
+            "K3": 4302,
+            "seed": 0,
+            "taux_abstention": 0.7528722426470589
+          },
+          {
+            "tours": 17514,
+            "positions": 30498,
+            "K3": 4328,
+            "seed": 1,
+            "taux_abstention": 0.7528834075596665
+          },
+          {
+            "tours": 17479,
+            "positions": 30433,
+            "K3": 4318,
+            "seed": 2,
+            "taux_abstention": 0.7529606956919732
+          },
+          {
+            "tours": 17509,
+            "positions": 30484,
+            "K3": 4325,
+            "seed": 3,
+            "taux_abstention": 0.7529841795647952
+          },
+          {
+            "tours": 17491,
+            "positions": 30454,
+            "K3": 4321,
+            "seed": 4,
+            "taux_abstention": 0.752958664456006
+          },
+          {
+            "tours": 17450,
+            "positions": 30392,
+            "K3": 4314,
+            "seed": 5,
+            "taux_abstention": 0.7527793696275071
+          },
+          {
+            "tours": 17499,
+            "positions": 30483,
+            "K3": 4328,
+            "seed": 6,
+            "taux_abstention": 0.7526715812332133
+          },
+          {
+            "tours": 17445,
+            "positions": 30369,
+            "K3": 4308,
+            "seed": 7,
+            "taux_abstention": 0.7530524505588994
+          },
+          {
+            "tours": 17470,
+            "positions": 30424,
+            "K3": 4318,
+            "seed": 8,
+            "taux_abstention": 0.7528334287349743
+          },
+          {
+            "tours": 17462,
+            "positions": 30410,
+            "K3": 4316,
+            "seed": 9,
+            "taux_abstention": 0.7528347268354141
+          },
+          {
+            "tours": 17404,
+            "positions": 30307,
+            "K3": 4301,
+            "seed": 10,
+            "taux_abstention": 0.7528729027809699
+          },
+          {
+            "tours": 17466,
+            "positions": 30417,
+            "K3": 4317,
+            "seed": 11,
+            "taux_abstention": 0.752834077636551
+          },
+          {
+            "tours": 17446,
+            "positions": 30376,
+            "K3": 4310,
+            "seed": 12,
+            "taux_abstention": 0.7529519660667201
+          },
+          {
+            "tours": 17478,
+            "positions": 30435,
+            "K3": 4319,
+            "seed": 13,
+            "taux_abstention": 0.7528893466071633
+          },
+          {
+            "tours": 17484,
+            "positions": 30444,
+            "K3": 4320,
+            "seed": 14,
+            "taux_abstention": 0.752916952642416
+          },
+          {
+            "tours": 17491,
+            "positions": 30460,
+            "K3": 4323,
+            "seed": 15,
+            "taux_abstention": 0.7528443199359671
+          },
+          {
+            "tours": 17406,
+            "positions": 30312,
+            "K3": 4302,
+            "seed": 16,
+            "taux_abstention": 0.7528438469493278
+          },
+          {
+            "tours": 17512,
+            "positions": 30490,
+            "K3": 4326,
+            "seed": 17,
+            "taux_abstention": 0.7529693924166286
+          },
+          {
+            "tours": 17476,
+            "positions": 30433,
+            "K3": 4319,
+            "seed": 18,
+            "taux_abstention": 0.7528610666056306
+          },
+          {
+            "tours": 17472,
+            "positions": 30426,
+            "K3": 4318,
+            "seed": 19,
+            "taux_abstention": 0.7528617216117216
+          },
+          {
+            "tours": 17434,
+            "positions": 30358,
+            "K3": 4308,
+            "seed": 20,
+            "taux_abstention": 0.7528966387518642
+          },
+          {
+            "tours": 17407,
+            "positions": 30313,
+            "K3": 4302,
+            "seed": 21,
+            "taux_abstention": 0.7528580456138335
+          },
+          {
+            "tours": 17467,
+            "positions": 30421,
+            "K3": 4318,
+            "seed": 22,
+            "taux_abstention": 0.7527909772714261
+          },
+          {
+            "tours": 17450,
+            "positions": 30395,
+            "K3": 4315,
+            "seed": 23,
+            "taux_abstention": 0.7527220630372493
+          }
+        ]
+      },
+      "placebo_taux_autre_campagne": {
+        "cible_abstention": 0.7559688363910531,
+        "resume": {
+          "tours": {
+            "min": 17428,
+            "mediane": 17470.5,
+            "max": 17525
+          },
+          "positions": {
+            "min": 30181,
+            "mediane": 30259.5,
+            "max": 30359
+          },
+          "taux_abstention": {
+            "min": 0.755717315297759,
+            "mediane": 0.7560004583476492,
+            "max": 0.7561478933791917
+          }
+        },
+        "graines": [
+          {
+            "tours": 17449,
+            "positions": 30220,
+            "K3": 4257,
+            "seed": 0,
+            "taux_abstention": 0.7560318642902172
+          },
+          {
+            "tours": 17514,
+            "positions": 30333,
+            "K3": 4273,
+            "seed": 1,
+            "taux_abstention": 0.7560237524266301
+          },
+          {
+            "tours": 17459,
+            "positions": 30239,
+            "K3": 4260,
+            "seed": 2,
+            "taux_abstention": 0.7559997708918036
+          },
+          {
+            "tours": 17501,
+            "positions": 30305,
+            "K3": 4268,
+            "seed": 3,
+            "taux_abstention": 0.7561282212445003
+          },
+          {
+            "tours": 17491,
+            "positions": 30289,
+            "K3": 4266,
+            "seed": 4,
+            "taux_abstention": 0.7561031387570751
+          },
+          {
+            "tours": 17450,
+            "positions": 30227,
+            "K3": 4259,
+            "seed": 5,
+            "taux_abstention": 0.7559312320916906
+          },
+          {
+            "tours": 17505,
+            "positions": 30327,
+            "K3": 4274,
+            "seed": 6,
+            "taux_abstention": 0.7558411882319337
+          },
+          {
+            "tours": 17445,
+            "positions": 30207,
+            "K3": 4254,
+            "seed": 7,
+            "taux_abstention": 0.7561478933791917
+          },
+          {
+            "tours": 17525,
+            "positions": 30359,
+            "K3": 4278,
+            "seed": 8,
+            "taux_abstention": 0.7558915834522111
+          },
+          {
+            "tours": 17455,
+            "positions": 30232,
+            "K3": 4259,
+            "seed": 9,
+            "taux_abstention": 0.7560011458034948
+          },
+          {
+            "tours": 17517,
+            "positions": 30342,
+            "K3": 4275,
+            "seed": 10,
+            "taux_abstention": 0.7559513615345094
+          },
+          {
+            "tours": 17480,
+            "positions": 30272,
+            "K3": 4264,
+            "seed": 11,
+            "taux_abstention": 0.7560640732265447
+          },
+          {
+            "tours": 17463,
+            "positions": 30249,
+            "K3": 4262,
+            "seed": 12,
+            "taux_abstention": 0.7559411326805245
+          },
+          {
+            "tours": 17478,
+            "positions": 30270,
+            "K3": 4264,
+            "seed": 13,
+            "taux_abstention": 0.7560361597436778
+          },
+          {
+            "tours": 17484,
+            "positions": 30279,
+            "K3": 4265,
+            "seed": 14,
+            "taux_abstention": 0.756062685884237
+          },
+          {
+            "tours": 17491,
+            "positions": 30295,
+            "K3": 4268,
+            "seed": 15,
+            "taux_abstention": 0.7559887942370362
+          },
+          {
+            "tours": 17430,
+            "positions": 30186,
+            "K3": 4252,
+            "seed": 16,
+            "taux_abstention": 0.7560527825588066
+          },
+          {
+            "tours": 17521,
+            "positions": 30340,
+            "K3": 4273,
+            "seed": 17,
+            "taux_abstention": 0.7561212259574225
+          },
+          {
+            "tours": 17447,
+            "positions": 30233,
+            "K3": 4262,
+            "seed": 18,
+            "taux_abstention": 0.755717315297759
+          },
+          {
+            "tours": 17484,
+            "positions": 30291,
+            "K3": 4269,
+            "seed": 19,
+            "taux_abstention": 0.7558339052848319
+          },
+          {
+            "tours": 17447,
+            "positions": 30221,
+            "K3": 4258,
+            "seed": 20,
+            "taux_abstention": 0.7559465810741102
+          },
+          {
+            "tours": 17428,
+            "positions": 30181,
+            "K3": 4251,
+            "seed": 21,
+            "taux_abstention": 0.7560821666284141
+          },
+          {
+            "tours": 17443,
+            "positions": 30214,
+            "K3": 4257,
+            "seed": 22,
+            "taux_abstention": 0.7559479447342774
+          },
+          {
+            "tours": 17450,
+            "positions": 30230,
+            "K3": 4260,
+            "seed": 23,
+            "taux_abstention": 0.7558739255014326
+          }
+        ]
+      }
+    }
+  },
+  "sha256_archive": "f4cdc950464be1eca5761c0fa9abb239fcecbe1425e2729b7893e521fa7a0b2c"
+}

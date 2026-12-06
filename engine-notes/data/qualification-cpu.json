@@ -1,0 +1,72 @@
+{
+  "layer_sha256": "bd5b5a3d2a3a73eb250041f821be1e681afbba9f113bd66dec26af723556d825",
+  "torch": "2.11.0+cu130",
+  "triton": "3.6.0",
+  "device": "CPU",
+  "calibrated_device_file": "model_executor/layers/fused_moe/configs/E=256,N=512,device_name=NVIDIA_RTX_PRO_6000_Blackwell_Server_Edition,dtype=fp8_w8a8,block_shape=[128,128].json",
+  "version_in_tuned_file": "3.6.0",
+  "m1_tiles": {
+    "BLOCK_SIZE_M": 16,
+    "BLOCK_SIZE_N": 128,
+    "BLOCK_SIZE_K": 128,
+    "GROUP_SIZE_M": 1,
+    "num_warps": 4,
+    "num_stages": 4
+  },
+  "deepgemm_by_e8m0": {
+    "True": {
+      "1": "DeepGemmExperts",
+      "8": "DeepGemmExperts",
+      "128": "DeepGemmExperts"
+    },
+    "False": {
+      "1": "TritonExperts",
+      "8": "TritonExperts",
+      "128": "TritonExperts"
+    }
+  },
+  "flashinfer_cutlass_blockfp8_sm120": false,
+  "triton_routing": {
+    "1": {
+      "direct": true,
+      "padded_grid_rows": 128
+    },
+    "2": {
+      "direct": true,
+      "padded_grid_rows": 256
+    },
+    "8": {
+      "direct": true,
+      "padded_grid_rows": 1024
+    },
+    "9": {
+      "direct": false
+    }
+  },
+  "offline_compilation": [
+    {
+      "name": "gate_up",
+      "N": 1024,
+      "K": 2048,
+      "grid": [
+        64
+      ],
+      "cubin_bytes": 266344,
+      "arch": 120,
+      "ptx_contains_mma_sync": true,
+      "shared_bytes": 18432
+    },
+    {
+      "name": "down",
+      "N": 2048,
+      "K": 512,
+      "grid": [
+        128
+      ],
+      "cubin_bytes": 267544,
+      "arch": 120,
+      "ptx_contains_mma_sync": true,
+      "shared_bytes": 18432
+    }
+  ]
+}

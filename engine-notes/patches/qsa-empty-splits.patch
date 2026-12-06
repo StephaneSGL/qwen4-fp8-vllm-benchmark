@@ -1,0 +1,144 @@
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa.py
+@@ -132,6 +132,7 @@
+     BLOCK_N: tl.constexpr,
+     PHYSICAL_BLOCK_STRIDE: tl.constexpr,
+     launch_pdl: tl.constexpr = False,
++    SKIP_EMPTY_SPLITS: tl.constexpr = False,
+ ) -> None:
+     row = tl.program_id(0)
+     kv_head = tl.program_id(1)
+@@ -297,13 +298,17 @@
+             -float("inf"),
+         )
+         partial_row = (split_id * num_rows + row).to(tl.int64)
++        write_output = output_mask
++        if SKIP_EMPTY_SPLITS:
++            # Empty splits retain the -inf LSE below; the merge ignores their vectors.
++            write_output &= split_id < tile_end
+         tl.store(
+             partial_output_ptr
+             + (partial_row * NUM_QUERY_HEADS + first_head + head_offsets[:, None])
+             * HEAD_DIM
+             + dim_offsets[None, :],
+             normalized_output,
+-            mask=output_mask,
++            mask=write_output,
+         )
+         tl.store(
+             partial_lse_ptr + partial_row * NUM_QUERY_HEADS + first_head + head_offsets,
+@@ -330,11 +335,16 @@
+     NUM_SPLITS: tl.constexpr,
+     BLOCK_SPLITS: tl.constexpr,
+     launch_pdl: tl.constexpr = False,
++    SKIP_EMPTY_SPLITS: tl.constexpr = False,
+ ) -> None:
+     row = tl.program_id(0)
+     head = tl.program_id(1)
+     split_offsets = tl.arange(0, BLOCK_SPLITS)
+-    dim_offsets = tl.arange(0, HEAD_DIM)
++    if SKIP_EMPTY_SPLITS:
++        # Chunk the value dimensions so the per-split predicate fits in registers.
++        dim_offsets = tl.program_id(2) * 64 + tl.arange(0, 64)
++    else:
++        dim_offsets = tl.arange(0, HEAD_DIM)
+     split_mask = split_offsets < NUM_SPLITS
+     if launch_pdl:
+         tl.extra.cuda.gdc_wait()
+@@ -349,11 +359,15 @@
+     shifted = tl.where(split_mask & has_values, lse - lse_max, -float("inf"))
+     weights = tl.math.exp2(shifted)
+     denominator = tl.sum(weights, axis=0)
++    partial_mask = split_mask
++    if SKIP_EMPTY_SPLITS:
++        # The producer leaves partial_output unspecified when LSE is -inf.
++        partial_mask &= lse != -float("inf")
+     partial_output = tl.load(
+         partial_output_ptr
+         + (split_rows[:, None] * NUM_QUERY_HEADS + head) * HEAD_DIM
+         + dim_offsets[None, :],
+-        mask=split_mask[:, None],
++        mask=partial_mask[:, None],
+         other=0.0,
+     )
+     merged = tl.sum(partial_output * weights[:, None], axis=0)
+@@ -852,6 +866,18 @@
+     )
+ 
+ 
++def _skip_empty_sm120_splits(is_fp8, physical_indices, num_splits, num_heads, head_dim):
++    # Limit the change to the BF16 logical split-K profile used by Qwen4 35B.
++    return (
++        num_splits == 33
++        and num_heads == 16
++        and head_dim == 256
++        and not is_fp8
++        and not physical_indices
++        and _is_sm120()
++    )
++
++
+ def _qsa_sparse_paged_splitk(
+     q: torch.Tensor,
+     k_cache: torch.Tensor,
+@@ -887,6 +913,9 @@
+         q.shape[0], k_cache.shape[2], use_prefill_config, selection_width, is_fp8
+     )
+ 
++    skip_empty = _skip_empty_sm120_splits(
++        is_fp8, physical_indices, num_splits, q.shape[1], q.shape[2]
++    )
+     # Split=1 writes output directly and compiles out all workspace accesses.
+     if num_splits == 1:
+         partial_output = out
+@@ -956,11 +985,13 @@
+         num_warps=partial_warps,
+         num_stages=2,
+         launch_pdl=use_pdl,
++        SKIP_EMPTY_SPLITS=skip_empty,
+     )
+     if num_splits == 1:
+         return out
+ 
+-    _qsa_merge_splitk_kernel[(q.shape[0], q.shape[1])](
++    merge_grid = (q.shape[0], q.shape[1], q.shape[2] // 64 if skip_empty else 1)
++    _qsa_merge_splitk_kernel[merge_grid](
+         partial_output,
+         partial_lse,
+         out,
+@@ -977,6 +1008,7 @@
+         num_warps=2,
+         num_stages=1,
+         launch_pdl=use_pdl,
++        SKIP_EMPTY_SPLITS=skip_empty,
+     )
+     return out
+ 
+@@ -1071,6 +1103,9 @@
+ 
+     warmed: list[tuple[int | str, ...]] = []
+     for block_n, warps, num_tiles, num_splits in sorted(profiles):
++        skip_empty = _skip_empty_sm120_splits(
++            is_fp8, physical_indices, num_splits, num_query_heads, head_dim
++        )
+         if num_splits == 1:
+             partial_output_ptr = output_ptr
+             partial_lse_ptr = output_ptr
+@@ -1133,6 +1168,7 @@
+             num_warps=warps,
+             num_stages=2,
+             launch_pdl=use_pdl,
++            SKIP_EMPTY_SPLITS=skip_empty,
+             grid=(num_rows, num_kv_heads, num_splits),
+         )
+         if num_splits > 1:
+@@ -1153,7 +1189,8 @@
+                 num_warps=2,
+                 num_stages=1,
+                 launch_pdl=use_pdl,
+-                grid=(num_rows, num_query_heads),
++                SKIP_EMPTY_SPLITS=skip_empty,
++                grid=(num_rows, num_query_heads, head_dim // 64 if skip_empty else 1),
+             )
+         warmed.append((block_n, num_splits, warps))
+     return tuple(warmed)

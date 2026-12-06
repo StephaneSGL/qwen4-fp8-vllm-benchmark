@@ -1,0 +1,44 @@
+--- a/vllm/models/qwen4_exp/nvidia/model_state.py
++++ b/vllm/models/qwen4_exp/nvidia/model_state.py
+@@ -2,6 +2,7 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Model-runner state for Qwen4Exp PLE inputs."""
+ 
++import os
+ from typing import Any
+ 
+ import torch
+@@ -50,6 +51,12 @@
+             dtype=torch.int32,
+             device=self.device,
+         )
++        # RequestState has the same capacity as the scheduler. With one slot,
++        # every active request (including a resumed one) uses history row 0.
++        self._single_slot_context = (
++            self.max_num_reqs == 1
++            and os.environ.get("QWEN4_PLE_SINGLE_SLOT_CONTEXT") == "1"
++        )
+         self.ngram_context_offsets = torch.arange(
+             -self.ngram_context_len,
+             0,
+@@ -75,6 +82,20 @@
+     ) -> torch.Tensor:
+         num_reqs = input_batch.num_reqs
+         context = self.ngram_context
++        if (
++            self._single_slot_context
++            and num_reqs == 1
++            and req_states.all_token_ids.gpu.dtype == context.dtype
++        ):
++            # Use the authoritative device cursor, also after speculative rollback.
++            cursor = req_states.num_computed_tokens.gpu[0]
++            positions = self.ngram_context_offsets + cursor
++            row = context[0]
++            torch.index_select(
++                req_states.all_token_ids.gpu[0], 0, positions.clamp_min(0), out=row
++            )
++            row.masked_fill_(positions < 0, self.ngram_eos_token_id)
++            return context
+         context.fill_(self.ngram_eos_token_id)
+         if num_reqs == 0:
+             return context

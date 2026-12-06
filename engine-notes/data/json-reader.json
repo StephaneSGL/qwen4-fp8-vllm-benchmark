@@ -1,0 +1,440 @@
+{
+  "dflash2-pair": {
+    "dflash2_bf16": {
+      "original": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 3,
+          "elapsed_s_all_tasks": 10.436523612996098,
+          "s_per_success": 3.4788412043320327,
+          "completion_tokens": 2671
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 6,
+          "elapsed_s_all_tasks": 10.436523612996098,
+          "s_per_success": 1.7394206021660163,
+          "completion_tokens": 2671
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 2.8668967109988444,
+          "s_per_success": null,
+          "completion_tokens": 931
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 3,
+          "elapsed_s_all_tasks": 2.8668967109988444,
+          "s_per_success": 0.9556322369996147,
+          "completion_tokens": 931
+        }
+      },
+      "format": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 3.653303591956501,
+          "s_per_success": 0.7306607183913002,
+          "completion_tokens": 514
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 3.653303591956501,
+          "s_per_success": 0.7306607183913002,
+          "completion_tokens": 514
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.44411563298490364,
+          "s_per_success": null,
+          "completion_tokens": 38
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.44411563298490364,
+          "s_per_success": null,
+          "completion_tokens": 38
+        }
+      }
+    },
+    "reference_bf16": {
+      "original": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 3,
+          "elapsed_s_all_tasks": 18.43382527200447,
+          "s_per_success": 6.14460842400149,
+          "completion_tokens": 2564
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 6,
+          "elapsed_s_all_tasks": 18.43382527200447,
+          "s_per_success": 3.072304212000745,
+          "completion_tokens": 2564
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 6.30614490598964,
+          "s_per_success": null,
+          "completion_tokens": 924
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 3,
+          "elapsed_s_all_tasks": 6.30614490598964,
+          "s_per_success": 2.102048301996547,
+          "completion_tokens": 924
+        }
+      },
+      "format": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 5.489716035022866,
+          "s_per_success": 1.0979432070045732,
+          "completion_tokens": 571
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 5.489716035022866,
+          "s_per_success": 1.0979432070045732,
+          "completion_tokens": 571
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.540858989013941,
+          "s_per_success": null,
+          "completion_tokens": 38
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.540858989013941,
+          "s_per_success": null,
+          "completion_tokens": 38
+        }
+      }
+    }
+  },
+  "long-prefix": {
+    "mtp": {
+      "original": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 3,
+          "elapsed_s_all_tasks": 13.459328018128872,
+          "s_per_success": 4.486442672709624,
+          "completion_tokens": 2622
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 13.459328018128872,
+          "s_per_success": 2.691865603625774,
+          "completion_tokens": 2622
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 4.586977818980813,
+          "s_per_success": null,
+          "completion_tokens": 972
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 2,
+          "elapsed_s_all_tasks": 4.586977818980813,
+          "s_per_success": 2.2934889094904065,
+          "completion_tokens": 972
+        }
+      },
+      "format": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 5.8205998537596315,
+          "s_per_success": 1.1641199707519263,
+          "completion_tokens": 882
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 5.8205998537596315,
+          "s_per_success": 1.1641199707519263,
+          "completion_tokens": 882
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.5080517949536443,
+          "s_per_success": null,
+          "completion_tokens": 38
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.5080517949536443,
+          "s_per_success": null,
+          "completion_tokens": 38
+        }
+      }
+    },
+    "mtp_prefix": {
+      "original": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 3,
+          "elapsed_s_all_tasks": 13.386307175969705,
+          "s_per_success": 4.462102391989902,
+          "completion_tokens": 2619
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 13.386307175969705,
+          "s_per_success": 2.677261435193941,
+          "completion_tokens": 2619
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 4.561548273079097,
+          "s_per_success": null,
+          "completion_tokens": 972
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 2,
+          "elapsed_s_all_tasks": 4.561548273079097,
+          "s_per_success": 2.2807741365395486,
+          "completion_tokens": 972
+        }
+      },
+      "format": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 5.769401721423492,
+          "s_per_success": 1.1538803442846983,
+          "completion_tokens": 882
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 5.769401721423492,
+          "s_per_success": 1.1538803442846983,
+          "completion_tokens": 882
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.4940754759591073,
+          "s_per_success": null,
+          "completion_tokens": 38
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.4940754759591073,
+          "s_per_success": null,
+          "completion_tokens": 38
+        }
+      }
+    },
+    "prefix": {
+      "original": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 3,
+          "elapsed_s_all_tasks": 19.371570507530123,
+          "s_per_success": 6.457190169176708,
+          "completion_tokens": 2815
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 6,
+          "elapsed_s_all_tasks": 19.371570507530123,
+          "s_per_success": 3.228595084588354,
+          "completion_tokens": 2815
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 6.538369805319235,
+          "s_per_success": null,
+          "completion_tokens": 998
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 3,
+          "elapsed_s_all_tasks": 6.538369805319235,
+          "s_per_success": 2.179456601773078,
+          "completion_tokens": 998
+        }
+      },
+      "format": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 10.484854016918689,
+          "s_per_success": 2.096970803383738,
+          "completion_tokens": 1388
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 10.484854016918689,
+          "s_per_success": 2.096970803383738,
+          "completion_tokens": 1388
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.550610639154911,
+          "s_per_success": null,
+          "completion_tokens": 38
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.550610639154911,
+          "s_per_success": null,
+          "completion_tokens": 38
+        }
+      }
+    },
+    "reference": {
+      "original": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 3,
+          "elapsed_s_all_tasks": 20.11751677771099,
+          "s_per_success": 6.705838925903663,
+          "completion_tokens": 2812
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 6,
+          "elapsed_s_all_tasks": 20.11751677771099,
+          "s_per_success": 3.3529194629518315,
+          "completion_tokens": 2812
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 6.819225154817104,
+          "s_per_success": null,
+          "completion_tokens": 998
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 3,
+          "elapsed_s_all_tasks": 6.819225154817104,
+          "s_per_success": 2.2730750516057014,
+          "completion_tokens": 998
+        }
+      },
+      "format": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 10.821034313878044,
+          "s_per_success": 2.164206862775609,
+          "completion_tokens": 1388
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 10.821034313878044,
+          "s_per_success": 2.164206862775609,
+          "completion_tokens": 1388
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.5476598928216845,
+          "s_per_success": null,
+          "completion_tokens": 38
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.5476598928216845,
+          "s_per_success": null,
+          "completion_tokens": 38
+        }
+      }
+    },
+    "reference_bf16": {
+      "original": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 3,
+          "elapsed_s_all_tasks": 17.766451589995995,
+          "s_per_success": 5.922150529998665,
+          "completion_tokens": 2564
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 6,
+          "elapsed_s_all_tasks": 17.766451589995995,
+          "s_per_success": 2.9610752649993324,
+          "completion_tokens": 2564
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 6.055971549125388,
+          "s_per_success": null,
+          "completion_tokens": 924
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 3,
+          "elapsed_s_all_tasks": 6.055971549125388,
+          "s_per_success": 2.018657183041796,
+          "completion_tokens": 924
+        }
+      },
+      "format": {
+        "all_official": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 5.367803560802713,
+          "s_per_success": 1.0735607121605426,
+          "completion_tokens": 571
+        },
+        "all_with_reader": {
+          "tasks": 11,
+          "successes": 5,
+          "elapsed_s_all_tasks": 5.367803560802713,
+          "s_per_success": 1.0735607121605426,
+          "completion_tokens": 571
+        },
+        "reasoning_official": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.5344306246843189,
+          "s_per_success": null,
+          "completion_tokens": 38
+        },
+        "reasoning_with_reader": {
+          "tasks": 3,
+          "successes": 0,
+          "elapsed_s_all_tasks": 0.5344306246843189,
+          "s_per_success": null,
+          "completion_tokens": 38
+        }
+      }
+    }
+  }
+}

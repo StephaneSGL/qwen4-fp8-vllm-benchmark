@@ -1,0 +1,496 @@
+{
+  "weights": {
+    "target_revision": "47573dd0a42e3e771d6e204a77ec04cb1ccdbb63",
+    "indexed_tensors": 64361,
+    "shards": 33,
+    "all_shard_file_bytes": 60165545258,
+    "index_declared_tensor_bytes": 60156564986,
+    "table": {
+      "valid_rows_by_head": [
+        10000019,
+        10000079,
+        10000103,
+        10000121,
+        10000139,
+        10000141,
+        10000169,
+        10000189,
+        10000223,
+        10000229,
+        10000247,
+        10000253,
+        10000261,
+        10000271,
+        10000303,
+        10000339
+      ],
+      "padded_rows": 160003584,
+      "bytes_per_fp8_row": 128,
+      "total_table_bytes_excluding_global_scale": 20480458752,
+      "gib": 19.07391357421875,
+      "logical_lookup_bytes_per_target_position": 2048,
+      "scope": "Logical lookup touches 16 table rows per evaluated target position. Bus traffic, cache hits, overlap, and number of positions per final output token were not measured."
+    },
+    "routed_matrices_excluding_shared_experts_and_scales": {
+      "model.language_model.layers": {
+        "routed_weight_matrices": 30720,
+        "fp8_matrix_payload_bytes_assuming_declared_shape": 32212254720,
+        "separate_scale_tensors": 30720
+      },
+      "mtp.layers": {
+        "routed_weight_matrices": 768,
+        "fp8_matrix_payload_bytes_assuming_declared_shape": 805306368,
+        "separate_scale_tensors": 768
+      }
+    },
+    "draft": {
+      "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "file_bytes": 790326352,
+      "bf16_payload_bytes": 790317568,
+      "parameters": 395158784,
+      "sliding_window": 2048
+    }
+  },
+  "historical_runs": {
+    "dflash2-pair": {
+      "source": "vllm-pair-6b1401e0dccc34da9452e11b-1796473864388442851.jsonl",
+      "sha256": "577da60a63cd700c2e4891b1db33497d8661538c71ced598a12846395688d8fd",
+      "profiles": {
+        "reference_bf16": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "auto",
+          "K": 0,
+          "apc": false,
+          "line_numbers": {
+            "profile_start": 50,
+            "ple_host_pinned_fp8": 81,
+            "model_loaded_gib": 113,
+            "available_pre_warmup_gib": 133,
+            "groups": 134,
+            "pool": 161,
+            "capacity_tokens": 162
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 36.51,
+          "available_pre_warmup_gib": 45.06,
+          "groups": [
+            8192,
+            8192,
+            8192,
+            8192,
+            4,
+            1152
+          ],
+          "pool": {
+            "committed_gib": 0.04,
+            "budget_blocks": 1991,
+            "budget_gib": 44.43
+          },
+          "capacity_tokens": 1254636,
+          "group_costs": {
+            "recurrent": 4,
+            "qsa_ring": 1,
+            "target_attention": 8
+          },
+          "total_blocks_per_max_request": 13,
+          "predicted_capacity_tokens": 1254636
+        },
+        "dflash2_bf16": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "auto",
+          "K": 7,
+          "apc": false,
+          "line_numbers": {
+            "profile_start": 543,
+            "ple_host_pinned_fp8": 581,
+            "model_loaded_gib": 631,
+            "available_pre_warmup_gib": 641,
+            "groups": 642,
+            "pool": 674,
+            "capacity_tokens": 675
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 37.51,
+          "available_pre_warmup_gib": 43.94,
+          "groups": [
+            8192,
+            8192,
+            8192,
+            8192,
+            12,
+            1152,
+            1152
+          ],
+          "pool": {
+            "committed_gib": 0.04,
+            "budget_blocks": 1939,
+            "budget_gib": 43.27
+          },
+          "capacity_tokens": 317685,
+          "group_costs": {
+            "recurrent": 32,
+            "qsa_ring": 1,
+            "target_attention": 8,
+            "draft_attention": 9
+          },
+          "total_blocks_per_max_request": 50,
+          "predicted_capacity_tokens": 317685
+        }
+      }
+    },
+    "long-prefix": {
+      "source": "vllm-followup-6b13fa9bdccc34da9452c179-1796473185365994764.jsonl",
+      "sha256": "50bc5271d1be7156c32d4979bdab2020fbc4bfd8909fc4f32a48b1c715c8e98b",
+      "profiles": {
+        "reference": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "nvfp4",
+          "K": 0,
+          "apc": false,
+          "line_numbers": {
+            "profile_start": 50,
+            "ple_host_pinned_fp8": 82,
+            "model_loaded_gib": 114,
+            "available_pre_warmup_gib": 135,
+            "groups": 136,
+            "pool": 164,
+            "capacity_tokens": 165
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 36.51,
+          "available_pre_warmup_gib": 45.06,
+          "groups": [
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            4,
+            2112
+          ],
+          "pool": {
+            "committed_gib": 0.03,
+            "budget_blocks": 3714,
+            "budget_gib": 44.42
+          },
+          "capacity_tokens": 2535424,
+          "group_costs": {
+            "recurrent": 7,
+            "qsa_ring": 1,
+            "target_attention": 4
+          },
+          "total_blocks_per_max_request": 12,
+          "predicted_capacity_tokens": 2535424
+        },
+        "mtp": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "nvfp4",
+          "K": 3,
+          "apc": false,
+          "line_numbers": {
+            "profile_start": 543,
+            "ple_host_pinned_fp8": 580,
+            "model_loaded_gib": 632,
+            "available_pre_warmup_gib": 643,
+            "groups": 644,
+            "pool": 681,
+            "capacity_tokens": 682
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 37.5,
+          "available_pre_warmup_gib": 43.95,
+          "groups": [
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            8,
+            2176
+          ],
+          "pool": {
+            "committed_gib": 0.03,
+            "budget_blocks": 3150,
+            "budget_gib": 42.69
+          },
+          "capacity_tokens": 889820,
+          "group_costs": {
+            "recurrent": 24,
+            "qsa_ring": 1,
+            "target_attention": 4
+          },
+          "total_blocks_per_max_request": 29,
+          "predicted_capacity_tokens": 889820
+        },
+        "prefix": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "nvfp4",
+          "K": 0,
+          "apc": true,
+          "line_numbers": {
+            "profile_start": 1058,
+            "ple_host_pinned_fp8": 1090,
+            "model_loaded_gib": 1122,
+            "available_pre_warmup_gib": 1139,
+            "groups": 1140,
+            "pool": 1166,
+            "capacity_tokens": 1167
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 36.51,
+          "available_pre_warmup_gib": 45.04,
+          "groups": [
+            2112,
+            2112,
+            2112,
+            2112,
+            2112,
+            2112,
+            2112,
+            4,
+            2112
+          ],
+          "pool": {
+            "committed_gib": 0.03,
+            "budget_blocks": 3712,
+            "budget_gib": 44.39
+          },
+          "capacity_tokens": 1169565,
+          "group_costs": {
+            "recurrent": 21,
+            "qsa_ring": 1,
+            "target_attention": 4
+          },
+          "total_blocks_per_max_request": 26,
+          "predicted_capacity_tokens": 1169565
+        },
+        "mtp_prefix": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "nvfp4",
+          "K": 3,
+          "apc": true,
+          "line_numbers": {
+            "profile_start": 1545,
+            "ple_host_pinned_fp8": 1582,
+            "model_loaded_gib": 1634,
+            "available_pre_warmup_gib": 1645,
+            "groups": 1646,
+            "pool": 1682,
+            "capacity_tokens": 1683
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 37.5,
+          "available_pre_warmup_gib": 43.93,
+          "groups": [
+            2176,
+            2176,
+            2176,
+            2176,
+            2176,
+            2176,
+            8,
+            2176
+          ],
+          "pool": {
+            "committed_gib": 0.03,
+            "budget_blocks": 3149,
+            "budget_gib": 42.68
+          },
+          "capacity_tokens": 629185,
+          "group_costs": {
+            "recurrent": 36,
+            "qsa_ring": 1,
+            "target_attention": 4
+          },
+          "total_blocks_per_max_request": 41,
+          "predicted_capacity_tokens": 629185
+        },
+        "reference_bf16": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "auto",
+          "K": 0,
+          "apc": false,
+          "line_numbers": {
+            "profile_start": 2060,
+            "ple_host_pinned_fp8": 2091,
+            "model_loaded_gib": 2123,
+            "available_pre_warmup_gib": 2134,
+            "groups": 2135,
+            "pool": 2160,
+            "capacity_tokens": 2161
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 36.51,
+          "available_pre_warmup_gib": 45.06,
+          "groups": [
+            8192,
+            8192,
+            8192,
+            8192,
+            4,
+            1088
+          ],
+          "pool": {
+            "committed_gib": 0.04,
+            "budget_blocks": 2108,
+            "budget_gib": 44.43
+          },
+          "capacity_tokens": 1328364,
+          "group_costs": {
+            "recurrent": 4,
+            "qsa_ring": 1,
+            "target_attention": 8
+          },
+          "total_blocks_per_max_request": 13,
+          "predicted_capacity_tokens": 1328364
+        }
+      }
+    },
+    "pilot-initial": {
+      "source": "vllm-6b13f48cdccc34da94529fc1-1796470526807377432.jsonl",
+      "sha256": "7fbe3cadc7366e77075ab659f3f610e10f83d487342497348c9457b06f43ca00",
+      "profiles": {
+        "reference": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "nvfp4",
+          "K": 0,
+          "apc": false,
+          "line_numbers": {
+            "profile_start": 50,
+            "ple_host_pinned_fp8": 82,
+            "model_loaded_gib": 116,
+            "available_pre_warmup_gib": 137,
+            "groups": 138,
+            "pool": 166,
+            "capacity_tokens": 167
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 36.51,
+          "available_pre_warmup_gib": 45.06,
+          "groups": [
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            4,
+            2112
+          ],
+          "pool": {
+            "committed_gib": 0.03,
+            "budget_blocks": 3714,
+            "budget_gib": 44.42
+          },
+          "capacity_tokens": 2535424,
+          "group_costs": {
+            "recurrent": 7,
+            "qsa_ring": 1,
+            "target_attention": 4
+          },
+          "total_blocks_per_max_request": 12,
+          "predicted_capacity_tokens": 2535424
+        },
+        "mtp": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "nvfp4",
+          "K": 3,
+          "apc": false,
+          "line_numbers": {
+            "profile_start": 323,
+            "ple_host_pinned_fp8": 360,
+            "model_loaded_gib": 412,
+            "available_pre_warmup_gib": 423,
+            "groups": 424,
+            "pool": 461,
+            "capacity_tokens": 462
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 37.5,
+          "available_pre_warmup_gib": 43.95,
+          "groups": [
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            8192,
+            8,
+            2176
+          ],
+          "pool": {
+            "committed_gib": 0.03,
+            "budget_blocks": 3150,
+            "budget_gib": 42.69
+          },
+          "capacity_tokens": 889820,
+          "group_costs": {
+            "recurrent": 24,
+            "qsa_ring": 1,
+            "target_attention": 4
+          },
+          "total_blocks_per_max_request": 29,
+          "predicted_capacity_tokens": 889820
+        },
+        "prefix": {
+          "max_len": 8192,
+          "max_seqs": 1,
+          "cache_dtype_arg": "nvfp4",
+          "K": 0,
+          "apc": true,
+          "line_numbers": {
+            "profile_start": 617,
+            "ple_host_pinned_fp8": 649,
+            "model_loaded_gib": 681,
+            "available_pre_warmup_gib": 698,
+            "groups": 699,
+            "pool": 725,
+            "capacity_tokens": 726
+          },
+          "ple_host_pinned_fp8": true,
+          "model_loaded_gib": 36.51,
+          "available_pre_warmup_gib": 45.04,
+          "groups": [
+            2112,
+            2112,
+            2112,
+            2112,
+            2112,
+            2112,
+            2112,
+            4,
+            2112
+          ],
+          "pool": {
+            "committed_gib": 0.03,
+            "budget_blocks": 3712,
+            "budget_gib": 44.39
+          },
+          "capacity_tokens": 1169565,
+          "group_costs": {
+            "recurrent": 21,
+            "qsa_ring": 1,
+            "target_attention": 4
+          },
+          "total_blocks_per_max_request": 26,
+          "predicted_capacity_tokens": 1169565
+        }
+      }
+    }
+  },
+  "pool_only_counterfactual_tokens": 1221868,
+  "interpretation": "All capacities are engine planning outputs for max length 8192. Only one sequence was admitted at once. No measurement of saturated concurrency, throughput at load, PCIe traffic or total physical KV occupancy."
+}

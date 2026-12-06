@@ -1,0 +1,10 @@
+{
+ "question":"Le classement causal sur des paires de construction prédit-il le classement de six éditions non nulles en validation ?",
+ "contrast":"Même mot, cadre et mode du fit. Quatre répétitions en casse titre pour le donneur et en minuscule pour le receveur. Position alignée = dernier token non rembourré dans chaque préfixe.",
+ "sites":["sortie résiduelle de chaque bloc","sortie de la projection MLP dense_4h_to_h de chaque bloc"],
+ "score":"Somme(marge après patch - marge minuscule) / somme(marge casse titre - marge minuscule). Marge = logit du mot titre moins logit du même mot en minuscule. Classement décroissant. Pas de troncature à [0,1].",
+ "controls":"Donneur identique minuscule ; donneur en titre mais autre mot (rotation des mots dans leur ordre de construction, même cadre et même mode). Calculer aussi l'exactitude top-1 du mot en casse titre.",
+ "comparison":"Comparer les deux classements aux six éditions de biais (toutes positions) déjà mesurées en validation, à alpha=1 fixé. Classement principal par utilité multi-critère du premier essai et secondaire par exactitude cible display. Référence simple = milieu, bloc 3; témoin supplémentaire = dernier bloc. En second lieu, appliquer la même comparaison aux éditions du dernier token déjà mesurées dans la validation du suivi. Aucune lecture des données de test pour cette analyse.",
+ "uncertainty":"Bootstrap des moyennes par mot, cadres et modes conservés ensemble. Six sites seulement. Ne pas interpréter une corrélation de rang comme un test de significativité.",
+ "seed":9427
+}

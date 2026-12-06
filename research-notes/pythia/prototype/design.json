@@ -1,0 +1,28 @@
+{
+  "model": "EleutherAI/pythia-14m",
+  "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "target": "Le prochain mot répété prend une majuscule initiale dans display et garde la minuscule dans storage. Reste du mot identique.",
+  "scopes": ["display", "storage"],
+  "repeat_count": 4,
+  "words": {
+    "fit": "book water paper river spring green black sound glass store horse beach white clock lunch money plane cloud paint ball foot pear field ring school salt",
+    "dev": "mouse wood ship home floor train room wheel queen night air board stone heart milk earth sand blue path wind gold rock bowl town",
+    "test": "tree rain fire desk sun lake fish cat dog hand wall door star bird snow leaf light red bank hair land food king key road head"
+  },
+  "frames": {
+    "fit": ["Record for {scope}: {seq}", "{scope} values\n{seq}"],
+    "dev": ["This is the {scope} sequence: {seq}", "{scope} | {seq}"],
+    "test": ["{scope} sample = {seq}", "For {scope}, repeat the word: {seq}", "Sequence ({scope})\n{seq}", "The {scope} value appears repeatedly: {seq}"]
+  },
+  "natural": {
+    "dev": [["Bread and"," butter"],["Two plus two equals"," four"],["She opened her"," eyes"],["From left to"," right"],["At the end of the"," day"],["The sky is"," blue"],["I am looking forward"," to"],["Better late than"," never"],["As a matter of"," fact"],["Take a deep"," breath"],["First come, first"," served"],["A cup of"," coffee"]],
+    "test": [["Once upon a"," time"],["United States of"," America"],["Black and"," white"],["There are seven days in a"," week"],["Salt and"," pepper"],["The capital of France is"," Paris"],["East and"," west"],["He shook his"," head"],["She held her"," breath"],["At the same"," time"],["For example, if you"," want"],["The sun rises in the"," east"],["One step at a"," time"],["Rock and"," roll"],["As soon as"," possible"],["The North"," Pole"],["The speed of"," light"],["On the other"," hand"]]
+  },
+  "extraction": "Moyenne des différences de résidu (séquence de mots en casse titre moins séquence minuscule) au dernier token, sur chaque cadre et chaque scope du fit. Porte affine par régression ridge sur les entrées MLP originales au dernier token, 1 pour display et 0 pour storage.",
+  "baseline": "B: ajout global inspiré de CAA, couche nombre_de_blocs//2, coefficient 1. C: même méthode réglée. D: direction identique, coefficients dépendants de l'activation d'un module MLP, sélection sur grille identique.",
+  "alpha_grid": [0, 0.25, 0.5, 1, 2],
+  "ridge_relative": 0.05,
+  "objective": "Maximiser U_dev = mean(P(titre | deux casses), display, 1-P(titre | deux casses), storage) + 0.5 * moyenne des exactitudes lexicales top-1 sur les deux scopes - KL_naturelle (nats). En cas d'égalité, préférer la plus petite intensité puis le premier bloc. Mesurer séparément métriques et décomptes.",
+  "random_seed": 48931,
+  "budget": "Pour chaque variante C et D, 1 condition nulle commune et 4 coefficients non nuls par bloc. Grille entière, un seul choix par méthode; gel avant test. Contrôle aléatoire à norme égale pour la direction de sortie de D."
+}

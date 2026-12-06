@@ -1,0 +1,637 @@
+--- a/vllm/entrypoints/openai/chat_completion/serving.py
++++ b/vllm/entrypoints/openai/chat_completion/serving.py
+@@ -548,7 +548,11 @@
+         num_cached_tokens = None
+         num_cache_creation_tokens = None
+ 
+-        previous_texts = [""] * num_choices
++        log_text_parts: list[list[str]] | None = (
++            [[] for _ in range(num_choices)]
++            if self.enable_log_outputs and self.request_logger
++            else None
++        )
+         first_content_token_ts: float | None = None
+ 
+         try:
+@@ -744,7 +748,8 @@
+                     ):
+                         first_content_token_ts = res.metrics.last_token_ts
+ 
+-                    previous_texts[i] += delta_text
++                    if log_text_parts is not None and delta_text:
++                        log_text_parts[i].append(delta_text)
+ 
+                     if parser is not None and self._include_reasoning_tokens_details:
+                         generated_token_ids[i].extend(output.token_ids)
+@@ -775,8 +780,12 @@
+                             continue
+                         delta_message = DeltaMessage()
+ 
+-                    # Log streaming delta if output logging is enabled
+-                    if self.enable_log_outputs and self.request_logger:
++                    # Format deltas only when the logger will emit them.
++                    if (
++                        self.enable_log_outputs
++                        and self.request_logger
++                        and self.enable_log_deltas
++                    ):
+                         delta_content_parts = []
+                         if delta_message.content:
+                             delta_content_parts.append(delta_message.content)
+@@ -792,7 +801,7 @@
+                             if tool_args:
+                                 delta_content_parts.append(f"[tool_calls: {tool_args}]")
+ 
+-                        if delta_content_parts and self.enable_log_deltas:
++                        if delta_content_parts:
+                             delta_content = " ".join(delta_content_parts)
+                             self.request_logger.log_outputs(
+                                 request_id=request_id,
+@@ -956,15 +965,9 @@
+             )
+ 
+             # Log complete streaming response if output logging is enabled
+-            if self.enable_log_outputs and self.request_logger:
+-                # Log the complete response for each choice
+-                for i, processor in enumerate(processors):
+-                    num_tokens = processor.num_output_tokens
+-                    full_text = (
+-                        previous_texts[i]
+-                        if previous_texts and i < len(previous_texts)
+-                        else f"<streaming_complete: {num_tokens} tokens>"
+-                    )
++            if log_text_parts is not None and self.request_logger:
++                for parts in log_text_parts:
++                    full_text = "".join(parts)
+                     self.request_logger.log_outputs(
+                         request_id=request_id,
+                         outputs=full_text,
+--- a/vllm/models/qwen4_exp/nvidia/hyperconnection.py
++++ b/vllm/models/qwen4_exp/nvidia/hyperconnection.py
+@@ -276,10 +276,30 @@
+             self.hc_count,
+         )
+ 
++        assert hidden_states is not None
+         lowrank, injection = self._down_and_inject(xn)
+         block_input = self._up_gate_mix(lowrank, xn)
+ 
+         return hidden_states, block_input, injection
++
++    def mix_for_sampling(
++        self,
++        hidden_states: torch.Tensor,
++        block_output: BlockOutput,
++        injection: torch.Tensor | None,
++    ) -> torch.Tensor:
++        """Form the final single stream without storing an unused residual."""
++        _, xn = hc_combine_norm(
++            hidden_states,
++            block_output,
++            injection,
++            self.hc_norm.weight,
++            self.config.rms_norm_eps,
++            self.hc_count,
++            materialize_residual=False,
++        )
++        lowrank, _ = self._down_and_inject(xn)
++        return self._up_gate_mix(lowrank, xn)
+ 
+     def combine(
+         self,
+--- a/vllm/models/qwen4_exp/nvidia/model.py
++++ b/vllm/models/qwen4_exp/nvidia/model.py
+@@ -16,6 +16,7 @@
+ from vllm.forward_context import get_forward_context, is_forward_context_available
+ from vllm.model_executor.layers.fusion.fused_act_quant import maybe_fused_act_quant
+ from vllm.model_executor.layers.fusion.mm_input_norm import build_mm_input_norm
++from vllm.model_executor.layers.layernorm import RMSNormGated
+ from vllm.model_executor.layers.logits_processor import LogitsProcessor
+ from vllm.model_executor.layers.mamba.gdn.qwen_gdn_linear_attn import (
+     QwenGatedDeltaNetAttention,
+@@ -78,8 +79,10 @@
+     sp_reduce_scatter,
+     sp_shard,
+ )
++from vllm.models.qwen3_5.common.fused_gdn_gated_norm import fused_gdn_gated_rms_norm
+ from vllm.multimodal import MULTIMODAL_REGISTRY
+ from vllm.multimodal.inputs import MultiModalFeatureSpec
++from vllm.platforms import current_platform
+ from vllm.sequence import IntermediateTensors
+ from vllm.tokenizers.registry import cached_tokenizer_from_config
+ from vllm.utils.torch_utils import aux_stream, current_stream
+@@ -178,6 +181,30 @@
+ )
+ 
+ 
++def _gdn_norm_from_packed_gate(*, x, out, out_proj, **kwargs):
++    # Keep out_proj's original input dtype and quantization dispatch.
++    fused_gdn_gated_rms_norm(x=x, out=out, **kwargs)
++    return out
++
++
++def _use_packed_gdn_norm(vllm_config, config):
++    # The kernel uses signed int32 offsets into the QKVZ projection.
++    packed_width = 2 * (
++        config.linear_num_key_heads * config.linear_key_head_dim
++        + config.linear_num_value_heads * config.linear_value_head_dim
++    )
++    return (
++        config.linear_num_value_heads == 32
++        and config.linear_value_head_dim == 128
++        and vllm_config.model_config.dtype == torch.bfloat16
++        and vllm_config.parallel_config.tensor_parallel_size == 1
++        and vllm_config.speculative_config is None
++        and vllm_config.scheduler_config.max_num_batched_tokens * packed_width <= 2**31
++        and RMSNormGated.enabled()
++        and current_platform.is_device_capability(120)
++    )
++
++
+ class Qwen4ExpSparseMoeBlock(Qwen3NextSparseMoeBlock):
+     """Qwen3Next MoE with Qwen4Exp HC validation."""
+ 
+@@ -310,6 +337,11 @@
+                 gqa_interleaved_layout=False,
+                 reduce_results=not self.use_hc_sequence_parallel,
+                 overlap_ba_proj=True,
++                fused_gdn_gated_rms_norm=(
++                    _gdn_norm_from_packed_gate
++                    if _use_packed_gdn_norm(vllm_config, config)
++                    else None
++                ),
+             )
+         elif layer_type in _QSA_LAYER_TYPES:
+             use_qsa = getattr(config, "indexer_n_heads", None) is not None
+@@ -571,7 +603,17 @@
+         else:
+             self.hyper_connection_mixer = None
+ 
++        from vllm.platforms import current_platform
++
+         spec_config = vllm_config.speculative_config
++        # The single-device target-only path consumes only the sampled stream.
++        self._use_final_norm_only = (
++            spec_config is None
++            and not self.use_hc_sequence_parallel
++            and vllm_config.parallel_config.tensor_parallel_size == 1
++            and vllm_config.parallel_config.pipeline_parallel_size == 1
++            and current_platform.is_device_capability(120)
++        )
+         # MTP HC multi-stream outputs: when speculative method=="mtp" and the
+         # model uses HC with hc_count>1, retain the pre-final-mixer multi-stream
+         # hidden state [T, hc_count*H] so the MTP drafter can feed a real
+@@ -729,6 +771,12 @@
+         # the sampled single stream and the materialized multi-stream state.
+         final_mixer = self.hyper_connection_mixer
+         assert final_mixer is not None
++        if (
++            self._use_final_norm_only
++            and block_output is not None
++            and deepstack_input_embeds is None
++        ):
++            return final_mixer.mix_for_sampling(hidden_states, block_output, injection)
+         multi_hidden, sample_hidden_states, _ = final_mixer.combine_and_mix(
+             hidden_states, block_output, injection
+         )
+--- a/vllm/models/qwen4_exp/nvidia/ops/hc.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/hc.py
+@@ -580,10 +580,11 @@
+         block = block.to(tl.float32) * tl.sum(tl.where(offs_hc == stream, inj, 0.0))
+     # Round the materialized combine result before normalization. This matches
+     # the unfused combine -> RMSNorm boundary.
+-    out = (res.to(tl.float32) + block.to(tl.float32)).to(out_ptr.dtype.element_ty)
++    out = (res.to(tl.float32) + block.to(tl.float32)).to(y_ptr.dtype.element_ty)
+     if inj_ptr is None:
+         w = tl.load(w_ptr + w_offs, mask_inner, other=0.0)
+-    tl.store(out_ptr + row * stride_out + offs, out, mask=mask_inner)
++    if out_ptr is not None:
++        tl.store(out_ptr + row * stride_out + offs, out, mask=mask_inner)
+ 
+     out = out.to(tl.float32)
+     sum_sq = tl.sum(tl.sum(out * out, axis=1), axis=0)
+@@ -605,7 +606,9 @@
+     norm_weight: torch.Tensor,
+     eps: float,
+     hc_count: int,
+-) -> tuple[torch.Tensor, torch.Tensor]:
++    *,
++    materialize_residual: bool = True,
++) -> tuple[torch.Tensor | None, torch.Tensor]:
+     block_output, shared, shared_gate, stride_shared = _split_block_output(block_output)
+     N, DIM = residual.shape
+     assert DIM % hc_count == 0
+@@ -621,7 +624,7 @@
+ 
+     stride_injection = injection_logits.stride(0) if injection_logits is not None else 0
+ 
+-    out = residual.new_empty(residual.shape)
++    out = residual.new_empty(residual.shape) if materialize_residual else None
+     y = residual.new_empty(residual.shape)
+     BLOCK_SIZE = 512
+     _hc_combine_norm_kernel[(N * hc_count,)](
+@@ -637,7 +640,7 @@
+         residual.stride(0),
+         stride_injection,
+         stride_shared,
+-        out.stride(0),
++        out.stride(0) if out is not None else 0,
+         y.stride(0),
+         hc_dim,
+         hc_count,
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa.py
+@@ -132,6 +132,7 @@
+     BLOCK_N: tl.constexpr,
+     PHYSICAL_BLOCK_STRIDE: tl.constexpr,
+     launch_pdl: tl.constexpr = False,
++    SKIP_EMPTY_SPLITS: tl.constexpr = False,
+ ) -> None:
+     row = tl.program_id(0)
+     kv_head = tl.program_id(1)
+@@ -297,13 +298,17 @@
+             -float("inf"),
+         )
+         partial_row = (split_id * num_rows + row).to(tl.int64)
++        write_output = output_mask
++        if SKIP_EMPTY_SPLITS:
++            # Empty splits retain the -inf LSE below; the merge ignores their vectors.
++            write_output &= split_id < tile_end
+         tl.store(
+             partial_output_ptr
+             + (partial_row * NUM_QUERY_HEADS + first_head + head_offsets[:, None])
+             * HEAD_DIM
+             + dim_offsets[None, :],
+             normalized_output,
+-            mask=output_mask,
++            mask=write_output,
+         )
+         tl.store(
+             partial_lse_ptr + partial_row * NUM_QUERY_HEADS + first_head + head_offsets,
+@@ -330,11 +335,16 @@
+     NUM_SPLITS: tl.constexpr,
+     BLOCK_SPLITS: tl.constexpr,
+     launch_pdl: tl.constexpr = False,
++    SKIP_EMPTY_SPLITS: tl.constexpr = False,
+ ) -> None:
+     row = tl.program_id(0)
+     head = tl.program_id(1)
+     split_offsets = tl.arange(0, BLOCK_SPLITS)
+-    dim_offsets = tl.arange(0, HEAD_DIM)
++    if SKIP_EMPTY_SPLITS:
++        # Chunk the value dimensions so the per-split predicate fits in registers.
++        dim_offsets = tl.program_id(2) * 64 + tl.arange(0, 64)
++    else:
++        dim_offsets = tl.arange(0, HEAD_DIM)
+     split_mask = split_offsets < NUM_SPLITS
+     if launch_pdl:
+         tl.extra.cuda.gdc_wait()
+@@ -349,11 +359,15 @@
+     shifted = tl.where(split_mask & has_values, lse - lse_max, -float("inf"))
+     weights = tl.math.exp2(shifted)
+     denominator = tl.sum(weights, axis=0)
++    partial_mask = split_mask
++    if SKIP_EMPTY_SPLITS:
++        # The producer leaves partial_output unspecified when LSE is -inf.
++        partial_mask &= lse != -float("inf")
+     partial_output = tl.load(
+         partial_output_ptr
+         + (split_rows[:, None] * NUM_QUERY_HEADS + head) * HEAD_DIM
+         + dim_offsets[None, :],
+-        mask=split_mask[:, None],
++        mask=partial_mask[:, None],
+         other=0.0,
+     )
+     merged = tl.sum(partial_output * weights[:, None], axis=0)
+@@ -811,8 +825,12 @@
+         raise ValueError("QSA sparse output must match its query")
+     assert out.dtype == torch.bfloat16 and out.device == q.device
+     assert out.stride(2) == 1
+-    assert output_gate.is_contiguous()
+-    output_gate_view = output_gate.view_as(q)
++    if output_gate.is_contiguous():
++        output_gate_view = output_gate.view_as(q)
++    else:
++        # Native BF16 split-K and merge both index the row and head strides.
++        assert not is_fp8 and output_gate.shape == q.shape and output_gate.stride(2) == 1
++        output_gate_view = output_gate
+     if not q.shape[0]:
+         return out
+ 
+@@ -849,6 +867,18 @@
+         positions=positions,
+         compress_ratio=compress_ratio,
+         valid_counts=valid_counts,
++    )
++
++
++def _skip_empty_sm120_splits(is_fp8, physical_indices, num_splits, num_heads, head_dim):
++    # Limit the change to the BF16 logical split-K profile used by Qwen4 35B.
++    return (
++        num_splits == 33
++        and num_heads == 16
++        and head_dim == 256
++        and not is_fp8
++        and not physical_indices
++        and _is_sm120()
+     )
+ 
+ 
+@@ -887,6 +917,9 @@
+         q.shape[0], k_cache.shape[2], use_prefill_config, selection_width, is_fp8
+     )
+ 
++    skip_empty = _skip_empty_sm120_splits(
++        is_fp8, physical_indices, num_splits, q.shape[1], q.shape[2]
++    )
+     # Split=1 writes output directly and compiles out all workspace accesses.
+     if num_splits == 1:
+         partial_output = out
+@@ -956,11 +989,13 @@
+         num_warps=partial_warps,
+         num_stages=2,
+         launch_pdl=use_pdl,
++        SKIP_EMPTY_SPLITS=skip_empty,
+     )
+     if num_splits == 1:
+         return out
+ 
+-    _qsa_merge_splitk_kernel[(q.shape[0], q.shape[1])](
++    merge_grid = (q.shape[0], q.shape[1], q.shape[2] // 64 if skip_empty else 1)
++    _qsa_merge_splitk_kernel[merge_grid](
+         partial_output,
+         partial_lse,
+         out,
+@@ -977,6 +1012,7 @@
+         num_warps=2,
+         num_stages=1,
+         launch_pdl=use_pdl,
++        SKIP_EMPTY_SPLITS=skip_empty,
+     )
+     return out
+ 
+@@ -1071,6 +1107,9 @@
+ 
+     warmed: list[tuple[int | str, ...]] = []
+     for block_n, warps, num_tiles, num_splits in sorted(profiles):
++        skip_empty = _skip_empty_sm120_splits(
++            is_fp8, physical_indices, num_splits, num_query_heads, head_dim
++        )
+         if num_splits == 1:
+             partial_output_ptr = output_ptr
+             partial_lse_ptr = output_ptr
+@@ -1133,6 +1172,7 @@
+             num_warps=warps,
+             num_stages=2,
+             launch_pdl=use_pdl,
++            SKIP_EMPTY_SPLITS=skip_empty,
+             grid=(num_rows, num_kv_heads, num_splits),
+         )
+         if num_splits > 1:
+@@ -1153,7 +1193,8 @@
+                 num_warps=2,
+                 num_stages=1,
+                 launch_pdl=use_pdl,
+-                grid=(num_rows, num_query_heads),
++                SKIP_EMPTY_SPLITS=skip_empty,
++                grid=(num_rows, num_query_heads, head_dim // 64 if skip_empty else 1),
+             )
+         warmed.append((block_n, num_splits, warps))
+     return tuple(warmed)
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py
+@@ -177,6 +177,7 @@
+     MAIN_D: tl.constexpr,
+     MAIN_PAGE_SIZE: tl.constexpr,
+     MAIN_NVFP4: tl.constexpr,
++    COPY_MAIN_GATE: tl.constexpr = True,
+     launch_pdl: tl.constexpr = False,
+ ):
+     if launch_pdl:
+@@ -257,8 +258,9 @@
+             out = (token * MAIN_HQ + head) * MAIN_D
+             # Unit scale for FP8: normalized Q is far inside e4m3's range.
+             _store_rotated(main_q_out_ptr + out, y, o1, o2, 1.0)
+-            gate = tl.load(src + MAIN_D + dims)
+-            tl.store(main_gate_out_ptr + out + dims, gate)
++            if COPY_MAIN_GATE:
++                gate = tl.load(src + MAIN_D + dims)
++                tl.store(main_gate_out_ptr + out + dims, gate)
+         return
+     # K work occupies the first programs; the remaining programs tile Q. This
+     # keeps both paths in one launch while leaving their register shapes
+@@ -563,6 +565,7 @@
+     main_k_scale: float,
+     main_v_scale: float,
+     main_nvfp4: bool = False,
++    view_main_gate: bool = False,
+ ) -> tuple[torch.Tensor, torch.Tensor]:
+     """Normalize Q, compress K, then update the circular raw state.
+ 
+@@ -574,9 +577,15 @@
+     main_head_dim = main_q_norm_weight.numel()
+     num_main_kv_heads = main_kv_cache.shape[2]
+     num_main_q_heads = main_qkv.shape[1] // (2 * main_head_dim) - num_main_kv_heads
+-    main_gate_out = main_qkv.new_empty(num_tokens, num_main_q_heads, main_head_dim)
++    main_shape = (num_tokens, num_main_q_heads, main_head_dim)
+     main_q_dtype = torch.bfloat16 if main_nvfp4 else main_kv_cache.dtype
+-    main_q_out = torch.empty_like(main_gate_out, dtype=main_q_dtype)
++    main_q_out = main_qkv.new_empty(main_shape, dtype=main_q_dtype)
++    if view_main_gate:
++        main_qg = main_qkv[:, : 2 * num_main_q_heads * main_head_dim]
++        head_pairs = main_qg.unflatten(1, (num_main_q_heads, 2, main_head_dim))
++        main_gate_out = head_pairs[:, :, 1, :]
++    else:
++        main_gate_out = main_qkv.new_empty(main_shape)
+     if num_tokens == 0:
+         return main_q_out, main_gate_out
+     num_q_heads, head_dim = q_out.shape[1:]
+@@ -681,6 +690,7 @@
+         MAIN_HK=num_main_kv_heads,
+         MAIN_D=main_head_dim,
+         MAIN_NVFP4=main_nvfp4,
++        COPY_MAIN_GATE=not view_main_gate,
+         MAIN_PAGE_SIZE=main_kv_cache.shape[1],
+         launch_pdl=use_pdl,
+         num_warps=1,
+--- a/vllm/models/qwen4_exp/nvidia/qsa.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa.py
+@@ -1068,6 +1068,16 @@
+                 num_tokens, slot_mapping.shape[0]
+             )
+             main_kv_cache = self.impl.kv_view(resident)
++        # Only the native BF16 decode consumer below accepts a strided gate.
++        view_main_gate = (
++            self.use_fused_qsa_prepare
++            and self.index_group is None
++            and isinstance(main_metadata, Qwen4ExpQSANvidiaMetadata)
++            and main_metadata.num_decode_tokens == num_tokens
++            and main_metadata.max_query_len == 1
++            and self.kv_cache_torch_dtype == torch.bfloat16
++            and current_platform.get_device_capability() == (12, 0)
++        )
+         selected, main_outputs = self.indexer(
+             projected_qk,
+             positions,
+@@ -1076,6 +1086,7 @@
+             qkv=qkv,
+             slot_mapping=slot_mapping,
+             main_kv_cache=main_kv_cache,
++            view_main_gate=view_main_gate,
+         )
+         if selected.shape != (num_tokens, self.indexer.block_topk):
+             raise RuntimeError("QSA indexer returned an invalid selection shape")
+--- a/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
+@@ -229,6 +229,7 @@
+         qkv: torch.Tensor | None = None,
+         slot_mapping: torch.Tensor | None = None,
+         main_kv_cache: torch.Tensor | None = None,
++        view_main_gate: bool = False,
+     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | None]:
+         """Update indexer caches and select compressed blocks from pre-projected Q/K.
+ 
+@@ -328,6 +329,7 @@
+                 main_k_scale=attn._k_scale_float,
+                 main_v_scale=attn._v_scale_float,
+                 main_nvfp4=attn.kv_cache_dtype == "nvfp4",
++                view_main_gate=view_main_gate,
+             )
+         else:
+             # Unfused reference path
+--- a/vllm/tokenizers/detokenizer_utils.py
++++ b/vllm/tokenizers/detokenizer_utils.py
+@@ -19,6 +19,8 @@
+     output_tokens: list[str],
+     skip_special_tokens: bool,
+     spaces_between_special_tokens: bool,
++    *,
++    added_vocab: dict[str, int] | None = None,
+ ) -> str:
+     # Adapted from
+     # https://github.com/huggingface/transformers/blob/v4.28.0/src/transformers/tokenization_utils.py#L921
+@@ -31,7 +33,8 @@
+     sub_texts: list[str] = []
+     current_sub_text: list[str] = []
+     convert_tokens_to_string = tokenizer.convert_tokens_to_string
+-    added_vocab_set = set(tokenizer.get_added_vocab())
++    if added_vocab is None:
++        added_vocab = tokenizer.get_added_vocab()
+     all_special_tokens = (
+         set(tokenizer.all_special_tokens) if skip_special_tokens else ()
+     )
+@@ -40,7 +43,7 @@
+         # Use precomputed set for skip-special check
+         if token in all_special_tokens:
+             continue
+-        if token in added_vocab_set:
++        if token in added_vocab:
+             if current_sub_text:
+                 sub_texts.append(convert_tokens_to_string(current_sub_text))
+                 current_sub_text.clear()
+@@ -245,7 +248,8 @@
+     # The prefix text is necessary only to defeat cleanup algorithms in
+     # the decode which decide to add a space or not depending on the
+     # surrounding ids.
+-    if tokenizer.is_fast or not tokenizer.get_added_vocab():
++    added_vocab = None if tokenizer.is_fast else tokenizer.get_added_vocab()
++    if not added_vocab:
+         prefix_text = tokenizer.convert_tokens_to_string(
+             output_tokens[prefix_offset - window_start : read_offset - window_start]
+         )
+@@ -258,12 +262,14 @@
+             output_tokens[prefix_offset - window_start : read_offset - window_start],
+             skip_special_tokens=skip_special_tokens,
+             spaces_between_special_tokens=spaces_between_special_tokens,
++            added_vocab=added_vocab,
+         )
+         new_text = _convert_tokens_to_string_with_added_encoders(
+             tokenizer,
+             output_tokens[prefix_offset - window_start :],
+             skip_special_tokens=skip_special_tokens,
+             spaces_between_special_tokens=spaces_between_special_tokens,
++            added_vocab=added_vocab,
+         )
+ 
+     if len(new_text) <= len(prefix_text) or new_text.endswith("�"):
+--- a/vllm/v1/worker/gpu/input_batch.py
++++ b/vllm/v1/worker/gpu/input_batch.py
+@@ -521,6 +521,7 @@
+     cu_num_logits_ptr,
+     idx_mapping_ptr,
+     prefill_len_ptr,
++    SINGLE_SAMPLE: tl.constexpr,
+ ):
+     batch_idx = tl.program_id(0)
+     req_state_idx = tl.load(idx_mapping_ptr + batch_idx)
+@@ -529,7 +530,10 @@
+     prefill_len = tl.load(prefill_len_ptr + req_state_idx)
+     is_chunked_prefilling = seq_len < prefill_len
+ 
+-    num_sampled = tl.load(num_sampled_ptr + batch_idx)
++    if SINGLE_SAMPLE:
++        num_sampled = 1
++    else:
++        num_sampled = tl.load(num_sampled_ptr + batch_idx)
+     num_sampled = tl.where(is_chunked_prefilling, 0, num_sampled)
+     tl.store(num_sampled_ptr + batch_idx, num_sampled)
+ 
+@@ -543,13 +547,16 @@
+ 
+ 
+ def get_num_sampled_and_rejected(
+-    num_sampled: torch.Tensor,
++    num_sampled: torch.Tensor | None,
+     seq_lens: torch.Tensor,
+     cu_num_logits: torch.Tensor,
+     idx_mapping: torch.Tensor,
+     prefill_len: torch.Tensor,
+ ) -> tuple[torch.Tensor, torch.Tensor]:
+     num_reqs = idx_mapping.shape[0]
++    single_sample = num_sampled is None
++    if num_sampled is None:
++        num_sampled = seq_lens.new_empty((num_reqs,))
+     num_rejected = torch.empty_like(num_sampled)
+     _get_num_sampled_and_rejected_kernel[(num_reqs,)](
+         num_sampled,
+@@ -558,6 +565,7 @@
+         cu_num_logits,
+         idx_mapping,
+         prefill_len,
++        SINGLE_SAMPLE=single_sample,
+     )
+     return num_sampled, num_rejected
+ 
+--- a/vllm/v1/worker/gpu/sample/sampler.py
++++ b/vllm/v1/worker/gpu/sample/sampler.py
+@@ -188,7 +188,7 @@
+         # (seq_len < prefill_len) which aren't done prefilling and produce no
+         # output token. num_rejected is always 0 here (one logit per request).
+         num_sampled, num_rejected = get_num_sampled_and_rejected(
+-            input_batch.seq_lens.new_ones(input_batch.num_reqs),
++            None,
+             input_batch.seq_lens,
+             input_batch.cu_num_logits,
+             input_batch.idx_mapping,
+--- a/vllm/v1/worker/gpu/sample/states.py
++++ b/vllm/v1/worker/gpu/sample/states.py
+@@ -107,10 +107,15 @@
+         expanded_idx_mapping: torch.Tensor,
+         idx_mapping_np: np.ndarray,
+     ) -> tuple[torch.Tensor | None, torch.Tensor | None]:
+-        top_k_np = self.top_k.np[idx_mapping_np]
+-        top_p_np = self.top_p.np[idx_mapping_np]
+-        do_top_k = np.any(top_k_np != self.vocab_size)
+-        do_top_p = np.any(top_p_np != 1.0)
++        if idx_mapping_np.shape == (1,):
++            req_idx = idx_mapping_np[0]
++            do_top_k = int(self.top_k.np[req_idx]) != self.vocab_size
++            do_top_p = float(self.top_p.np[req_idx]) != 1.0
++        else:
++            top_k_np = self.top_k.np[idx_mapping_np]
++            top_p_np = self.top_p.np[idx_mapping_np]
++            do_top_k = np.any(top_k_np != self.vocab_size)
++            do_top_p = np.any(top_p_np != 1.0)
+         top_k = self.top_k.gpu[expanded_idx_mapping] if do_top_k else None
+         top_p = self.top_p.gpu[expanded_idx_mapping] if do_top_p else None
+         return top_k, top_p

@@ -1,0 +1,13 @@
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 54b30f8..72b6979 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -2373,7 +2373,7 @@ int llama_context::decode(const llama_batch_ext & batch_inp) {
+     }
+     const bool write_h_nextn = cparams.embeddings_nextn_dev && h_nextn_dev != nullptr;
+     if (write_h_nextn && ev_h_nextn_read_recorded) {
+-        ggml_backend_event_wait(h_nextn_backend, ev_h_nextn_read.get());
++        ggml_backend_event_synchronize(ev_h_nextn_read.get());
+     }
+ 
+     do {

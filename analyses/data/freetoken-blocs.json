@@ -1,0 +1,66 @@
+{
+  "meaning": "Chronological groups of eight target AR tokens, same request, all phases==1, no shared expert.",
+  "blocks": 1479,
+  "segments": 241,
+  "union7_per_layer_mean": 41.89141029975209,
+  "union8_per_layer_mean": 45.99970419202163,
+  "marginal8_per_layer_mean": 4.108293892269551,
+  "marginal8_per_layer_p10_p50_p90": [
+    2.3958333333333335,
+    4.0,
+    6.0
+  ],
+  "shuffled_mean_marginal_per_layer_median": 4.574374577417173,
+  "shuffled_mean_marginal_range": [
+    4.509874352039667,
+    4.65308767185035
+  ],
+  "n_shuffles": 39,
+  "by_run": {
+    "batch-002a": {
+      "blocks": 201,
+      "mean_union7_per_layer": 40.15619817578773,
+      "mean_marginal8_per_layer": 3.787417081260365
+    },
+    "batch-002b": {
+      "blocks": 139,
+      "mean_union7_per_layer": 41.45278776978417,
+      "mean_marginal8_per_layer": 4.029676258992805
+    },
+    "batch-002b-p2": {
+      "blocks": 148,
+      "mean_union7_per_layer": 42.34557995495496,
+      "mean_marginal8_per_layer": 4.211148648648648
+    },
+    "batch-002b-p3": {
+      "blocks": 80,
+      "mean_union7_per_layer": 44.03333333333333,
+      "mean_marginal8_per_layer": 4.247916666666667
+    },
+    "batch-003-p1": {
+      "blocks": 209,
+      "mean_union7_per_layer": 42.644338118022326,
+      "mean_marginal8_per_layer": 4.304625199362041
+    },
+    "batch-003-p2": {
+      "blocks": 149,
+      "mean_union7_per_layer": 43.09535794183446,
+      "mean_marginal8_per_layer": 4.295302013422819
+    },
+    "batch-003-p3": {
+      "blocks": 108,
+      "mean_union7_per_layer": 41.182677469135804,
+      "mean_marginal8_per_layer": 4.000578703703703
+    },
+    "batch-003-p4": {
+      "blocks": 152,
+      "mean_union7_per_layer": 41.71422697368421,
+      "mean_marginal8_per_layer": 3.997532894736842
+    },
+    "batch-003-p5": {
+      "blocks": 293,
+      "mean_union7_per_layer": 41.67946530147895,
+      "mean_marginal8_per_layer": 4.137656427758817
+    }
+  }
+}

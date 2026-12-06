@@ -1,0 +1,706 @@
+{
+  "all_observed": {
+    "all": {
+      "assistant_turns": 70,
+      "output_tokens": 14966,
+      "reasoning_tokens": 7457,
+      "greedy_verification_rounds": 14896,
+      "policies": {
+        "fixe": {
+          "tours": 9793,
+          "positions": 39172,
+          "K3": 9793,
+          "absence_tours": 5446,
+          "absence_utiles": 4,
+          "absence_tokens_supplementaires": 4,
+          "motif_tours": 4347,
+          "motif_utiles": 2346,
+          "motif_tokens_supplementaires": 5099
+        },
+        "motif": {
+          "tours": 9797,
+          "positions": 22850,
+          "K3": 4351
+        },
+        "file1": {
+          "tours": 10677,
+          "positions": 26184,
+          "K3": 5169
+        },
+        "file2": {
+          "tours": 10842,
+          "positions": 26634,
+          "K3": 5264
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 4347,
+          "advance_gt_one": 2346,
+          "frequency": 0.5396825396825397,
+          "extra": 5099,
+          "extra_per_round": 1.1729928686450426
+        },
+        "absence": {
+          "rounds": 5446,
+          "advance_gt_one": 4,
+          "frequency": 0.0007344840249724568,
+          "extra": 4,
+          "extra_per_round": 0.0007344840249724568
+        }
+      }
+    },
+    "court-ambre": {
+      "assistant_turns": 8,
+      "output_tokens": 1990,
+      "reasoning_tokens": 960,
+      "greedy_verification_rounds": 1982,
+      "policies": {
+        "fixe": {
+          "tours": 1420,
+          "positions": 5680,
+          "K3": 1420,
+          "absence_tours": 882,
+          "absence_utiles": 0,
+          "absence_tokens_supplementaires": 0,
+          "motif_tours": 538,
+          "motif_utiles": 270,
+          "motif_tokens_supplementaires": 562
+        },
+        "motif": {
+          "tours": 1420,
+          "positions": 3034,
+          "K3": 538
+        },
+        "file1": {
+          "tours": 1550,
+          "positions": 3536,
+          "K3": 662
+        },
+        "file2": {
+          "tours": 1606,
+          "positions": 3736,
+          "K3": 710
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 538,
+          "advance_gt_one": 270,
+          "frequency": 0.5018587360594795,
+          "extra": 562,
+          "extra_per_round": 1.0446096654275092
+        },
+        "absence": {
+          "rounds": 882,
+          "advance_gt_one": 0,
+          "frequency": 0.0,
+          "extra": 0,
+          "extra_per_round": 0.0
+        }
+      }
+    },
+    "court": {
+      "assistant_turns": 18,
+      "output_tokens": 4579,
+      "reasoning_tokens": 2566,
+      "greedy_verification_rounds": 4561,
+      "policies": {
+        "fixe": {
+          "tours": 3327,
+          "positions": 13308,
+          "K3": 3327,
+          "absence_tours": 2155,
+          "absence_utiles": 4,
+          "absence_tokens_supplementaires": 4,
+          "motif_tours": 1172,
+          "motif_utiles": 584,
+          "motif_tokens_supplementaires": 1230
+        },
+        "motif": {
+          "tours": 3331,
+          "positions": 6859,
+          "K3": 1176
+        },
+        "file1": {
+          "tours": 3603,
+          "positions": 7905,
+          "K3": 1434
+        },
+        "file2": {
+          "tours": 3709,
+          "positions": 8275,
+          "K3": 1522
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 1172,
+          "advance_gt_one": 584,
+          "frequency": 0.49829351535836175,
+          "extra": 1230,
+          "extra_per_round": 1.0494880546075085
+        },
+        "absence": {
+          "rounds": 2155,
+          "advance_gt_one": 4,
+          "frequency": 0.0018561484918793504,
+          "extra": 4,
+          "extra_per_round": 0.0018561484918793504
+        }
+      }
+    },
+    "court-lilas": {
+      "assistant_turns": 10,
+      "output_tokens": 2589,
+      "reasoning_tokens": 1606,
+      "greedy_verification_rounds": 2579,
+      "policies": {
+        "fixe": {
+          "tours": 1907,
+          "positions": 7628,
+          "K3": 1907,
+          "absence_tours": 1273,
+          "absence_utiles": 4,
+          "absence_tokens_supplementaires": 4,
+          "motif_tours": 634,
+          "motif_utiles": 314,
+          "motif_tokens_supplementaires": 668
+        },
+        "motif": {
+          "tours": 1911,
+          "positions": 3825,
+          "K3": 638
+        },
+        "file1": {
+          "tours": 2053,
+          "positions": 4369,
+          "K3": 772
+        },
+        "file2": {
+          "tours": 2103,
+          "positions": 4539,
+          "K3": 812
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 634,
+          "advance_gt_one": 314,
+          "frequency": 0.4952681388012618,
+          "extra": 668,
+          "extra_per_round": 1.053627760252366
+        },
+        "absence": {
+          "rounds": 1273,
+          "advance_gt_one": 4,
+          "frequency": 0.003142183817753339,
+          "extra": 4,
+          "extra_per_round": 0.003142183817753339
+        }
+      }
+    },
+    "long-etain": {
+      "assistant_turns": 20,
+      "output_tokens": 3636,
+      "reasoning_tokens": 1422,
+      "greedy_verification_rounds": 3616,
+      "policies": {
+        "fixe": {
+          "tours": 2265,
+          "positions": 9060,
+          "K3": 2265,
+          "absence_tours": 1174,
+          "absence_utiles": 0,
+          "absence_tokens_supplementaires": 0,
+          "motif_tours": 1091,
+          "motif_utiles": 621,
+          "motif_tokens_supplementaires": 1351
+        },
+        "motif": {
+          "tours": 2265,
+          "positions": 5538,
+          "K3": 1091
+        },
+        "file1": {
+          "tours": 2501,
+          "positions": 6428,
+          "K3": 1309
+        },
+        "file2": {
+          "tours": 2528,
+          "positions": 6476,
+          "K3": 1316
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 1091,
+          "advance_gt_one": 621,
+          "frequency": 0.5692025664527957,
+          "extra": 1351,
+          "extra_per_round": 1.2383134738771768
+        },
+        "absence": {
+          "rounds": 1174,
+          "advance_gt_one": 0,
+          "frequency": 0.0,
+          "extra": 0,
+          "extra_per_round": 0.0
+        }
+      }
+    },
+    "long": {
+      "assistant_turns": 52,
+      "output_tokens": 10387,
+      "reasoning_tokens": 4891,
+      "greedy_verification_rounds": 10335,
+      "policies": {
+        "fixe": {
+          "tours": 6466,
+          "positions": 25864,
+          "K3": 6466,
+          "absence_tours": 3291,
+          "absence_utiles": 0,
+          "absence_tokens_supplementaires": 0,
+          "motif_tours": 3175,
+          "motif_utiles": 1762,
+          "motif_tokens_supplementaires": 3869
+        },
+        "motif": {
+          "tours": 6466,
+          "positions": 15991,
+          "K3": 3175
+        },
+        "file1": {
+          "tours": 7074,
+          "positions": 18279,
+          "K3": 3735
+        },
+        "file2": {
+          "tours": 7133,
+          "positions": 18359,
+          "K3": 3742
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 3175,
+          "advance_gt_one": 1762,
+          "frequency": 0.5549606299212598,
+          "extra": 3869,
+          "extra_per_round": 1.2185826771653543
+        },
+        "absence": {
+          "rounds": 3291,
+          "advance_gt_one": 0,
+          "frequency": 0.0,
+          "extra": 0,
+          "extra_per_round": 0.0
+        }
+      }
+    },
+    "long-opale": {
+      "assistant_turns": 32,
+      "output_tokens": 6751,
+      "reasoning_tokens": 3469,
+      "greedy_verification_rounds": 6719,
+      "policies": {
+        "fixe": {
+          "tours": 4201,
+          "positions": 16804,
+          "K3": 4201,
+          "absence_tours": 2117,
+          "absence_utiles": 0,
+          "absence_tokens_supplementaires": 0,
+          "motif_tours": 2084,
+          "motif_utiles": 1141,
+          "motif_tokens_supplementaires": 2518
+        },
+        "motif": {
+          "tours": 4201,
+          "positions": 10453,
+          "K3": 2084
+        },
+        "file1": {
+          "tours": 4573,
+          "positions": 11851,
+          "K3": 2426
+        },
+        "file2": {
+          "tours": 4605,
+          "positions": 11883,
+          "K3": 2426
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 2084,
+          "advance_gt_one": 1141,
+          "frequency": 0.5475047984644914,
+          "extra": 2518,
+          "extra_per_round": 1.2082533589251438
+        },
+        "absence": {
+          "rounds": 2117,
+          "advance_gt_one": 0,
+          "frequency": 0.0,
+          "extra": 0,
+          "extra_per_round": 0.0
+        }
+      }
+    }
+  },
+  "unique_prompt_output": {
+    "all": {
+      "assistant_turns": 50,
+      "output_tokens": 11232,
+      "reasoning_tokens": 5549,
+      "greedy_verification_rounds": 11182,
+      "policies": {
+        "fixe": {
+          "tours": 7225,
+          "positions": 28900,
+          "K3": 7225,
+          "absence_tours": 3870,
+          "absence_utiles": 2,
+          "absence_tokens_supplementaires": 2,
+          "motif_tours": 3355,
+          "motif_utiles": 1819,
+          "motif_tokens_supplementaires": 3955
+        },
+        "motif": {
+          "tours": 7227,
+          "positions": 17298,
+          "K3": 3357
+        },
+        "file1": {
+          "tours": 7883,
+          "positions": 19793,
+          "K3": 3970
+        },
+        "file2": {
+          "tours": 7984,
+          "positions": 20047,
+          "K3": 4021
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 3355,
+          "advance_gt_one": 1819,
+          "frequency": 0.5421758569299553,
+          "extra": 3955,
+          "extra_per_round": 1.178837555886736
+        },
+        "absence": {
+          "rounds": 3870,
+          "advance_gt_one": 2,
+          "frequency": 0.0005167958656330749,
+          "extra": 2,
+          "extra_per_round": 0.0005167958656330749
+        }
+      }
+    },
+    "court-ambre": {
+      "assistant_turns": 4,
+      "output_tokens": 995,
+      "reasoning_tokens": 480,
+      "greedy_verification_rounds": 991,
+      "policies": {
+        "fixe": {
+          "tours": 710,
+          "positions": 2840,
+          "K3": 710,
+          "absence_tours": 441,
+          "absence_utiles": 0,
+          "absence_tokens_supplementaires": 0,
+          "motif_tours": 269,
+          "motif_utiles": 135,
+          "motif_tokens_supplementaires": 281
+        },
+        "motif": {
+          "tours": 710,
+          "positions": 1517,
+          "K3": 269
+        },
+        "file1": {
+          "tours": 775,
+          "positions": 1768,
+          "K3": 331
+        },
+        "file2": {
+          "tours": 803,
+          "positions": 1868,
+          "K3": 355
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 269,
+          "advance_gt_one": 135,
+          "frequency": 0.5018587360594795,
+          "extra": 281,
+          "extra_per_round": 1.0446096654275092
+        },
+        "absence": {
+          "rounds": 441,
+          "advance_gt_one": 0,
+          "frequency": 0.0,
+          "extra": 0,
+          "extra_per_round": 0.0
+        }
+      }
+    },
+    "court": {
+      "assistant_turns": 10,
+      "output_tokens": 2922,
+      "reasoning_tokens": 1694,
+      "greedy_verification_rounds": 2912,
+      "policies": {
+        "fixe": {
+          "tours": 2132,
+          "positions": 8528,
+          "K3": 2132,
+          "absence_tours": 1390,
+          "absence_utiles": 2,
+          "absence_tokens_supplementaires": 2,
+          "motif_tours": 742,
+          "motif_utiles": 369,
+          "motif_tokens_supplementaires": 778
+        },
+        "motif": {
+          "tours": 2134,
+          "positions": 4366,
+          "K3": 744
+        },
+        "file1": {
+          "tours": 2305,
+          "positions": 5029,
+          "K3": 908
+        },
+        "file2": {
+          "tours": 2375,
+          "positions": 5279,
+          "K3": 968
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 742,
+          "advance_gt_one": 369,
+          "frequency": 0.4973045822102426,
+          "extra": 778,
+          "extra_per_round": 1.0485175202156334
+        },
+        "absence": {
+          "rounds": 1390,
+          "advance_gt_one": 2,
+          "frequency": 0.0014388489208633094,
+          "extra": 2,
+          "extra_per_round": 0.0014388489208633094
+        }
+      }
+    },
+    "court-lilas": {
+      "assistant_turns": 6,
+      "output_tokens": 1927,
+      "reasoning_tokens": 1214,
+      "greedy_verification_rounds": 1921,
+      "policies": {
+        "fixe": {
+          "tours": 1422,
+          "positions": 5688,
+          "K3": 1422,
+          "absence_tours": 949,
+          "absence_utiles": 2,
+          "absence_tokens_supplementaires": 2,
+          "motif_tours": 473,
+          "motif_utiles": 234,
+          "motif_tokens_supplementaires": 497
+        },
+        "motif": {
+          "tours": 1424,
+          "positions": 2849,
+          "K3": 475
+        },
+        "file1": {
+          "tours": 1530,
+          "positions": 3261,
+          "K3": 577
+        },
+        "file2": {
+          "tours": 1572,
+          "positions": 3411,
+          "K3": 613
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 473,
+          "advance_gt_one": 234,
+          "frequency": 0.49471458773784355,
+          "extra": 497,
+          "extra_per_round": 1.0507399577167018
+        },
+        "absence": {
+          "rounds": 949,
+          "advance_gt_one": 2,
+          "frequency": 0.002107481559536354,
+          "extra": 2,
+          "extra_per_round": 0.002107481559536354
+        }
+      }
+    },
+    "long-etain": {
+      "assistant_turns": 11,
+      "output_tokens": 2190,
+      "reasoning_tokens": 808,
+      "greedy_verification_rounds": 2179,
+      "policies": {
+        "fixe": {
+          "tours": 1368,
+          "positions": 5472,
+          "K3": 1368,
+          "absence_tours": 705,
+          "absence_utiles": 0,
+          "absence_tokens_supplementaires": 0,
+          "motif_tours": 663,
+          "motif_utiles": 376,
+          "motif_tokens_supplementaires": 811
+        },
+        "motif": {
+          "tours": 1368,
+          "positions": 3357,
+          "K3": 663
+        },
+        "file1": {
+          "tours": 1508,
+          "positions": 3890,
+          "K3": 794
+        },
+        "file2": {
+          "tours": 1518,
+          "positions": 3897,
+          "K3": 793
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 663,
+          "advance_gt_one": 376,
+          "frequency": 0.5671191553544495,
+          "extra": 811,
+          "extra_per_round": 1.2232277526395174
+        },
+        "absence": {
+          "rounds": 705,
+          "advance_gt_one": 0,
+          "frequency": 0.0,
+          "extra": 0,
+          "extra_per_round": 0.0
+        }
+      }
+    },
+    "long": {
+      "assistant_turns": 40,
+      "output_tokens": 8310,
+      "reasoning_tokens": 3855,
+      "greedy_verification_rounds": 8270,
+      "policies": {
+        "fixe": {
+          "tours": 5093,
+          "positions": 20372,
+          "K3": 5093,
+          "absence_tours": 2480,
+          "absence_utiles": 0,
+          "absence_tokens_supplementaires": 0,
+          "motif_tours": 2613,
+          "motif_utiles": 1450,
+          "motif_tokens_supplementaires": 3177
+        },
+        "motif": {
+          "tours": 5093,
+          "positions": 12932,
+          "K3": 2613
+        },
+        "file1": {
+          "tours": 5578,
+          "positions": 14764,
+          "K3": 3062
+        },
+        "file2": {
+          "tours": 5609,
+          "positions": 14768,
+          "K3": 3053
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 2613,
+          "advance_gt_one": 1450,
+          "frequency": 0.5549177190968235,
+          "extra": 3177,
+          "extra_per_round": 1.2158438576349024
+        },
+        "absence": {
+          "rounds": 2480,
+          "advance_gt_one": 0,
+          "frequency": 0.0,
+          "extra": 0,
+          "extra_per_round": 0.0
+        }
+      }
+    },
+    "long-opale": {
+      "assistant_turns": 29,
+      "output_tokens": 6120,
+      "reasoning_tokens": 3047,
+      "greedy_verification_rounds": 6091,
+      "policies": {
+        "fixe": {
+          "tours": 3725,
+          "positions": 14900,
+          "K3": 3725,
+          "absence_tours": 1775,
+          "absence_utiles": 0,
+          "absence_tokens_supplementaires": 0,
+          "motif_tours": 1950,
+          "motif_utiles": 1074,
+          "motif_tokens_supplementaires": 2366
+        },
+        "motif": {
+          "tours": 3725,
+          "positions": 9575,
+          "K3": 1950
+        },
+        "file1": {
+          "tours": 4070,
+          "positions": 10874,
+          "K3": 2268
+        },
+        "file2": {
+          "tours": 4091,
+          "positions": 10871,
+          "K3": 2260
+        }
+      },
+      "signal_on_fixed_turns": {
+        "motif": {
+          "rounds": 1950,
+          "advance_gt_one": 1074,
+          "frequency": 0.5507692307692308,
+          "extra": 2366,
+          "extra_per_round": 1.2133333333333334
+        },
+        "absence": {
+          "rounds": 1775,
+          "advance_gt_one": 0,
+          "frequency": 0.0,
+          "extra": 0,
+          "extra_per_round": 0.0
+        }
+      }
+    }
+  }
+}

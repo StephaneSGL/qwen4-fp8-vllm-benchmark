@@ -1,0 +1,40 @@
+{
+  "nature": "controle_synthetique",
+  "deux_ordres": {
+    "groupes": {
+      "tokens_analyses": 64,
+      "blocs": 8,
+      "largeur": 8,
+      "experts_distincts_par_bloc": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "moyenne_observee": 8,
+      "moyenne_si_ordre_aleatoire": 43.460410255507654
+    },
+    "alternes": {
+      "tokens_analyses": 64,
+      "blocs": 8,
+      "largeur": 8,
+      "experts_distincts_par_bloc": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "moyenne_observee": 64,
+      "moyenne_si_ordre_aleatoire": 43.460410255507654
+    }
+  },
+  "controle_exhaustif": 15
+}

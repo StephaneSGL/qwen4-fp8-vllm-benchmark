@@ -1,0 +1,44 @@
+{
+  "controle": "CPU, lookup du planning, descripteurs FULL avec tailles de capture 1 et capacité de 8 positions. Aucune exécution de noyau CUDA.",
+  "max_sequences": 1,
+  "k_modele": 7,
+  "descripteurs": {
+    "4": {
+      "largeur_physique_selecteur_cible": 5,
+      "mode_selecteur": "FULL",
+      "forme_brouillon_conservee": 8
+    },
+    "5": {
+      "largeur_physique_selecteur_cible": 6,
+      "mode_selecteur": "FULL",
+      "forme_brouillon_conservee": 8
+    },
+    "6": {
+      "largeur_physique_selecteur_cible": 7,
+      "mode_selecteur": "FULL",
+      "forme_brouillon_conservee": 8
+    },
+    "7": {
+      "largeur_physique_selecteur_cible": 8,
+      "mode_selecteur": "FULL",
+      "forme_brouillon_conservee": 8
+    }
+  },
+  "controle_adaptatif_natif_gpu": {
+    "backend_bloquant": "PleShortConvAttentionBackend",
+    "longueurs_CPU_GPU_differentes_acceptees": false
+  },
+  "source_sha256": {
+    "config/compilation.py": "ff8cb1fe70b0500777acc3e8f31dc58bc86cc5f31220fec56153ecf942413a19",
+    "config/vllm.py": "053652343f08e915865de0fb2c301f22f87077b2b6f26466abf4397f088eb991",
+    "v1/attention/backend.py": "5b3d3840038819eb1c8ab2c75e1a6bf39af0e593ecc18f809cfa247827d239bc",
+    "v1/attention/backends/short_conv_attn.py": "27334de79640f553d53a84ee681c04b0c47eabe8553c514e2e3de530b150c322",
+    "v1/core/sched/async_scheduler.py": "e5bbb50bffd21672493288361160354938fd0c45588ab6ae2197ab7d7dfcba91",
+    "v1/spec_decode/dynamic/utils.py": "7cc7cab06083bb80c6f6d0adafddaf96877a55e765b7da04c70559c95b6b210a",
+    "v1/worker/gpu/attn_utils.py": "5ddb0d4cf01da023c2e300f0bcc80df316b888eb02a12b0ad884ed8cbaa456fa",
+    "v1/worker/gpu/cudagraph_utils.py": "264f4898e359c99d2a0e86d16910fd8837198264d7da4cf9686e0f4d50802217",
+    "v1/worker/gpu/model_runner.py": "522842542a8246ef2eff9cd8fbf7b90de2a17fc8a05babb6c7fec1a93dd4249d",
+    "v1/worker/gpu/spec_decode/dflash/speculator.py": "509a4d2e84f41f3d0e60e23fca634bd0d48680740fc785af094724e55aed4a20",
+    "v1/worker/gpu/spec_decode/dflash2/speculator.py": "4da44961cbf751814360b36137a94366647aa3e0d4106d56f53407b3ab116f80"
+  }
+}

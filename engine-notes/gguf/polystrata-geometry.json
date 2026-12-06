@@ -1,0 +1,21 @@
+{
+  "status": "header_geometry_matches_only",
+  "base_tensors": 882,
+  "draft_tensors": 32,
+  "extra_layer_geometry": {
+    "qwen4exp.attention.recurrent_layers": false,
+    "qwen4exp.attention.compress_ratios": 4
+  },
+  "bytes_or_values_verified": false,
+  "gpu_runtime_verified": false,
+  "revisions": {
+    "checkpoint": "47573dd0a42e3e771d6e204a77ec04cb1ccdbb63",
+    "polystrata": "df2c3ff3002cd8af4c914c7fe4ee21379a5210d3"
+  },
+  "header_bytes_each": 16777216,
+  "sha256": {
+    "main.header": "010fcb3eeb3c7e7aae2194541d6c8c422116936ee8014b2e73567fec2175dcbb",
+    "mtp.header": "7668b1337b83d4963c262ddbc2678ee0f2c1d82abf05b42cd9c11736dd2fb345",
+    "qwen4-external-mtp-geometry.patch": "7ca9f07c53a2f689c6a5ef609e4868cb28f6030ac44193921b947325e0255ce5"
+  }
+}

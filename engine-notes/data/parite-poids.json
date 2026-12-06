@@ -1,0 +1,11 @@
+{
+  "tensor": "model.language_model.layers.0.mlp.experts.0.gate_proj.weight",
+  "weights_count": 1048576,
+  "block_scales": 64,
+  "differing_scales": 62,
+  "differing_decoded_weights": 1006537,
+  "max_abs": 0.02197265625,
+  "relative_l2": 0.02698609258558287,
+  "unchanged_scales_fraction": 0.03125,
+  "check": "CPU, un tenseur réel, poids décodés en FP32 avant/après requantification E8M0"
+}

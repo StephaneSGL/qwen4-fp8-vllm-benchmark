@@ -1,0 +1,118 @@
+--- a/vllm/models/qwen4_exp/nvidia/qsa.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa.py
+@@ -1068,6 +1068,16 @@
+                 num_tokens, slot_mapping.shape[0]
+             )
+             main_kv_cache = self.impl.kv_view(resident)
++        # Only the native BF16 decode consumer below accepts a strided gate.
++        view_main_gate = (
++            self.use_fused_qsa_prepare
++            and self.index_group is None
++            and isinstance(main_metadata, Qwen4ExpQSANvidiaMetadata)
++            and main_metadata.num_decode_tokens == num_tokens
++            and main_metadata.max_query_len == 1
++            and self.kv_cache_torch_dtype == torch.bfloat16
++            and current_platform.get_device_capability() == (12, 0)
++        )
+         selected, main_outputs = self.indexer(
+             projected_qk,
+             positions,
+@@ -1076,6 +1086,7 @@
+             qkv=qkv,
+             slot_mapping=slot_mapping,
+             main_kv_cache=main_kv_cache,
++            view_main_gate=view_main_gate,
+         )
+         if selected.shape != (num_tokens, self.indexer.block_topk):
+             raise RuntimeError("QSA indexer returned an invalid selection shape")
+--- a/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
+@@ -229,6 +229,7 @@
+         qkv: torch.Tensor | None = None,
+         slot_mapping: torch.Tensor | None = None,
+         main_kv_cache: torch.Tensor | None = None,
++        view_main_gate: bool = False,
+     ) -> tuple[torch.Tensor, tuple[torch.Tensor, torch.Tensor] | None]:
+         """Update indexer caches and select compressed blocks from pre-projected Q/K.
+ 
+@@ -328,6 +329,7 @@
+                 main_k_scale=attn._k_scale_float,
+                 main_v_scale=attn._v_scale_float,
+                 main_nvfp4=attn.kv_cache_dtype == "nvfp4",
++                view_main_gate=view_main_gate,
+             )
+         else:
+             # Unfused reference path
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py
+@@ -177,6 +177,7 @@
+     MAIN_D: tl.constexpr,
+     MAIN_PAGE_SIZE: tl.constexpr,
+     MAIN_NVFP4: tl.constexpr,
++    COPY_MAIN_GATE: tl.constexpr = True,
+     launch_pdl: tl.constexpr = False,
+ ):
+     if launch_pdl:
+@@ -257,8 +258,9 @@
+             out = (token * MAIN_HQ + head) * MAIN_D
+             # Unit scale for FP8: normalized Q is far inside e4m3's range.
+             _store_rotated(main_q_out_ptr + out, y, o1, o2, 1.0)
+-            gate = tl.load(src + MAIN_D + dims)
+-            tl.store(main_gate_out_ptr + out + dims, gate)
++            if COPY_MAIN_GATE:
++                gate = tl.load(src + MAIN_D + dims)
++                tl.store(main_gate_out_ptr + out + dims, gate)
+         return
+     # K work occupies the first programs; the remaining programs tile Q. This
+     # keeps both paths in one launch while leaving their register shapes
+@@ -563,6 +565,7 @@
+     main_k_scale: float,
+     main_v_scale: float,
+     main_nvfp4: bool = False,
++    view_main_gate: bool = False,
+ ) -> tuple[torch.Tensor, torch.Tensor]:
+     """Normalize Q, compress K, then update the circular raw state.
+ 
+@@ -574,9 +577,15 @@
+     main_head_dim = main_q_norm_weight.numel()
+     num_main_kv_heads = main_kv_cache.shape[2]
+     num_main_q_heads = main_qkv.shape[1] // (2 * main_head_dim) - num_main_kv_heads
+-    main_gate_out = main_qkv.new_empty(num_tokens, num_main_q_heads, main_head_dim)
++    main_shape = (num_tokens, num_main_q_heads, main_head_dim)
+     main_q_dtype = torch.bfloat16 if main_nvfp4 else main_kv_cache.dtype
+-    main_q_out = torch.empty_like(main_gate_out, dtype=main_q_dtype)
++    main_q_out = main_qkv.new_empty(main_shape, dtype=main_q_dtype)
++    if view_main_gate:
++        main_qg = main_qkv[:, : 2 * num_main_q_heads * main_head_dim]
++        head_pairs = main_qg.unflatten(1, (num_main_q_heads, 2, main_head_dim))
++        main_gate_out = head_pairs[:, :, 1, :]
++    else:
++        main_gate_out = main_qkv.new_empty(main_shape)
+     if num_tokens == 0:
+         return main_q_out, main_gate_out
+     num_q_heads, head_dim = q_out.shape[1:]
+@@ -681,6 +690,7 @@
+         MAIN_HK=num_main_kv_heads,
+         MAIN_D=main_head_dim,
+         MAIN_NVFP4=main_nvfp4,
++        COPY_MAIN_GATE=not view_main_gate,
+         MAIN_PAGE_SIZE=main_kv_cache.shape[1],
+         launch_pdl=use_pdl,
+         num_warps=1,
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa.py
+@@ -811,8 +811,12 @@
+         raise ValueError("QSA sparse output must match its query")
+     assert out.dtype == torch.bfloat16 and out.device == q.device
+     assert out.stride(2) == 1
+-    assert output_gate.is_contiguous()
+-    output_gate_view = output_gate.view_as(q)
++    if output_gate.is_contiguous():
++        output_gate_view = output_gate.view_as(q)
++    else:
++        # Native BF16 split-K and merge both index the row and head strides.
++        assert not is_fp8 and output_gate.shape == q.shape and output_gate.stride(2) == 1
++        output_gate_view = output_gate
+     if not q.shape[0]:
+         return out
+ 

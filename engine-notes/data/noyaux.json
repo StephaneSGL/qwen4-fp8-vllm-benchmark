@@ -1,0 +1,8 @@
+{
+  "sha256_source": "ca599d3e0e8f34213e16d34d0e5ad583212a59b5e080bdd2a6cab801b951c6eb",
+  "triton": "3.6.0",
+  "torch": "2.11.0+cu130",
+  "historiques": 14,
+  "comparaisons": 42,
+  "toutes_identiques": true
+}

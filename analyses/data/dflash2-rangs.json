@@ -1,0 +1,263 @@
+{
+  "période_sha256": "cb16dcd889ce52c267230db1f9ecd400c0c898b14c04f4c4ed0c304f3046741d",
+  "début_après_chauffe_utc": "2026-12-06T12:49:23.313220+00:00",
+  "fin_après_4_épisodes_utc": "2026-12-06T12:49:59.825101+00:00",
+  "fenetres": [
+    {
+      "utc": "2026-12-06T12:49:27+00:00",
+      "intervalle_logger_entre_les_bornes_des_episodes": false,
+      "tours": 292,
+      "proposes": 2044,
+      "acceptes": 693,
+      "acceptes_par_rang": [
+        215,
+        152,
+        114,
+        78,
+        63,
+        42,
+        29
+      ],
+      "distribution_longueur_acceptee_0_a_7": [
+        77,
+        63,
+        38,
+        36,
+        15,
+        21,
+        13,
+        29
+      ]
+    },
+    {
+      "utc": "2026-12-06T12:49:37+00:00",
+      "intervalle_logger_entre_les_bornes_des_episodes": true,
+      "tours": 635,
+      "proposes": 4445,
+      "acceptes": 1521,
+      "acceptes_par_rang": [
+        465,
+        339,
+        245,
+        180,
+        131,
+        92,
+        69
+      ],
+      "distribution_longueur_acceptee_0_a_7": [
+        170,
+        126,
+        94,
+        65,
+        49,
+        39,
+        23,
+        69
+      ]
+    },
+    {
+      "utc": "2026-12-06T12:49:47+00:00",
+      "intervalle_logger_entre_les_bornes_des_episodes": true,
+      "tours": 636,
+      "proposes": 4452,
+      "acceptes": 1809,
+      "acceptes_par_rang": [
+        473,
+        382,
+        292,
+        226,
+        182,
+        147,
+        107
+      ],
+      "distribution_longueur_acceptee_0_a_7": [
+        163,
+        91,
+        90,
+        66,
+        44,
+        35,
+        40,
+        107
+      ]
+    },
+    {
+      "utc": "2026-12-06T12:49:57+00:00",
+      "intervalle_logger_entre_les_bornes_des_episodes": true,
+      "tours": 643,
+      "proposes": 4501,
+      "acceptes": 1821,
+      "acceptes_par_rang": [
+        488,
+        385,
+        292,
+        228,
+        179,
+        139,
+        110
+      ],
+      "distribution_longueur_acceptee_0_a_7": [
+        155,
+        103,
+        93,
+        64,
+        49,
+        40,
+        29,
+        110
+      ]
+    }
+  ],
+  "quatre_episodes_compteurs_exacts": [
+    {
+      "dossier": "court-ambre",
+      "tours": 360,
+      "proposes": 2520,
+      "acceptes": 973,
+      "acceptes_par_tour": 2.702777777777778
+    },
+    {
+      "dossier": "court-lilas",
+      "tours": 385,
+      "proposes": 2695,
+      "acceptes": 937,
+      "acceptes_par_tour": 2.433766233766234
+    },
+    {
+      "dossier": "long-etain",
+      "tours": 575,
+      "proposes": 4025,
+      "acceptes": 1631,
+      "acceptes_par_tour": 2.836521739130435
+    },
+    {
+      "dossier": "long-opale",
+      "tours": 952,
+      "proposes": 6664,
+      "acceptes": 2632,
+      "acceptes_par_tour": 2.764705882352941
+    }
+  ],
+  "quatre_fenetres_dont_une_chevauche_chauffe": {
+    "tours": 2206,
+    "acceptes": 5844,
+    "acceptes_par_rang": [
+      1641,
+      1258,
+      943,
+      712,
+      555,
+      420,
+      315
+    ],
+    "proba_prefixe_accepte_jusqua_ce_rang": [
+      0.7438803263825929,
+      0.5702629193109701,
+      0.4274705349048051,
+      0.3227561196736174,
+      0.2515865820489574,
+      0.19038984587488667,
+      0.142792384406165
+    ],
+    "seuils_sur_memes_departs": [
+      {
+        "plafond_verifie": 1,
+        "positions_cibles_nominales": 2,
+        "acceptes_ecartes_sur_memes_departs": 4203,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 52.2111801242236
+      },
+      {
+        "plafond_verifie": 2,
+        "positions_cibles_nominales": 3,
+        "acceptes_ecartes_sur_memes_departs": 2945,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 36.58385093167702
+      },
+      {
+        "plafond_verifie": 3,
+        "positions_cibles_nominales": 4,
+        "acceptes_ecartes_sur_memes_departs": 2002,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 24.869565217391305
+      },
+      {
+        "plafond_verifie": 4,
+        "positions_cibles_nominales": 5,
+        "acceptes_ecartes_sur_memes_departs": 1290,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 16.024844720496894
+      },
+      {
+        "plafond_verifie": 5,
+        "positions_cibles_nominales": 6,
+        "acceptes_ecartes_sur_memes_departs": 735,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 9.130434782608695
+      },
+      {
+        "plafond_verifie": 6,
+        "positions_cibles_nominales": 7,
+        "acceptes_ecartes_sur_memes_departs": 315,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 3.9130434782608696
+      }
+    ]
+  },
+  "trois_fenetres_internes": {
+    "tours": 1914,
+    "acceptes": 5151,
+    "acceptes_par_rang": [
+      1426,
+      1106,
+      829,
+      634,
+      492,
+      378,
+      286
+    ],
+    "proba_prefixe_accepte_jusqua_ce_rang": [
+      0.7450365726227796,
+      0.5778474399164054,
+      0.4331243469174504,
+      0.33124346917450365,
+      0.25705329153605017,
+      0.1974921630094044,
+      0.14942528735632185
+    ],
+    "seuils_sur_memes_departs": [
+      {
+        "plafond_verifie": 1,
+        "positions_cibles_nominales": 2,
+        "acceptes_ecartes_sur_memes_departs": 3725,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 52.724699221514506
+      },
+      {
+        "plafond_verifie": 2,
+        "positions_cibles_nominales": 3,
+        "acceptes_ecartes_sur_memes_departs": 2619,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 37.07006369426752
+      },
+      {
+        "plafond_verifie": 3,
+        "positions_cibles_nominales": 4,
+        "acceptes_ecartes_sur_memes_departs": 1790,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 25.336164189667375
+      },
+      {
+        "plafond_verifie": 4,
+        "positions_cibles_nominales": 5,
+        "acceptes_ecartes_sur_memes_departs": 1156,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 16.362349610757253
+      },
+      {
+        "plafond_verifie": 5,
+        "positions_cibles_nominales": 6,
+        "acceptes_ecartes_sur_memes_departs": 664,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 9.398443029016278
+      },
+      {
+        "plafond_verifie": 6,
+        "positions_cibles_nominales": 7,
+        "acceptes_ecartes_sur_memes_departs": 286,
+        "reduction_minimale_cout_tour_pour_equilibre_pct": 4.0481245576786975
+      }
+    ]
+  },
+  "hypothese_seuil": "Pertes sur les débuts de tour observés en conservant les mêmes sept prédictions. Rendement de référence = 1 ancre + longueur acceptée. Les arrêts de génération, nouveaux points de départ et frais réels ne sont pas rejoués.",
+  "portee": "Les fenêtres des journaux ont des frontières temporelles distinctes des épisodes. Les sept séries Prometheus n’ont pas été conservées à chaque frontière de dossier."
+}

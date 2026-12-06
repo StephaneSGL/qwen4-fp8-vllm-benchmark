@@ -1,0 +1,115 @@
+{
+  "machine": "QEMU q35 x86-64, TCG, SMM, 256 Mio, 1 vCPU, aucun réseau",
+  "edk2": "2970e5699ba6267f3384ffab20f96647578aebc8",
+  "qemu": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+  "gcc": "13.3.0",
+  "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+  "ovmf_code": "OVMF_CODE_4M.secboot.fd",
+  "sha256_code_ovmf": "1286f2a3217d09b374d05951355d7a561c8bacecd74845c8a1fbb71a48c0de8d",
+  "sha256_diagnostic_c": "31f1b1088a8b7dbccfc9b805fdc27549267b041e2278617c6ce64eedbe6e83cb",
+  "sha256_application_livree": "0c2eed45d7fb936282f0f557196861d524b0ccabb2e56b3c93b2513957fb5f35",
+  "octets_application_livree": 2112,
+  "recompilation_identique": true,
+  "modeles_et_binaire_intacts": true,
+  "tests": {
+    "vide_non_signe": {
+      "modele_variables": "OVMF_VARS_4M.fd",
+      "sha256_modele": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+      "sha256_efi_charge": "0c2eed45d7fb936282f0f557196861d524b0ccabb2e56b3c93b2513957fb5f35",
+      "application_executee": true,
+      "lecture_achevee": true,
+      "rejet_ovmf": false,
+      "valeurs_lues": {
+        "FirmwareVendor": "Ubuntu distribution of EDK II",
+        "FirmwareRevision": "0x00010000",
+        "UefiRevision": "0x00020046",
+        "SecureBoot": "0",
+        "SetupMode": "1"
+      },
+      "valide": true
+    },
+    "microsoft_non_signe": {
+      "modele_variables": "OVMF_VARS_4M.ms.fd",
+      "sha256_modele": "a9b2b13aba3d4629593913471af7545bd8eef1d414f33cab4c86fff7d5bc09b9",
+      "sha256_efi_charge": "0c2eed45d7fb936282f0f557196861d524b0ccabb2e56b3c93b2513957fb5f35",
+      "application_executee": false,
+      "lecture_achevee": false,
+      "rejet_ovmf": true,
+      "valeurs_lues": null,
+      "valide": true
+    },
+    "pedagogique_non_signe": {
+      "modele_variables": "OVMF_VARS_4M.snakeoil.fd",
+      "sha256_modele": "e25af2aa8aa3e36e387875eda74249a553bdeb8e18e360b8528f1e029b375f6b",
+      "sha256_efi_charge": "0c2eed45d7fb936282f0f557196861d524b0ccabb2e56b3c93b2513957fb5f35",
+      "application_executee": false,
+      "lecture_achevee": false,
+      "rejet_ovmf": true,
+      "valeurs_lues": null,
+      "valide": true
+    },
+    "pedagogique_signe": {
+      "modele_variables": "OVMF_VARS_4M.snakeoil.fd",
+      "sha256_modele": "e25af2aa8aa3e36e387875eda74249a553bdeb8e18e360b8528f1e029b375f6b",
+      "sha256_efi_charge": "382166a98584c7650dae4552ac0662d460028ff08a855babda7ab9ef525b72fc",
+      "application_executee": true,
+      "lecture_achevee": true,
+      "rejet_ovmf": false,
+      "valeurs_lues": {
+        "FirmwareVendor": "Ubuntu distribution of EDK II",
+        "FirmwareRevision": "0x00010000",
+        "UefiRevision": "0x00020046",
+        "SecureBoot": "1",
+        "SetupMode": "0"
+      },
+      "valide": true
+    }
+  },
+  "firmware_q35": {
+    "machine": "q35",
+    "acceleration": "tcg",
+    "attached_guest_disks": 0,
+    "network": false,
+    "qemu_version": "QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+    "files": {
+      "OVMF.fd": {
+        "bytes": 4194304,
+        "sha256": "aab38d13ebfbe927b91c99cebcfa63b47be449a0e9f0a4e4b8e77229308f4f38"
+      },
+      "OVMF_CODE.fd": {
+        "bytes": 3653632,
+        "sha256": "2987b3a5aeb1a907faceabfa0c85e5452b26f8ac34485b5c9884d5ce5d09bef6"
+      },
+      "OVMF_VARS.fd": {
+        "bytes": 540672,
+        "sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+      }
+    },
+    "diagnostic": [
+      "UEFI-DIAG-BEGIN",
+      "FirmwareVendor=EDK II",
+      "FirmwareRevision=0x00010000",
+      "UefiRevision=0x00020046",
+      "SecureBoot=0",
+      "SetupMode=1",
+      "UEFI-DIAG-END"
+    ],
+    "full_image_equal_to_vars_followed_by_code": true,
+    "independent_boots": 2,
+    "consistent_boot_path_and_diagnostics": true
+  },
+  "integration_fv": {
+    "fv": "DXEFV",
+    "fv_guid": "7CB8BDC9-F8EB-4F34-AAEA-3EE4AF6516A1",
+    "application_guid": "4A4654D3-334B-4BDF-9CAD-DF6AE7B92670",
+    "ffs_offset": 5412704,
+    "ffs_type": "EFI_FV_FILETYPE_APPLICATION",
+    "ffs_bytes": 16458,
+    "ffs_sha256": "330555282659e68c28a54a46dd35b4f6f973df77fca5202370e966f57318812a",
+    "pe_section_bytes": 16384,
+    "pe_section_sha256": "d0fb3c902f6f19de9181aa19b9c73cf3f614b4d8dd8ab7fc038d71c4f6b8eeb8",
+    "machine": "x86-64",
+    "subsystem": "EFI_APPLICATION",
+    "source_sha256": "31f1b1088a8b7dbccfc9b805fdc27549267b041e2278617c6ce64eedbe6e83cb"
+  }
+}

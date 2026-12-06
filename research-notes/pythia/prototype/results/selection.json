@@ -1,0 +1,27 @@
+{
+  "A": {
+    "method": "global",
+    "layer": 0,
+    "alpha": 0
+  },
+  "B": {
+    "method": "global",
+    "layer": 3,
+    "alpha": 1
+  },
+  "C": {
+    "method": "global",
+    "layer": 0,
+    "alpha": 0
+  },
+  "D": {
+    "method": "gate",
+    "layer": 0,
+    "alpha": 0
+  },
+  "R": {
+    "method": "random_gate_output",
+    "layer": 0,
+    "alpha": 0
+  }
+}

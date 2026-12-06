@@ -1,0 +1,32 @@
+{
+  "A": {
+    "method": "global",
+    "layer": 0,
+    "alpha": 0
+  },
+  "B": {
+    "method": "global",
+    "layer": 3,
+    "alpha": 1
+  },
+  "C": {
+    "method": "global",
+    "layer": 0,
+    "alpha": 0
+  },
+  "D": {
+    "method": "embedding",
+    "layer": 5,
+    "alpha": 2
+  },
+  "X": {
+    "method": "lexical",
+    "layer": 5,
+    "alpha": 2
+  },
+  "R": {
+    "method": "random",
+    "layer": 5,
+    "alpha": 2
+  }
+}

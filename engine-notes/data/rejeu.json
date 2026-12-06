@@ -1,0 +1,470 @@
+{
+  "A1": {
+    "ngram_gpu_local": {
+      "1": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1558,
+          "tours_economises": 332,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2130937098844672,
+          "pourcentage_tours_economises": 17.566137566137566
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 520,
+          "tours_economises": 236,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.4538461538461538,
+          "pourcentage_tours_economises": 31.21693121693122
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 335,
+          "tours_economises": 43,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.128358208955224,
+          "pourcentage_tours_economises": 11.375661375661375
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 703,
+          "tours_economises": 53,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.0753911806543386,
+          "pourcentage_tours_economises": 7.01058201058201
+        }
+      },
+      "3": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1404,
+          "tours_economises": 486,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.3461538461538463,
+          "pourcentage_tours_economises": 25.714285714285715
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 404,
+          "tours_economises": 352,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.8712871287128714,
+          "pourcentage_tours_economises": 46.560846560846564
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 314,
+          "tours_economises": 64,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2038216560509554,
+          "pourcentage_tours_economises": 16.93121693121693
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 686,
+          "tours_economises": 70,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1020408163265305,
+          "pourcentage_tours_economises": 9.25925925925926
+        }
+      },
+      "5": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1360,
+          "tours_economises": 530,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.3897058823529411,
+          "pourcentage_tours_economises": 28.04232804232804
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 364,
+          "tours_economises": 392,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 2.076923076923077,
+          "pourcentage_tours_economises": 51.851851851851855
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 314,
+          "tours_economises": 64,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2038216560509554,
+          "pourcentage_tours_economises": 16.93121693121693
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 682,
+          "tours_economises": 74,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1085043988269794,
+          "pourcentage_tours_economises": 9.788359788359788
+        }
+      }
+    },
+    "extension_session": {
+      "1": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1490,
+          "tours_economises": 400,
+          "archive_choisie": 182,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2684563758389262,
+          "pourcentage_tours_economises": 21.164021164021165
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 493,
+          "tours_economises": 263,
+          "archive_choisie": 60,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.5334685598377282,
+          "pourcentage_tours_economises": 34.78835978835979
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 321,
+          "tours_economises": 57,
+          "archive_choisie": 39,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1775700934579438,
+          "pourcentage_tours_economises": 15.079365079365079
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 676,
+          "tours_economises": 80,
+          "archive_choisie": 83,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1183431952662721,
+          "pourcentage_tours_economises": 10.582010582010582
+        }
+      },
+      "3": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1305,
+          "tours_economises": 585,
+          "archive_choisie": 145,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.4482758620689655,
+          "pourcentage_tours_economises": 30.952380952380953
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 362,
+          "tours_economises": 394,
+          "archive_choisie": 39,
+          "facteur_cout_max_par_tour_a_l_equilibre": 2.088397790055249,
+          "pourcentage_tours_economises": 52.116402116402114
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 295,
+          "tours_economises": 83,
+          "archive_choisie": 34,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2813559322033898,
+          "pourcentage_tours_economises": 21.95767195767196
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 648,
+          "tours_economises": 108,
+          "archive_choisie": 72,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1666666666666667,
+          "pourcentage_tours_economises": 14.285714285714286
+        }
+      },
+      "5": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1252,
+          "tours_economises": 638,
+          "archive_choisie": 135,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.5095846645367412,
+          "pourcentage_tours_economises": 33.75661375661376
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 318,
+          "tours_economises": 438,
+          "archive_choisie": 33,
+          "facteur_cout_max_par_tour_a_l_equilibre": 2.3773584905660377,
+          "pourcentage_tours_economises": 57.93650793650794
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 292,
+          "tours_economises": 86,
+          "archive_choisie": 32,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2945205479452055,
+          "pourcentage_tours_economises": 22.75132275132275
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 642,
+          "tours_economises": 114,
+          "archive_choisie": 70,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1775700934579438,
+          "pourcentage_tours_economises": 15.079365079365079
+        }
+      }
+    }
+  },
+  "A4": {
+    "ngram_gpu_local": {
+      "1": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1559,
+          "tours_economises": 331,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2123155869146889,
+          "pourcentage_tours_economises": 17.513227513227513
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 520,
+          "tours_economises": 236,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.4538461538461538,
+          "pourcentage_tours_economises": 31.21693121693122
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 336,
+          "tours_economises": 42,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.125,
+          "pourcentage_tours_economises": 11.11111111111111
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 703,
+          "tours_economises": 53,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.0753911806543386,
+          "pourcentage_tours_economises": 7.01058201058201
+        }
+      },
+      "3": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1404,
+          "tours_economises": 486,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.3461538461538463,
+          "pourcentage_tours_economises": 25.714285714285715
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 404,
+          "tours_economises": 352,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.8712871287128714,
+          "pourcentage_tours_economises": 46.560846560846564
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 314,
+          "tours_economises": 64,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2038216560509554,
+          "pourcentage_tours_economises": 16.93121693121693
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 686,
+          "tours_economises": 70,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1020408163265305,
+          "pourcentage_tours_economises": 9.25925925925926
+        }
+      },
+      "5": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1360,
+          "tours_economises": 530,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.3897058823529411,
+          "pourcentage_tours_economises": 28.04232804232804
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 364,
+          "tours_economises": 392,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 2.076923076923077,
+          "pourcentage_tours_economises": 51.851851851851855
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 314,
+          "tours_economises": 64,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2038216560509554,
+          "pourcentage_tours_economises": 16.93121693121693
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 682,
+          "tours_economises": 74,
+          "archive_choisie": 0,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1085043988269794,
+          "pourcentage_tours_economises": 9.788359788359788
+        }
+      }
+    },
+    "extension_session": {
+      "1": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1495,
+          "tours_economises": 395,
+          "archive_choisie": 189,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2642140468227425,
+          "pourcentage_tours_economises": 20.8994708994709
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 493,
+          "tours_economises": 263,
+          "archive_choisie": 60,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.5334685598377282,
+          "pourcentage_tours_economises": 34.78835978835979
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 325,
+          "tours_economises": 53,
+          "archive_choisie": 45,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1630769230769231,
+          "pourcentage_tours_economises": 14.02116402116402
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 677,
+          "tours_economises": 79,
+          "archive_choisie": 84,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1166912850812407,
+          "pourcentage_tours_economises": 10.44973544973545
+        }
+      },
+      "3": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1311,
+          "tours_economises": 579,
+          "archive_choisie": 154,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.4416475972540046,
+          "pourcentage_tours_economises": 30.634920634920636
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 362,
+          "tours_economises": 394,
+          "archive_choisie": 39,
+          "facteur_cout_max_par_tour_a_l_equilibre": 2.088397790055249,
+          "pourcentage_tours_economises": 52.116402116402114
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 300,
+          "tours_economises": 78,
+          "archive_choisie": 42,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.26,
+          "pourcentage_tours_economises": 20.634920634920636
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 649,
+          "tours_economises": 107,
+          "archive_choisie": 73,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.164869029275809,
+          "pourcentage_tours_economises": 14.153439153439153
+        }
+      },
+      "5": {
+        "ensemble": {
+          "requetes": 30,
+          "pas_AR": 1890,
+          "tours_verification": 1258,
+          "tours_economises": 632,
+          "archive_choisie": 144,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.5023847376788553,
+          "pourcentage_tours_economises": 33.439153439153436
+        },
+        "tools": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 318,
+          "tours_economises": 438,
+          "archive_choisie": 33,
+          "facteur_cout_max_par_tour_a_l_equilibre": 2.3773584905660377,
+          "pourcentage_tours_economises": 57.93650793650794
+        },
+        "long": {
+          "requetes": 6,
+          "pas_AR": 378,
+          "tours_verification": 298,
+          "tours_economises": 80,
+          "archive_choisie": 41,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.2684563758389262,
+          "pourcentage_tours_economises": 21.164021164021165
+        },
+        "short": {
+          "requetes": 12,
+          "pas_AR": 756,
+          "tours_verification": 642,
+          "tours_economises": 114,
+          "archive_choisie": 70,
+          "facteur_cout_max_par_tour_a_l_equilibre": 1.1775700934579438,
+          "pourcentage_tours_economises": 15.079365079365079
+        }
+      }
+    }
+  }
+}

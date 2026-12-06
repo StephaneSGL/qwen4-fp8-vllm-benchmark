@@ -1,0 +1,401 @@
+{
+  "source_commit": "a105b192467c08611c1a00aec4f322bb947275ee",
+  "source_sha256": {
+    "original": "e216b3a607204e75d1c9a2e9c61473b5d3abdc95c794d55c6e62ced7f7f1aed7",
+    "candidate": "a16981cb0d3dd60994128e1b7d99b8b5430e15090aef04ba8cd136c9355c7dcf"
+  },
+  "patch_sha256": "34624c5055c688f0926196205b908ffcbc47178f262848a6b8ab1b5babf9ca3c",
+  "trace_zip_sha256": "f4cdc950464be1eca5761c0fa9abb239fcecbe1425e2729b7893e521fa7a0b2c",
+  "producer_sha256": "ad7649e70a2f10c953ced74594e8ee19c761ed0a39e89cf013ceb16df8483482",
+  "requests": 192,
+  "n2_m3_turns": 16429,
+  "n2_m3_positions": 25944,
+  "n2_m3_decisions_sha256": "ce40e14c4f6ea7ee99cd3d131fb39d272f7be1595f629e535e30aeceffa5c397",
+  "all_decisions": 281841,
+  "all_decisions_sha256": "6cad9228c3441ff305b7bbf4e42b371e348c7ca57436fd9a941024ba0d44b90d",
+  "identical_bytes": true,
+  "exact_rollback": true,
+  "cpu": "AMD Ryzen 7 PRO 8840HS w/ Radeon 780M Graphics",
+  "kernel": "6.17.0-1033-oem",
+  "cpu_affinity": 4,
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "flags": [
+    "-std=c++17",
+    "-O2"
+  ],
+  "order": "ABBA/BAAB",
+  "groups": 12,
+  "repetitions_per_sample": 8,
+  "reduction_percent_hot_groups": [
+    16.164932132951137,
+    15.295139719231843,
+    15.456836015863118,
+    16.85843523525402,
+    14.484386268825322,
+    12.89376070233006,
+    13.103846378269656,
+    17.89495623600079,
+    13.54773487881692,
+    22.683828675053043,
+    15.377805799624955,
+    16.843421429585025
+  ],
+  "median_reduction_percent_hot": 15.417320907744037,
+  "median_us_hot_per_panel": {
+    "A": 2664.7643749999997,
+    "B": 2251.21925
+  },
+  "reduction_percent_whole_groups": [
+    7.3828691665341895,
+    6.22392028608636,
+    6.340088045234305,
+    7.9137838857789795,
+    5.361605400880832,
+    4.048019940345105,
+    4.169623603902206,
+    8.115174437043414,
+    4.646276055254939,
+    10.76554865949081,
+    6.447231991033853,
+    7.428961468458284
+  ],
+  "median_reduction_percent_whole": 6.393660018134079,
+  "samples": [
+    {
+      "group": 1,
+      "version": "A",
+      "hot_ns": 20831964,
+      "whole_ns": 53011849,
+      "reps": 8
+    },
+    {
+      "group": 1,
+      "version": "B",
+      "hot_ns": 17984364,
+      "whole_ns": 49763308,
+      "reps": 8
+    },
+    {
+      "group": 1,
+      "version": "B",
+      "hot_ns": 17619110,
+      "whole_ns": 49071447,
+      "reps": 8
+    },
+    {
+      "group": 1,
+      "version": "A",
+      "hot_ns": 21636510,
+      "whole_ns": 53701406,
+      "reps": 8
+    },
+    {
+      "group": 2,
+      "version": "B",
+      "hot_ns": 17957999,
+      "whole_ns": 50015643,
+      "reps": 8
+    },
+    {
+      "group": 2,
+      "version": "A",
+      "hot_ns": 21072121,
+      "whole_ns": 53180716,
+      "reps": 8
+    },
+    {
+      "group": 2,
+      "version": "A",
+      "hot_ns": 21539121,
+      "whole_ns": 53396613,
+      "reps": 8
+    },
+    {
+      "group": 2,
+      "version": "B",
+      "hot_ns": 18135794,
+      "whole_ns": 49928398,
+      "reps": 8
+    },
+    {
+      "group": 3,
+      "version": "A",
+      "hot_ns": 21770328,
+      "whole_ns": 53986833,
+      "reps": 8
+    },
+    {
+      "group": 3,
+      "version": "B",
+      "hot_ns": 18113167,
+      "whole_ns": 49637872,
+      "reps": 8
+    },
+    {
+      "group": 3,
+      "version": "B",
+      "hot_ns": 18300606,
+      "whole_ns": 50380159,
+      "reps": 8
+    },
+    {
+      "group": 3,
+      "version": "A",
+      "hot_ns": 21300893,
+      "whole_ns": 52801684,
+      "reps": 8
+    },
+    {
+      "group": 4,
+      "version": "B",
+      "hot_ns": 18035144,
+      "whole_ns": 49449198,
+      "reps": 8
+    },
+    {
+      "group": 4,
+      "version": "A",
+      "hot_ns": 21828759,
+      "whole_ns": 53181459,
+      "reps": 8
+    },
+    {
+      "group": 4,
+      "version": "A",
+      "hot_ns": 21901035,
+      "whole_ns": 54931741,
+      "reps": 8
+    },
+    {
+      "group": 4,
+      "version": "B",
+      "hot_ns": 18322491,
+      "whole_ns": 50108157,
+      "reps": 8
+    },
+    {
+      "group": 5,
+      "version": "A",
+      "hot_ns": 21577398,
+      "whole_ns": 53848113,
+      "reps": 8
+    },
+    {
+      "group": 5,
+      "version": "B",
+      "hot_ns": 18397857,
+      "whole_ns": 50847508,
+      "reps": 8
+    },
+    {
+      "group": 5,
+      "version": "B",
+      "hot_ns": 18163025,
+      "whole_ns": 50406629,
+      "reps": 8
+    },
+    {
+      "group": 5,
+      "version": "A",
+      "hot_ns": 21176060,
+      "whole_ns": 53142435,
+      "reps": 8
+    },
+    {
+      "group": 6,
+      "version": "B",
+      "hot_ns": 18370541,
+      "whole_ns": 50486899,
+      "reps": 8
+    },
+    {
+      "group": 6,
+      "version": "A",
+      "hot_ns": 20577400,
+      "whole_ns": 51713828,
+      "reps": 8
+    },
+    {
+      "group": 6,
+      "version": "A",
+      "hot_ns": 21606755,
+      "whole_ns": 53210334,
+      "reps": 8
+    },
+    {
+      "group": 6,
+      "version": "B",
+      "hot_ns": 18374490,
+      "whole_ns": 50189912,
+      "reps": 8
+    },
+    {
+      "group": 7,
+      "version": "A",
+      "hot_ns": 21440648,
+      "whole_ns": 53267140,
+      "reps": 8
+    },
+    {
+      "group": 7,
+      "version": "B",
+      "hot_ns": 18576531,
+      "whole_ns": 50992291,
+      "reps": 8
+    },
+    {
+      "group": 7,
+      "version": "B",
+      "hot_ns": 18668861,
+      "whole_ns": 51532508,
+      "reps": 8
+    },
+    {
+      "group": 7,
+      "version": "A",
+      "hot_ns": 21421309,
+      "whole_ns": 53718560,
+      "reps": 8
+    },
+    {
+      "group": 8,
+      "version": "B",
+      "hot_ns": 17783560,
+      "whole_ns": 49705370,
+      "reps": 8
+    },
+    {
+      "group": 8,
+      "version": "A",
+      "hot_ns": 21335337,
+      "whole_ns": 53477065,
+      "reps": 8
+    },
+    {
+      "group": 8,
+      "version": "A",
+      "hot_ns": 21946585,
+      "whole_ns": 53713040,
+      "reps": 8
+    },
+    {
+      "group": 8,
+      "version": "B",
+      "hot_ns": 17753081,
+      "whole_ns": 48786071,
+      "reps": 8
+    },
+    {
+      "group": 9,
+      "version": "A",
+      "hot_ns": 21061005,
+      "whole_ns": 52076651,
+      "reps": 8
+    },
+    {
+      "group": 9,
+      "version": "B",
+      "hot_ns": 18638402,
+      "whole_ns": 50521255,
+      "reps": 8
+    },
+    {
+      "group": 9,
+      "version": "B",
+      "hot_ns": 17855078,
+      "whole_ns": 49907320,
+      "reps": 8
+    },
+    {
+      "group": 9,
+      "version": "A",
+      "hot_ns": 21151284,
+      "whole_ns": 53245481,
+      "reps": 8
+    },
+    {
+      "group": 10,
+      "version": "B",
+      "hot_ns": 16796054,
+      "whole_ns": 48673028,
+      "reps": 8
+    },
+    {
+      "group": 10,
+      "version": "A",
+      "hot_ns": 20957442,
+      "whole_ns": 53003555,
+      "reps": 8
+    },
+    {
+      "group": 10,
+      "version": "A",
+      "hot_ns": 23519093,
+      "whole_ns": 55880928,
+      "reps": 8
+    },
+    {
+      "group": 10,
+      "version": "B",
+      "hot_ns": 17591500,
+      "whole_ns": 48489443,
+      "reps": 8
+    },
+    {
+      "group": 11,
+      "version": "A",
+      "hot_ns": 20788446,
+      "whole_ns": 52308878,
+      "reps": 8
+    },
+    {
+      "group": 11,
+      "version": "B",
+      "hot_ns": 17756044,
+      "whole_ns": 48457313,
+      "reps": 8
+    },
+    {
+      "group": 11,
+      "version": "B",
+      "hot_ns": 17510610,
+      "whole_ns": 49331747,
+      "reps": 8
+    },
+    {
+      "group": 11,
+      "version": "A",
+      "hot_ns": 20886973,
+      "whole_ns": 52219360,
+      "reps": 8
+    },
+    {
+      "group": 12,
+      "version": "B",
+      "hot_ns": 17733028,
+      "whole_ns": 49192025,
+      "reps": 8
+    },
+    {
+      "group": 12,
+      "version": "A",
+      "hot_ns": 21056064,
+      "whole_ns": 52305833,
+      "reps": 8
+    },
+    {
+      "group": 12,
+      "version": "A",
+      "hot_ns": 21148645,
+      "whole_ns": 52858503,
+      "reps": 8
+    },
+    {
+      "group": 12,
+      "version": "B",
+      "hot_ns": 17362964,
+      "whole_ns": 48159693,
+      "reps": 8
+    }
+  ]
+}

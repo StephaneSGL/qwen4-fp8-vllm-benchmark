@@ -1,0 +1,52 @@
+diff --git a/vllm/envs.py b/vllm/envs.py
+--- a/vllm/envs.py
++++ b/vllm/envs.py
+@@ -60,6 +60,7 @@
+     VLLM_XLA_CHECK_RECOMPILATION: bool = False
+     VLLM_USE_FUSED_MQA_TOPK: bool = True
+     VLLM_SPARSE_INDEXER_MAX_LOGITS_MB: int = 512
++    VLLM_QSA_BUCKET_PREFILL_LOGITS: bool = False
+     VLLM_SPARSE_INDEXER_MAX_DECODE_LOGITS_MB: int = 2048
+     VLLM_ADAPTIVE_VERIFICATION_PROFILE_CONTEXT_LEN: int = 8192
+     VLLM_XPU_PP_MICROBATCH: bool = True
+@@ -1123,6 +1124,10 @@
+     "VLLM_SPARSE_INDEXER_MAX_LOGITS_MB": lambda: int(
+         os.getenv("VLLM_SPARSE_INDEXER_MAX_LOGITS_MB", "512")
+     ),
++    # Size the NVIDIA QSA prefill logits scratch in power-of-two buckets.
++    "VLLM_QSA_BUCKET_PREFILL_LOGITS": lambda: bool(
++        int(os.getenv("VLLM_QSA_BUCKET_PREFILL_LOGITS", "0"))
++    ),
+     # Per-chunk decode logits budget (MiB) for the SM100 sparse indexer;
+     # 0 disables decode chunking.
+     "VLLM_SPARSE_INDEXER_MAX_DECODE_LOGITS_MB": lambda: int(
+@@ -2542,6 +2547,8 @@
+         "VLLM_CACHE_ROOT",
+         # Runtime memory-plan persistence; does not affect compiled graphs.
+         "VLLM_ENABLE_STARTUP_PLAN",
++        # Host-only scratch sizing inside the eager QSA op.
++        "VLLM_QSA_BUCKET_PREFILL_LOGITS",
+         # Location-only derived paths: where a cache/config directory lives
+         # cannot affect compiled artifacts, and hashing them means relocating
+         # HOME or the XDG roots silently invalidates every compile cache
+diff --git a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -730,11 +730,16 @@
+     )
+ 
+     # chunk the inputs to keep temp logits below VLLM_SPARSE_INDEXER_MAX_LOGITS_MB
+-    # always allocate the worst case to avoid memory fragmentation.
+     max_logits_bytes = envs.VLLM_SPARSE_INDEXER_MAX_LOGITS_MB * 1024 * 1024
+     rows_per_chunk = max(1, max_logits_bytes // (logits_width * 4))
+ 
+     budget_bytes = max(max_logits_bytes, page_table.shape[1] * k_cache.shape[1] * 4)
++    if envs.VLLM_QSA_BUCKET_PREFILL_LOGITS:
++        # All chunks reuse this buffer. Bucket its largest view to limit the
++        # number of allocation sizes, retaining the stock upper bound.
++        live_bytes = min(rows, rows_per_chunk) * logits_width * 4
++        bucket_bytes = triton.next_power_of_2(max(1024 * 1024, live_bytes))
++        budget_bytes = min(budget_bytes, bucket_bytes)
+     logits_workspace = q.new_empty(budget_bytes // 4, dtype=torch.float32)
+ 
+     topk_workspace = torch.empty(

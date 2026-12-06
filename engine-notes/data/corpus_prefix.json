@@ -1,0 +1,814 @@
+{
+  "method": "CPU-only comparison on native token IDs. Empty independent cache per split and order. Serial upper bound with all whole input prefix blocks retained, identical cache keys and no eviction. Each campaign permutation is replayed with first attempts only, then with one immediate retry per task. Percentages are reusable full-block tokens divided by all input tokens in the named subset. Output tokens, runtime hit counters, hybrid-cache restrictions and latency are not measured.",
+  "tokenizer_revision": "47573dd0a42e3e771d6e204a77ec04cb1ccdbb63",
+  "tiktoken_version": "0.14.0",
+  "metadata_sha256": "1779a218fed1f0f9d3e81cf9882efc119c74277006b95f2e567440403b4b3e76",
+  "prototype_sha256": {
+    "lengths.json": "d720b4528e6d0b99c8366ca1cb0ea34499ff755b43ef4c958b2ca09e20bf62b5",
+    "tasks.py": "6d2399f12468c09555c71e8b1ed702a61fd756a5da3339d88108e84acc16edc0",
+    "bench_run.py": "df5b7dd56e60da275d66f6114ef5d808c476593b34196f3c3c6b20aa76070924",
+    "selector.py": "e3d0a7b8723ba8644c19e9157916cf94654981aedab1dfc67fd36c9df7923b26"
+  },
+  "tokenizer_file_sha256": {
+    "encoding_qwen4.py": "65b904c1196040fce39387469b9c94a80d005a031eef441fdcdc282f2ee50ad7",
+    "tokenization_qwen4.py": "ce4252e2cbc736892abbb28b20270c3aa72246c42699367d926de1128e6eaa18",
+    "tiktoken.model": "8dde380a6405e935f5de16a99eb61c824f3f814dd1ed298784c72babb7a03cdd",
+    "tokenizer_config.json": "905ca410d792e6ac350c8b3047f49ea51ab5e9a2e83f054226a68cf458112d15"
+  },
+  "checked_sequences": 120,
+  "splits": {
+    "cal": {
+      "tasks": 24,
+      "first_attempts_distinct": {
+        "pairs_compared": 276,
+        "max_lcp_tokens": 105,
+        "pairs_reaching_max": 1,
+        "first_pair_reaching_max": [
+          "cal-tickets-03",
+          1,
+          "cal-tickets-04",
+          1
+        ]
+      },
+      "both_attempts_distinct_tasks": {
+        "pairs_compared": 1104,
+        "max_lcp_tokens": 105,
+        "pairs_reaching_max": 4,
+        "first_pair_reaching_max": [
+          "cal-tickets-03",
+          1,
+          "cal-tickets-04",
+          1
+        ]
+      },
+      "same_task_lcp_tokens": {
+        "cal-debit_pilote-01": 333,
+        "cal-heures-02": 1058,
+        "cal-heures-03": 121,
+        "cal-heures-04": 4260,
+        "cal-facture-01": 157,
+        "cal-facture-02": 157,
+        "cal-facture-03": 158,
+        "cal-facture-04": 159,
+        "cal-archives-01": 120,
+        "cal-archives-02": 120,
+        "cal-archives-03": 120,
+        "cal-archives-04": 120,
+        "cal-stock-01": 243,
+        "cal-stock-02": 334,
+        "cal-stock-03": 4878,
+        "cal-stock-04": 4775,
+        "cal-tickets-01": 222,
+        "cal-tickets-02": 283,
+        "cal-tickets-03": 372,
+        "cal-tickets-04": 2123,
+        "cal-creneaux-01": 150,
+        "cal-creneaux-02": 172,
+        "cal-creneaux-03": 205,
+        "cal-creneaux-04": 150
+      },
+      "by_block_size_tokens": {
+        "2112": {
+          "profile": "AR NVFP4",
+          "same_task_first_to_retry": {
+            "number_of_requests": 24,
+            "input_tokens": 21534,
+            "requests_with_full_prefix_block": 4,
+            "full_prefix_blocks": 7,
+            "tokens_in_full_prefix_blocks": 14784,
+            "percent_of_input_tokens": 68.654221
+          },
+          "same_task_reusable_blocks_by_task": {
+            "cal-heures-04": 2,
+            "cal-stock-03": 2,
+            "cal-stock-04": 2,
+            "cal-tickets-04": 1
+          },
+          "first_prompt_length_would_overcount_for": {},
+          "serial_no_eviction_by_campaign_order": [
+            {
+              "first_attempts_only": {
+                "number_of_requests": 24,
+                "input_tokens": 20958,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 20958,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 21534,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 7,
+                  "tokens_in_full_prefix_blocks": 14784,
+                  "percent_of_input_tokens": 68.654221
+                },
+                "both": {
+                  "number_of_requests": 48,
+                  "input_tokens": 42492,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 7,
+                  "tokens_in_full_prefix_blocks": 14784,
+                  "percent_of_input_tokens": 34.792432
+                }
+              }
+            },
+            {
+              "first_attempts_only": {
+                "number_of_requests": 24,
+                "input_tokens": 20958,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 20958,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 21534,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 7,
+                  "tokens_in_full_prefix_blocks": 14784,
+                  "percent_of_input_tokens": 68.654221
+                },
+                "both": {
+                  "number_of_requests": 48,
+                  "input_tokens": 42492,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 7,
+                  "tokens_in_full_prefix_blocks": 14784,
+                  "percent_of_input_tokens": 34.792432
+                }
+              }
+            }
+          ]
+        },
+        "2176": {
+          "profile": "MTP",
+          "same_task_first_to_retry": {
+            "number_of_requests": 24,
+            "input_tokens": 21534,
+            "requests_with_full_prefix_block": 3,
+            "full_prefix_blocks": 5,
+            "tokens_in_full_prefix_blocks": 10880,
+            "percent_of_input_tokens": 50.524752
+          },
+          "same_task_reusable_blocks_by_task": {
+            "cal-heures-04": 1,
+            "cal-stock-03": 2,
+            "cal-stock-04": 2
+          },
+          "first_prompt_length_would_overcount_for": {},
+          "serial_no_eviction_by_campaign_order": [
+            {
+              "first_attempts_only": {
+                "number_of_requests": 24,
+                "input_tokens": 20958,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 20958,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 21534,
+                  "requests_with_full_prefix_block": 3,
+                  "full_prefix_blocks": 5,
+                  "tokens_in_full_prefix_blocks": 10880,
+                  "percent_of_input_tokens": 50.524752
+                },
+                "both": {
+                  "number_of_requests": 48,
+                  "input_tokens": 42492,
+                  "requests_with_full_prefix_block": 3,
+                  "full_prefix_blocks": 5,
+                  "tokens_in_full_prefix_blocks": 10880,
+                  "percent_of_input_tokens": 25.60482
+                }
+              }
+            },
+            {
+              "first_attempts_only": {
+                "number_of_requests": 24,
+                "input_tokens": 20958,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 20958,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 21534,
+                  "requests_with_full_prefix_block": 3,
+                  "full_prefix_blocks": 5,
+                  "tokens_in_full_prefix_blocks": 10880,
+                  "percent_of_input_tokens": 50.524752
+                },
+                "both": {
+                  "number_of_requests": 48,
+                  "input_tokens": 42492,
+                  "requests_with_full_prefix_block": 3,
+                  "full_prefix_blocks": 5,
+                  "tokens_in_full_prefix_blocks": 10880,
+                  "percent_of_input_tokens": 25.60482
+                }
+              }
+            }
+          ]
+        },
+        "1152": {
+          "profile": "BF16, hypothetical APC-on; APC off in measured pair",
+          "same_task_first_to_retry": {
+            "number_of_requests": 24,
+            "input_tokens": 21534,
+            "requests_with_full_prefix_block": 4,
+            "full_prefix_blocks": 12,
+            "tokens_in_full_prefix_blocks": 13824,
+            "percent_of_input_tokens": 64.196155
+          },
+          "same_task_reusable_blocks_by_task": {
+            "cal-heures-04": 3,
+            "cal-stock-03": 4,
+            "cal-stock-04": 4,
+            "cal-tickets-04": 1
+          },
+          "first_prompt_length_would_overcount_for": {},
+          "serial_no_eviction_by_campaign_order": [
+            {
+              "first_attempts_only": {
+                "number_of_requests": 24,
+                "input_tokens": 20958,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 20958,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 21534,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 12,
+                  "tokens_in_full_prefix_blocks": 13824,
+                  "percent_of_input_tokens": 64.196155
+                },
+                "both": {
+                  "number_of_requests": 48,
+                  "input_tokens": 42492,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 12,
+                  "tokens_in_full_prefix_blocks": 13824,
+                  "percent_of_input_tokens": 32.533183
+                }
+              }
+            },
+            {
+              "first_attempts_only": {
+                "number_of_requests": 24,
+                "input_tokens": 20958,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 20958,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 24,
+                  "input_tokens": 21534,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 12,
+                  "tokens_in_full_prefix_blocks": 13824,
+                  "percent_of_input_tokens": 64.196155
+                },
+                "both": {
+                  "number_of_requests": 48,
+                  "input_tokens": 42492,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 12,
+                  "tokens_in_full_prefix_blocks": 13824,
+                  "percent_of_input_tokens": 32.533183
+                }
+              }
+            }
+          ]
+        }
+      },
+      "input_plus_max_output_at_most_2048": {
+        "attempt_1": [
+          "cal-debit_pilote-01",
+          "cal-heures-02",
+          "cal-heures-03",
+          "cal-facture-01",
+          "cal-facture-02",
+          "cal-facture-03",
+          "cal-facture-04",
+          "cal-archives-01",
+          "cal-archives-02",
+          "cal-archives-03",
+          "cal-archives-04",
+          "cal-stock-01",
+          "cal-stock-02",
+          "cal-tickets-01",
+          "cal-tickets-02",
+          "cal-tickets-03",
+          "cal-creneaux-01",
+          "cal-creneaux-02",
+          "cal-creneaux-03",
+          "cal-creneaux-04"
+        ],
+        "attempt_2": [
+          "cal-debit_pilote-01",
+          "cal-heures-02",
+          "cal-heures-03",
+          "cal-facture-01",
+          "cal-facture-02",
+          "cal-facture-03",
+          "cal-facture-04",
+          "cal-archives-01",
+          "cal-archives-02",
+          "cal-archives-03",
+          "cal-archives-04",
+          "cal-stock-01",
+          "cal-stock-02",
+          "cal-tickets-01",
+          "cal-tickets-02",
+          "cal-tickets-03",
+          "cal-creneaux-01",
+          "cal-creneaux-02",
+          "cal-creneaux-03",
+          "cal-creneaux-04"
+        ]
+      }
+    },
+    "test": {
+      "tasks": 36,
+      "first_attempts_distinct": {
+        "pairs_compared": 630,
+        "max_lcp_tokens": 131,
+        "pairs_reaching_max": 1,
+        "first_pair_reaching_max": [
+          "test-amplitude-04",
+          1,
+          "test-amplitude-06",
+          1
+        ]
+      },
+      "both_attempts_distinct_tasks": {
+        "pairs_compared": 2520,
+        "max_lcp_tokens": 131,
+        "pairs_reaching_max": 4,
+        "first_pair_reaching_max": [
+          "test-amplitude-04",
+          1,
+          "test-amplitude-06",
+          1
+        ]
+      },
+      "same_task_lcp_tokens": {
+        "test-arrets_bf16-01": 308,
+        "test-amplitude-02": 1047,
+        "test-amplitude-03": 133,
+        "test-amplitude-04": 4241,
+        "test-amplitude-05": 603,
+        "test-amplitude-06": 1184,
+        "test-reserve-01": 160,
+        "test-reserve-02": 160,
+        "test-reserve-03": 160,
+        "test-reserve-04": 160,
+        "test-reserve-05": 160,
+        "test-reserve-06": 160,
+        "test-versions-01": 123,
+        "test-versions-02": 123,
+        "test-versions-03": 123,
+        "test-versions-04": 123,
+        "test-versions-05": 123,
+        "test-versions-06": 123,
+        "test-sondes-01": 273,
+        "test-sondes-02": 315,
+        "test-sondes-03": 4869,
+        "test-sondes-04": 4870,
+        "test-sondes-05": 2110,
+        "test-sondes-06": 3745,
+        "test-livraisons-01": 242,
+        "test-livraisons-02": 313,
+        "test-livraisons-03": 415,
+        "test-livraisons-04": 1345,
+        "test-livraisons-05": 312,
+        "test-livraisons-06": 415,
+        "test-transport-01": 163,
+        "test-transport-02": 188,
+        "test-transport-03": 233,
+        "test-transport-04": 168,
+        "test-transport-05": 194,
+        "test-transport-06": 233
+      },
+      "by_block_size_tokens": {
+        "2112": {
+          "profile": "AR NVFP4",
+          "same_task_first_to_retry": {
+            "number_of_requests": 36,
+            "input_tokens": 30733,
+            "requests_with_full_prefix_block": 4,
+            "full_prefix_blocks": 7,
+            "tokens_in_full_prefix_blocks": 14784,
+            "percent_of_input_tokens": 48.104643
+          },
+          "same_task_reusable_blocks_by_task": {
+            "test-amplitude-04": 2,
+            "test-sondes-03": 2,
+            "test-sondes-04": 2,
+            "test-sondes-06": 1
+          },
+          "first_prompt_length_would_overcount_for": {
+            "test-sondes-05": {
+              "first_input_tokens": 2117,
+              "same_task_lcp_tokens": 2110,
+              "length_only_blocks": 1,
+              "shared_blocks": 0
+            }
+          },
+          "serial_no_eviction_by_campaign_order": [
+            {
+              "first_attempts_only": {
+                "number_of_requests": 36,
+                "input_tokens": 29869,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 29869,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 30733,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 7,
+                  "tokens_in_full_prefix_blocks": 14784,
+                  "percent_of_input_tokens": 48.104643
+                },
+                "both": {
+                  "number_of_requests": 72,
+                  "input_tokens": 60602,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 7,
+                  "tokens_in_full_prefix_blocks": 14784,
+                  "percent_of_input_tokens": 24.395234
+                }
+              }
+            },
+            {
+              "first_attempts_only": {
+                "number_of_requests": 36,
+                "input_tokens": 29869,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 29869,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 30733,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 7,
+                  "tokens_in_full_prefix_blocks": 14784,
+                  "percent_of_input_tokens": 48.104643
+                },
+                "both": {
+                  "number_of_requests": 72,
+                  "input_tokens": 60602,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 7,
+                  "tokens_in_full_prefix_blocks": 14784,
+                  "percent_of_input_tokens": 24.395234
+                }
+              }
+            }
+          ]
+        },
+        "2176": {
+          "profile": "MTP",
+          "same_task_first_to_retry": {
+            "number_of_requests": 36,
+            "input_tokens": 30733,
+            "requests_with_full_prefix_block": 4,
+            "full_prefix_blocks": 6,
+            "tokens_in_full_prefix_blocks": 13056,
+            "percent_of_input_tokens": 42.482023
+          },
+          "same_task_reusable_blocks_by_task": {
+            "test-amplitude-04": 1,
+            "test-sondes-03": 2,
+            "test-sondes-04": 2,
+            "test-sondes-06": 1
+          },
+          "first_prompt_length_would_overcount_for": {},
+          "serial_no_eviction_by_campaign_order": [
+            {
+              "first_attempts_only": {
+                "number_of_requests": 36,
+                "input_tokens": 29869,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 29869,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 30733,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 6,
+                  "tokens_in_full_prefix_blocks": 13056,
+                  "percent_of_input_tokens": 42.482023
+                },
+                "both": {
+                  "number_of_requests": 72,
+                  "input_tokens": 60602,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 6,
+                  "tokens_in_full_prefix_blocks": 13056,
+                  "percent_of_input_tokens": 21.543843
+                }
+              }
+            },
+            {
+              "first_attempts_only": {
+                "number_of_requests": 36,
+                "input_tokens": 29869,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 29869,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 30733,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 6,
+                  "tokens_in_full_prefix_blocks": 13056,
+                  "percent_of_input_tokens": 42.482023
+                },
+                "both": {
+                  "number_of_requests": 72,
+                  "input_tokens": 60602,
+                  "requests_with_full_prefix_block": 4,
+                  "full_prefix_blocks": 6,
+                  "tokens_in_full_prefix_blocks": 13056,
+                  "percent_of_input_tokens": 21.543843
+                }
+              }
+            }
+          ]
+        },
+        "1152": {
+          "profile": "BF16, hypothetical APC-on; APC off in measured pair",
+          "same_task_first_to_retry": {
+            "number_of_requests": 36,
+            "input_tokens": 30733,
+            "requests_with_full_prefix_block": 7,
+            "full_prefix_blocks": 17,
+            "tokens_in_full_prefix_blocks": 19584,
+            "percent_of_input_tokens": 63.723034
+          },
+          "same_task_reusable_blocks_by_task": {
+            "test-amplitude-04": 3,
+            "test-amplitude-06": 1,
+            "test-sondes-03": 4,
+            "test-sondes-04": 4,
+            "test-sondes-05": 1,
+            "test-sondes-06": 3,
+            "test-livraisons-04": 1
+          },
+          "first_prompt_length_would_overcount_for": {},
+          "serial_no_eviction_by_campaign_order": [
+            {
+              "first_attempts_only": {
+                "number_of_requests": 36,
+                "input_tokens": 29869,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 29869,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 30733,
+                  "requests_with_full_prefix_block": 7,
+                  "full_prefix_blocks": 17,
+                  "tokens_in_full_prefix_blocks": 19584,
+                  "percent_of_input_tokens": 63.723034
+                },
+                "both": {
+                  "number_of_requests": 72,
+                  "input_tokens": 60602,
+                  "requests_with_full_prefix_block": 7,
+                  "full_prefix_blocks": 17,
+                  "tokens_in_full_prefix_blocks": 19584,
+                  "percent_of_input_tokens": 32.315765
+                }
+              }
+            },
+            {
+              "first_attempts_only": {
+                "number_of_requests": 36,
+                "input_tokens": 29869,
+                "requests_with_full_prefix_block": 0,
+                "full_prefix_blocks": 0,
+                "tokens_in_full_prefix_blocks": 0,
+                "percent_of_input_tokens": 0.0
+              },
+              "all_tasks_retried": {
+                "first_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 29869,
+                  "requests_with_full_prefix_block": 0,
+                  "full_prefix_blocks": 0,
+                  "tokens_in_full_prefix_blocks": 0,
+                  "percent_of_input_tokens": 0.0
+                },
+                "second_attempts": {
+                  "number_of_requests": 36,
+                  "input_tokens": 30733,
+                  "requests_with_full_prefix_block": 7,
+                  "full_prefix_blocks": 17,
+                  "tokens_in_full_prefix_blocks": 19584,
+                  "percent_of_input_tokens": 63.723034
+                },
+                "both": {
+                  "number_of_requests": 72,
+                  "input_tokens": 60602,
+                  "requests_with_full_prefix_block": 7,
+                  "full_prefix_blocks": 17,
+                  "tokens_in_full_prefix_blocks": 19584,
+                  "percent_of_input_tokens": 32.315765
+                }
+              }
+            }
+          ]
+        }
+      },
+      "input_plus_max_output_at_most_2048": {
+        "attempt_1": [
+          "test-arrets_bf16-01",
+          "test-amplitude-02",
+          "test-amplitude-03",
+          "test-amplitude-05",
+          "test-amplitude-06",
+          "test-reserve-01",
+          "test-reserve-02",
+          "test-reserve-03",
+          "test-reserve-04",
+          "test-reserve-05",
+          "test-reserve-06",
+          "test-versions-01",
+          "test-versions-02",
+          "test-versions-03",
+          "test-versions-04",
+          "test-versions-05",
+          "test-versions-06",
+          "test-sondes-01",
+          "test-sondes-02",
+          "test-livraisons-01",
+          "test-livraisons-02",
+          "test-livraisons-03",
+          "test-livraisons-04",
+          "test-livraisons-05",
+          "test-livraisons-06",
+          "test-transport-01",
+          "test-transport-02",
+          "test-transport-03",
+          "test-transport-04",
+          "test-transport-05",
+          "test-transport-06"
+        ],
+        "attempt_2": [
+          "test-arrets_bf16-01",
+          "test-amplitude-02",
+          "test-amplitude-03",
+          "test-amplitude-05",
+          "test-amplitude-06",
+          "test-reserve-01",
+          "test-reserve-02",
+          "test-reserve-03",
+          "test-reserve-04",
+          "test-reserve-05",
+          "test-reserve-06",
+          "test-versions-01",
+          "test-versions-02",
+          "test-versions-03",
+          "test-versions-04",
+          "test-versions-05",
+          "test-versions-06",
+          "test-sondes-01",
+          "test-sondes-02",
+          "test-livraisons-01",
+          "test-livraisons-02",
+          "test-livraisons-03",
+          "test-livraisons-04",
+          "test-livraisons-05",
+          "test-livraisons-06",
+          "test-transport-01",
+          "test-transport-02",
+          "test-transport-03",
+          "test-transport-04",
+          "test-transport-05",
+          "test-transport-06"
+        ]
+      }
+    }
+  }
+}

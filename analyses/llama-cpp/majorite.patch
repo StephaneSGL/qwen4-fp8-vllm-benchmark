@@ -1,0 +1,16 @@
+--- a/common/ngram-map.cpp
++++ b/common/ngram-map.cpp
+@@ -502,8 +502,12 @@
+     // Fill in the draft with the m tokens following the key.
+     int n_draft_tokens = std::min((int) m, (int) curr_key.values[slot_max].n_accepted);
+ 
++    const size_t value_idx = curr_key.values[slot_max].value_idx;
++    if (n_draft_tokens <= 0 || max_occur == 0 || value_idx == 0 || value_idx > inp.size() - m) {
++        return;
++    }
+     for (int i = 0; i < n_draft_tokens; ++i) {
+-        draft.push_back(inp[match_pos + n + i]);
++        draft.push_back(inp[value_idx + i]);
+     }
+ 
+     LOG_DBG("%s: key_offset = %zu, slot_max = %d, key_num = %d, draft.size = %zu\n", __func__,

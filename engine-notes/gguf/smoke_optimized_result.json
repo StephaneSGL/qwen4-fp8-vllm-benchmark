@@ -1,0 +1,43 @@
+{
+  "test": "tiny CPU test model, not Qwen4; MTP not tested",
+  "model_sha256": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+  "profiles": {
+    "reference": {
+      "responses": 8,
+      "complete": true,
+      "speculative_counters": {
+        "llamacpp:spec_decode_num_draft_tokens_total": 0.0,
+        "llamacpp:spec_decode_num_accepted_tokens_total": 0.0
+      },
+      "error": null,
+      "q8_block_incompatible": false
+    },
+    "ngram": {
+      "responses": 8,
+      "complete": true,
+      "speculative_counters": {
+        "llamacpp:spec_decode_num_draft_tokens_total": 282.0,
+        "llamacpp:spec_decode_num_accepted_tokens_total": 70.0
+      },
+      "error": null,
+      "q8_block_incompatible": false
+    },
+    "kvq8": {
+      "responses": 0,
+      "complete": false,
+      "speculative_counters": null,
+      "error": "Server exited during startup",
+      "q8_block_incompatible": true
+    },
+    "prefix": {
+      "responses": 8,
+      "complete": true,
+      "speculative_counters": {
+        "llamacpp:spec_decode_num_draft_tokens_total": 0.0,
+        "llamacpp:spec_decode_num_accepted_tokens_total": 0.0
+      },
+      "error": null,
+      "q8_block_incompatible": false
+    }
+  }
+}

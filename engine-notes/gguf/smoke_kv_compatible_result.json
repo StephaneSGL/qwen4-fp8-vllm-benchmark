@@ -1,0 +1,16 @@
+{
+  "test": "CPU test model; not Qwen4 and not a GPU benchmark",
+  "model": "ggml-org/SmolLM2-135M-GGUF@1076b85d135017971845b19b8d07df1479155988",
+  "model_sha256": "e3131339bf4e8065265593d4fd8f7bb7ff2d3abff1edb5618aa1197b89cad9f5",
+  "cache_k": "q8_0",
+  "cache_v": "q8_0",
+  "finish_reason": "length",
+  "usage": {
+    "completion_tokens": 8,
+    "prompt_tokens": 12,
+    "total_tokens": 20,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

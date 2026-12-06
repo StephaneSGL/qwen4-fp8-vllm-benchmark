@@ -1,0 +1,40 @@
+{
+  "test": "Qwen4 architecture with random synthetic weights; CPU only; MTP not tested",
+  "engine": "patched",
+  "seed": 42,
+  "model_sha256": "5c81b9fd2777a7f177160b51cd8976a4e63b1dc7ce27a3bb1371bd1e35c3b29e",
+  "profiles": {
+    "reference": {
+      "responses": 8,
+      "complete": true,
+      "speculative_counters": {
+        "llamacpp:spec_decode_num_draft_tokens_total": 0.0,
+        "llamacpp:spec_decode_num_accepted_tokens_total": 0.0
+      }
+    },
+    "ngram": {
+      "responses": 8,
+      "complete": true,
+      "speculative_counters": {
+        "llamacpp:spec_decode_num_draft_tokens_total": 344.0,
+        "llamacpp:spec_decode_num_accepted_tokens_total": 344.0
+      }
+    },
+    "kvq8": {
+      "responses": 8,
+      "complete": true,
+      "speculative_counters": {
+        "llamacpp:spec_decode_num_draft_tokens_total": 0.0,
+        "llamacpp:spec_decode_num_accepted_tokens_total": 0.0
+      }
+    },
+    "prefix": {
+      "responses": 8,
+      "complete": true,
+      "speculative_counters": {
+        "llamacpp:spec_decode_num_draft_tokens_total": 0.0,
+        "llamacpp:spec_decode_num_accepted_tokens_total": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "CPU fixture, no inference; latency below is Python decision time only",
+  "python": "3.12.3",
+  "arch": "x86_64",
+  "cpu": "AMD Ryzen 7 PRO 8840HS w/ Radeon 780M Graphics",
+  "upstream_commit": "603bf0c9bea6177678c7c403743b8c61df900d01",
+  "task_executions": 720,
+  "http_backend": "upstream SSE parser on in-memory bytes",
+  "decision_by_queue_size": {
+    "1": {
+      "calls": 5000,
+      "median_us": 16.962,
+      "p95_us": 20.148
+    },
+    "12": {
+      "calls": 5000,
+      "median_us": 105.358,
+      "p95_us": 126.328
+    }
+  }
+}

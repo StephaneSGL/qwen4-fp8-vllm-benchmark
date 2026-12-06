@@ -1,0 +1,66 @@
+{
+  "cas_exhaustifs": 24,
+  "interpretation": "Objectif mathématique sur probabilités du sélecteur renormalisées dans le top 16, entrées synthétiques. Acceptation réelle de Qwen et temps GPU inconnus.",
+  "treillis": {
+    "plat": {
+      "blocs": 256,
+      "comparaison": {
+        "glouton": {
+          "longueur_proxy_moyenne": 0.28303036093711853,
+          "premier_token_different_du_glouton": 0,
+          "blocs_differents_du_glouton": 0
+        },
+        "viterbi": {
+          "longueur_proxy_moyenne": 0.26486557722091675,
+          "premier_token_different_du_glouton": 99,
+          "blocs_differents_du_glouton": 221
+        },
+        "prefixe": {
+          "longueur_proxy_moyenne": 0.2847858965396881,
+          "premier_token_different_du_glouton": 25,
+          "blocs_differents_du_glouton": 103
+        }
+      }
+    },
+    "intermediaire": {
+      "blocs": 256,
+      "comparaison": {
+        "glouton": {
+          "longueur_proxy_moyenne": 0.4735209047794342,
+          "premier_token_different_du_glouton": 0,
+          "blocs_differents_du_glouton": 0
+        },
+        "viterbi": {
+          "longueur_proxy_moyenne": 0.4584421217441559,
+          "premier_token_different_du_glouton": 64,
+          "blocs_differents_du_glouton": 184
+        },
+        "prefixe": {
+          "longueur_proxy_moyenne": 0.4770117998123169,
+          "premier_token_different_du_glouton": 17,
+          "blocs_differents_du_glouton": 82
+        }
+      }
+    },
+    "separe": {
+      "blocs": 256,
+      "comparaison": {
+        "glouton": {
+          "longueur_proxy_moyenne": 2.07991361618042,
+          "premier_token_different_du_glouton": 0,
+          "blocs_differents_du_glouton": 0
+        },
+        "viterbi": {
+          "longueur_proxy_moyenne": 2.0847854614257812,
+          "premier_token_different_du_glouton": 15,
+          "blocs_differents_du_glouton": 64
+        },
+        "prefixe": {
+          "longueur_proxy_moyenne": 2.0889341831207275,
+          "premier_token_different_du_glouton": 13,
+          "blocs_differents_du_glouton": 43
+        }
+      }
+    }
+  }
+}

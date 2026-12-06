@@ -1,0 +1,44 @@
+{
+  "gdn_guard": {
+    "(0, 1.0, 'triton', False, 16)": null,
+    "(3, 1.0, 'triton', False, 16)": "does not support speculative decoding yet",
+    "(7, 1.0, 'triton', False, 16)": "does not support speculative decoding yet",
+    "(0, 2.0, 'triton', False, 16)": "does not support scaled beta (linear_allow_neg_eigval)",
+    "(0, 1.0, 'flashinfer', False, 16)": "requires --mamba-backend triton",
+    "(0, 1.0, 'triton', True, 16)": "does not support --enable-mamba-cache-stochastic-rounding",
+    "(0, 1.0, 'triton', False, 33)": "requires --replayssm-buffer-len <= 32"
+  },
+  "log_line": 761,
+  "rounds": 573,
+  "accepted_per_position": [
+    411,
+    293,
+    207,
+    149,
+    104,
+    75,
+    59
+  ],
+  "hypothetical_truncated_historical_rounds": {
+    "3": {
+      "tokens_per_round_with_bonus": 2.5898778359511345,
+      "break_even_step_time_relative_to_k7": 0.7931587386424372
+    },
+    "4": {
+      "tokens_per_round_with_bonus": 2.849912739965096,
+      "break_even_step_time_relative_to_k7": 0.8727952966328166
+    },
+    "5": {
+      "tokens_per_round_with_bonus": 3.031413612565445,
+      "break_even_step_time_relative_to_k7": 0.9283805451630144
+    },
+    "6": {
+      "tokens_per_round_with_bonus": 3.162303664921466,
+      "break_even_step_time_relative_to_k7": 0.968466060929984
+    },
+    "7": {
+      "tokens_per_round_with_bonus": 3.2652705061082026,
+      "break_even_step_time_relative_to_k7": 1.0
+    }
+  }
+}

@@ -1,0 +1,324 @@
+{
+  "dflash2-pair": {
+    "input_sha256": "02dcbfdcd1463489b1f0e96417a837a7ab3be8a9db966d440a1dd811e24a041e",
+    "groups": {
+      "tuning/original": {
+        "modes": [
+          "reference_bf16",
+          "dflash2_bf16"
+        ],
+        "tasks": 7,
+        "successes_each": 4,
+        "attempts": {
+          "reference_bf16": 7,
+          "dflash2_bf16": 7
+        },
+        "total_s": {
+          "reference_bf16": 10.588378271990223,
+          "dflash2_bf16": 6.880158277970622
+        },
+        "s_per_success": {
+          "reference_bf16": 2.6470945679975557,
+          "dflash2_bf16": 1.7200395694926556
+        },
+        "faster_counts": {
+          "reference_bf16": 0,
+          "dflash2_bf16": 7
+        },
+        "free_oracle_total_s": 6.880158277970622,
+        "gain_over_best_fixed_s": 0.0
+      },
+      "tuning/format": {
+        "modes": [
+          "reference_bf16",
+          "dflash2_bf16"
+        ],
+        "tasks": 7,
+        "successes_each": 4,
+        "attempts": {
+          "reference_bf16": 7,
+          "dflash2_bf16": 7
+        },
+        "total_s": {
+          "reference_bf16": 3.6131572120211786,
+          "dflash2_bf16": 2.6507500729931053
+        },
+        "s_per_success": {
+          "reference_bf16": 0.9032893030052946,
+          "dflash2_bf16": 0.6626875182482763
+        },
+        "faster_counts": {
+          "reference_bf16": 0,
+          "dflash2_bf16": 7
+        },
+        "free_oracle_total_s": 2.6507500729931053,
+        "gain_over_best_fixed_s": 0.0
+      },
+      "tuning/retry_replay": {
+        "modes": [
+          "reference_bf16",
+          "dflash2_bf16"
+        ],
+        "tasks": 7,
+        "successes_each": 5,
+        "attempts": {
+          "reference_bf16": 10,
+          "dflash2_bf16": 10
+        },
+        "total_s": {
+          "reference_bf16": 11.622428939997917,
+          "dflash2_bf16": 7.5087396309681935
+        },
+        "s_per_success": {
+          "reference_bf16": 2.3244857879995835,
+          "dflash2_bf16": 1.5017479261936386
+        },
+        "faster_counts": {
+          "reference_bf16": 0,
+          "dflash2_bf16": 7
+        },
+        "free_oracle_total_s": 7.5087396309681935,
+        "gain_over_best_fixed_s": 0.0
+      },
+      "validation/original": {
+        "modes": [
+          "reference_bf16",
+          "dflash2_bf16"
+        ],
+        "tasks": 11,
+        "successes_each": 3,
+        "attempts": {
+          "reference_bf16": 11,
+          "dflash2_bf16": 11
+        },
+        "total_s": {
+          "reference_bf16": 18.43382527200447,
+          "dflash2_bf16": 10.436523612996098
+        },
+        "s_per_success": {
+          "reference_bf16": 6.14460842400149,
+          "dflash2_bf16": 3.4788412043320327
+        },
+        "faster_counts": {
+          "reference_bf16": 0,
+          "dflash2_bf16": 11
+        },
+        "free_oracle_total_s": 10.436523612996098,
+        "gain_over_best_fixed_s": 0.0
+      },
+      "validation/format": {
+        "modes": [
+          "reference_bf16",
+          "dflash2_bf16"
+        ],
+        "tasks": 11,
+        "successes_each": 5,
+        "attempts": {
+          "reference_bf16": 11,
+          "dflash2_bf16": 11
+        },
+        "total_s": {
+          "reference_bf16": 5.489716035022866,
+          "dflash2_bf16": 3.653303591956501
+        },
+        "s_per_success": {
+          "reference_bf16": 1.0979432070045732,
+          "dflash2_bf16": 0.7306607183913002
+        },
+        "faster_counts": {
+          "reference_bf16": 0,
+          "dflash2_bf16": 11
+        },
+        "free_oracle_total_s": 3.653303591956501,
+        "gain_over_best_fixed_s": 0.0
+      },
+      "validation/retry_replay": {
+        "modes": [
+          "reference_bf16",
+          "dflash2_bf16"
+        ],
+        "tasks": 11,
+        "successes_each": 5,
+        "attempts": {
+          "reference_bf16": 19,
+          "dflash2_bf16": 19
+        },
+        "total_s": {
+          "reference_bf16": 21.34629617203609,
+          "dflash2_bf16": 11.993601777969161
+        },
+        "s_per_success": {
+          "reference_bf16": 4.269259234407218,
+          "dflash2_bf16": 2.398720355593832
+        },
+        "faster_counts": {
+          "reference_bf16": 0,
+          "dflash2_bf16": 11
+        },
+        "free_oracle_total_s": 11.993601777969161,
+        "gain_over_best_fixed_s": 0.0
+      }
+    }
+  },
+  "long-prefix": {
+    "input_sha256": "f1dbebe5d02ac624ae87d8b664bdfd165eacba543feb714d92574186c6716c6b",
+    "groups": {
+      "tuning/original": {
+        "modes": [
+          "reference",
+          "mtp"
+        ],
+        "tasks": 7,
+        "successes_each": 5,
+        "attempts": {
+          "reference": 7,
+          "mtp": 7
+        },
+        "total_s": {
+          "reference": 10.824825915042311,
+          "mtp": 8.815175641793758
+        },
+        "s_per_success": {
+          "reference": 2.164965183008462,
+          "mtp": 1.7630351283587515
+        },
+        "faster_counts": {
+          "reference": 1,
+          "mtp": 6
+        },
+        "free_oracle_total_s": 7.887523428769782,
+        "gain_over_best_fixed_s": 0.9276522130239755
+      },
+      "tuning/format": {
+        "modes": [
+          "reference",
+          "mtp"
+        ],
+        "tasks": 7,
+        "successes_each": 5,
+        "attempts": {
+          "reference": 7,
+          "mtp": 7
+        },
+        "total_s": {
+          "reference": 3.8098118288908154,
+          "mtp": 2.970105981687084
+        },
+        "s_per_success": {
+          "reference": 0.7619623657781631,
+          "mtp": 0.5940211963374168
+        },
+        "faster_counts": {
+          "reference": 0,
+          "mtp": 7
+        },
+        "free_oracle_total_s": 2.970105981687084,
+        "gain_over_best_fixed_s": 0.0
+      },
+      "tuning/retry_replay": {
+        "modes": [
+          "reference",
+          "mtp"
+        ],
+        "tasks": 7,
+        "successes_each": 6,
+        "attempts": {
+          "reference": 9,
+          "mtp": 9
+        },
+        "total_s": {
+          "reference": 11.668984777992591,
+          "mtp": 9.398642671760172
+        },
+        "s_per_success": {
+          "reference": 1.9448307963320985,
+          "mtp": 1.566440445293362
+        },
+        "faster_counts": {
+          "reference": 1,
+          "mtp": 6
+        },
+        "free_oracle_total_s": 8.470990458736196,
+        "gain_over_best_fixed_s": 0.9276522130239755
+      },
+      "validation/original": {
+        "modes": [
+          "reference",
+          "mtp"
+        ],
+        "tasks": 11,
+        "successes_each": 3,
+        "attempts": {
+          "reference": 11,
+          "mtp": 11
+        },
+        "total_s": {
+          "reference": 20.11751677771099,
+          "mtp": 13.459328018128872
+        },
+        "s_per_success": {
+          "reference": 6.705838925903663,
+          "mtp": 4.486442672709624
+        },
+        "faster_counts": {
+          "reference": 0,
+          "mtp": 11
+        },
+        "free_oracle_total_s": 13.459328018128872,
+        "gain_over_best_fixed_s": 0.0
+      },
+      "validation/format": {
+        "modes": [
+          "reference",
+          "mtp"
+        ],
+        "tasks": 11,
+        "successes_each": 5,
+        "attempts": {
+          "reference": 11,
+          "mtp": 11
+        },
+        "total_s": {
+          "reference": 10.821034313878044,
+          "mtp": 5.8205998537596315
+        },
+        "s_per_success": {
+          "reference": 2.164206862775609,
+          "mtp": 1.1641199707519263
+        },
+        "faster_counts": {
+          "reference": 1,
+          "mtp": 10
+        },
+        "free_oracle_total_s": 5.8162332978099585,
+        "gain_over_best_fixed_s": 0.004366555949673057
+      },
+      "validation/retry_replay": {
+        "modes": [
+          "reference",
+          "mtp"
+        ],
+        "tasks": 11,
+        "successes_each": 5,
+        "attempts": {
+          "reference": 19,
+          "mtp": 19
+        },
+        "total_s": {
+          "reference": 29.743422293569893,
+          "mtp": 18.28678943682462
+        },
+        "s_per_success": {
+          "reference": 5.948684458713979,
+          "mtp": 3.657357887364924
+        },
+        "faster_counts": {
+          "reference": 0,
+          "mtp": 11
+        },
+        "free_oracle_total_s": 18.28678943682462,
+        "gain_over_best_fixed_s": 0.0
+      }
+    }
+  }
+}

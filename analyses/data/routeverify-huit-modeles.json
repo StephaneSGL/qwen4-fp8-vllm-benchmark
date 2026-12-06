@@ -1,0 +1,1558 @@
+{
+  "repo": "https://github.com/yucheng-du/RouteVerify",
+  "commit": "2978b6edd123a33649dc821474467792aaed2b23",
+  "npz_bytes": 107292676,
+  "folds_sha256": "d54e5bb12dc027cef9873047f684165378755e3efe0c2d707d9ad31874012ef7",
+  "validation": {
+    "auroc_comparison_atol": 1.1890606421927468e-05,
+    "bootstrap_resamples": 1000,
+    "bootstrap_seed": 20260829,
+    "cells": 138,
+    "elapsed_seconds": 427.6791474040001,
+    "exactly_matching_score_cells": 12,
+    "fitted_classifiers": 690,
+    "limitations": "Only the eight-model, 580-row canonical interface panel. Excludes the 238-group sensitivity, historical 1160-row Qwen comparison and text baselines. No model forwards or GPU recapture.",
+    "max_abs_auroc_difference": 0.00446492271105825,
+    "max_abs_score_difference": 1.2216854385191596,
+    "models": [
+      "gemma4",
+      "glm4_moe_lite",
+      "gpt_oss",
+      "gpt_oss_120b",
+      "nemotron35_lightning",
+      "nemotron3_nano",
+      "qwen36_moe",
+      "qwen3_moe"
+    ],
+    "oof_predictions": 80040,
+    "platform": "Linux-6.17.0-1033-oem-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "reference_comparison": "different",
+    "reference_differences": [
+      {
+        "abs_auroc_difference": 7.134363852556724e-05,
+        "anchor": "early",
+        "feature_family": "post_moe_residual",
+        "layer": 0,
+        "max_abs_score_difference": 0.13174878712635518,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 4.7562425683711496e-05,
+        "anchor": "early",
+        "feature_family": "router_input",
+        "layer": 0,
+        "max_abs_score_difference": 1.2216854385191596,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "router_logits",
+        "layer": 0,
+        "max_abs_score_difference": 0.0005844236340457609,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 3.567181926278362e-05,
+        "anchor": "early",
+        "feature_family": "expert_id_membership_count",
+        "layer": 0,
+        "max_abs_score_difference": 0.01029048391113685,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 0,
+        "max_abs_score_difference": 0.00045431578394605765,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "post_moe_residual",
+        "layer": 29,
+        "max_abs_score_difference": 0.006911548846328941,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "router_input",
+        "layer": 29,
+        "max_abs_score_difference": 9.237448124421732e-05,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "router_logits",
+        "layer": 29,
+        "max_abs_score_difference": 0.0003816608577507097,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 4.7562425683711496e-05,
+        "anchor": "middle",
+        "feature_family": "post_moe_residual",
+        "layer": 15,
+        "max_abs_score_difference": 0.00929892311982794,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "middle",
+        "feature_family": "router_input",
+        "layer": 15,
+        "max_abs_score_difference": 0.009002865728138687,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "middle",
+        "feature_family": "router_logits",
+        "layer": 15,
+        "max_abs_score_difference": 0.0012767997528357888,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 15,
+        "max_abs_score_difference": 2.0436609396323746e-05,
+        "model_id": "gemma4"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "early",
+        "feature_family": "post_moe_residual",
+        "layer": 1,
+        "max_abs_score_difference": 0.030199083086698053,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 4.7562425683711496e-05,
+        "anchor": "early",
+        "feature_family": "router_input",
+        "layer": 1,
+        "max_abs_score_difference": 0.15679193206873587,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "router_logits",
+        "layer": 1,
+        "max_abs_score_difference": 0.0004887951434788818,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 1,
+        "max_abs_score_difference": 2.7414334888842262e-05,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "post_moe_residual",
+        "layer": 51,
+        "max_abs_score_difference": 0.028110116697764198,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "late",
+        "feature_family": "router_input",
+        "layer": 51,
+        "max_abs_score_difference": 0.05098764589517124,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "router_logits",
+        "layer": 51,
+        "max_abs_score_difference": 0.0004674404659184006,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 0.0025802615933412376,
+        "anchor": "late",
+        "feature_family": "expert_id_membership_count",
+        "layer": 51,
+        "max_abs_score_difference": 9.015010959956271e-14,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "middle",
+        "feature_family": "post_moe_residual",
+        "layer": 27,
+        "max_abs_score_difference": 0.015401913219632135,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "middle",
+        "feature_family": "router_input",
+        "layer": 27,
+        "max_abs_score_difference": 0.004723635631377121,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "router_logits",
+        "layer": 27,
+        "max_abs_score_difference": 0.0003628223695937294,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 4.161712247330307e-05,
+        "anchor": "middle",
+        "feature_family": "expert_id_membership_count",
+        "layer": 27,
+        "max_abs_score_difference": 1.0525247340353872e-11,
+        "model_id": "nemotron3_nano"
+      },
+      {
+        "abs_auroc_difference": 9.512485136742299e-05,
+        "anchor": "early",
+        "feature_family": "post_moe_residual",
+        "layer": 1,
+        "max_abs_score_difference": 0.47825891550323973,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "early",
+        "feature_family": "router_input",
+        "layer": 1,
+        "max_abs_score_difference": 0.27317821885344884,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "router_logits",
+        "layer": 1,
+        "max_abs_score_difference": 0.0008510837553514783,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "early",
+        "feature_family": "expert_id_membership_count",
+        "layer": 1,
+        "max_abs_score_difference": 3.5367236250749556e-08,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 1,
+        "max_abs_score_difference": 1.092300743876784e-05,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "post_moe_residual",
+        "layer": 51,
+        "max_abs_score_difference": 0.045524036976910764,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "router_input",
+        "layer": 51,
+        "max_abs_score_difference": 0.0463004549822319,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "router_logits",
+        "layer": 51,
+        "max_abs_score_difference": 0.00311572082931022,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 0.0011236623067776286,
+        "anchor": "late",
+        "feature_family": "expert_id_membership_count",
+        "layer": 51,
+        "max_abs_score_difference": 1.645350522494482e-13,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "middle",
+        "feature_family": "post_moe_residual",
+        "layer": 27,
+        "max_abs_score_difference": 0.01798773500691908,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "router_input",
+        "layer": 27,
+        "max_abs_score_difference": 0.0061513081555837346,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "router_logits",
+        "layer": 27,
+        "max_abs_score_difference": 0.004624367740601265,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 3.567181926278362e-05,
+        "anchor": "middle",
+        "feature_family": "expert_id_membership_count",
+        "layer": 27,
+        "max_abs_score_difference": 8.360752090652568e-10,
+        "model_id": "nemotron35_lightning"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "early",
+        "feature_family": "post_moe_residual",
+        "layer": 0,
+        "max_abs_score_difference": 0.03768283866184419,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "router_input",
+        "layer": 0,
+        "max_abs_score_difference": 0.00620349633007633,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "early",
+        "feature_family": "router_logits",
+        "layer": 0,
+        "max_abs_score_difference": 0.004263803334463079,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 0.00019024970273484598,
+        "anchor": "early",
+        "feature_family": "expert_id_membership_count",
+        "layer": 0,
+        "max_abs_score_difference": 0.0007167607928746378,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 0,
+        "max_abs_score_difference": 2.8086593274245786e-05,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "post_moe_residual",
+        "layer": 39,
+        "max_abs_score_difference": 0.0039982696500295845,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "router_input",
+        "layer": 39,
+        "max_abs_score_difference": 0.002242594944361187,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "router_logits",
+        "layer": 39,
+        "max_abs_score_difference": 0.004300373261010293,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "post_moe_residual",
+        "layer": 20,
+        "max_abs_score_difference": 6.543371352796257e-05,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "router_input",
+        "layer": 20,
+        "max_abs_score_difference": 0.001676657431996631,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "middle",
+        "feature_family": "router_logits",
+        "layer": 20,
+        "max_abs_score_difference": 0.0017396103191756884,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 1.78359096313363e-05,
+        "anchor": "middle",
+        "feature_family": "expert_id_membership_count",
+        "layer": 20,
+        "max_abs_score_difference": 2.5367137013176944e-07,
+        "model_id": "qwen36_moe"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "early",
+        "feature_family": "post_moe_residual",
+        "layer": 0,
+        "max_abs_score_difference": 0.15190722605904483,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "router_input",
+        "layer": 0,
+        "max_abs_score_difference": 0.19173968061524604,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "router_logits",
+        "layer": 0,
+        "max_abs_score_difference": 0.00022810398159878176,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 0.00020214030915577386,
+        "anchor": "early",
+        "feature_family": "expert_id_membership_count",
+        "layer": 0,
+        "max_abs_score_difference": 1.424066420341319e-10,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "late",
+        "feature_family": "post_moe_residual",
+        "layer": 23,
+        "max_abs_score_difference": 0.006275471009956846,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "router_input",
+        "layer": 23,
+        "max_abs_score_difference": 0.011927530156066624,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "router_logits",
+        "layer": 23,
+        "max_abs_score_difference": 0.001075125588744008,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "post_moe_residual",
+        "layer": 12,
+        "max_abs_score_difference": 0.016205526203348697,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "router_input",
+        "layer": 12,
+        "max_abs_score_difference": 0.3879082391281674,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "router_logits",
+        "layer": 12,
+        "max_abs_score_difference": 5.443171676278169e-06,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 1.7835909631447322e-05,
+        "anchor": "middle",
+        "feature_family": "expert_id_membership_count",
+        "layer": 12,
+        "max_abs_score_difference": 1.2168044349891716e-13,
+        "model_id": "gpt_oss"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "post_moe_residual",
+        "layer": 0,
+        "max_abs_score_difference": 0.20514369637032104,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0001426872770511345,
+        "anchor": "early",
+        "feature_family": "router_input",
+        "layer": 0,
+        "max_abs_score_difference": 0.16347520621322165,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "router_logits",
+        "layer": 0,
+        "max_abs_score_difference": 0.007618137414497461,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0004042806183115477,
+        "anchor": "early",
+        "feature_family": "expert_id_membership_count",
+        "layer": 0,
+        "max_abs_score_difference": 0.0005405354130516571,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 0,
+        "max_abs_score_difference": 0.00020924845652769974,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "post_moe_residual",
+        "layer": 47,
+        "max_abs_score_difference": 0.024865140095215565,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "router_input",
+        "layer": 47,
+        "max_abs_score_difference": 0.01964672535408596,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "router_logits",
+        "layer": 47,
+        "max_abs_score_difference": 0.004245127896950862,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.00446492271105825,
+        "anchor": "late",
+        "feature_family": "expert_id_membership_count",
+        "layer": 47,
+        "max_abs_score_difference": 2.8687798271143095e-05,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 47,
+        "max_abs_score_difference": 3.25941499357274e-06,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 5.945303210463937e-05,
+        "anchor": "middle",
+        "feature_family": "post_moe_residual",
+        "layer": 24,
+        "max_abs_score_difference": 0.009817670344041574,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "middle",
+        "feature_family": "router_input",
+        "layer": 24,
+        "max_abs_score_difference": 0.009635206435280708,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "router_logits",
+        "layer": 24,
+        "max_abs_score_difference": 0.0005846331093772861,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 0.00047562425683711496,
+        "anchor": "middle",
+        "feature_family": "expert_id_membership_count",
+        "layer": 24,
+        "max_abs_score_difference": 1.1458465809521812e-07,
+        "model_id": "qwen3_moe"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "early",
+        "feature_family": "post_moe_residual",
+        "layer": 0,
+        "max_abs_score_difference": 0.1440523066994004,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 8.323424494649512e-05,
+        "anchor": "early",
+        "feature_family": "router_input",
+        "layer": 0,
+        "max_abs_score_difference": 0.5638628420533802,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "early",
+        "feature_family": "router_logits",
+        "layer": 0,
+        "max_abs_score_difference": 0.00043023131501152,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 0.00042806183115340346,
+        "anchor": "early",
+        "feature_family": "expert_id_membership_count",
+        "layer": 0,
+        "max_abs_score_difference": 9.100547229690115e-06,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "early",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 0,
+        "max_abs_score_difference": 4.385198949741209e-06,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "post_moe_residual",
+        "layer": 35,
+        "max_abs_score_difference": 0.041079081025161335,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "router_input",
+        "layer": 35,
+        "max_abs_score_difference": 0.008691143016202774,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "late",
+        "feature_family": "router_logits",
+        "layer": 35,
+        "max_abs_score_difference": 4.305230974788188e-05,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 0.0009631391200951578,
+        "anchor": "late",
+        "feature_family": "expert_id_membership_count",
+        "layer": 35,
+        "max_abs_score_difference": 5.80835642916e-08,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 1.1890606420927874e-05,
+        "anchor": "late",
+        "feature_family": "expert_id_aligned_sparse_weights",
+        "layer": 35,
+        "max_abs_score_difference": 7.514197985614146e-06,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "middle",
+        "feature_family": "post_moe_residual",
+        "layer": 18,
+        "max_abs_score_difference": 0.08167040885023447,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 2.3781212841855748e-05,
+        "anchor": "middle",
+        "feature_family": "router_input",
+        "layer": 18,
+        "max_abs_score_difference": 0.014480409273891937,
+        "model_id": "gpt_oss_120b"
+      },
+      {
+        "abs_auroc_difference": 0.0,
+        "anchor": "middle",
+        "feature_family": "router_logits",
+        "layer": 18,
+        "max_abs_score_difference": 0.00015222888959698366,
+        "model_id": "gpt_oss_120b"
+      }
+    ],
+    "runtime": {
+      "numpy": "2.4.4",
+      "pydantic": "2.12.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "threadpoolctl": "3.6.0"
+    },
+    "score_comparison": {
+      "atol": 1e-07,
+      "rtol": 1e-05
+    },
+    "status": "completed",
+    "strict_reference_matched_cells": 51,
+    "threads": 2
+  },
+  "refit_artifact_sha256": {
+    "validation.json": "cfa8d6d213d6195cdc0eb29869c0e4c6d45fd2ccd373317c6b9d51808a3b0775",
+    "interface_access_summary.csv": "9b17b3352c5861bb75f0acb420cf9e038489db3c5ab2f8f1f07cb54a6e40e61a",
+    "interface_access_oof_predictions.jsonl.gz": "5c9783b0b04e07a5627176b7fd00b0b0b0d81443094f2930a0bb87d2d288bda3"
+  },
+  "fold_eval_component_counts": [
+    47,
+    47,
+    47,
+    47,
+    47
+  ],
+  "checked_all_cells_against_sklearn_auc": 138,
+  "identical_rows_labels_group_folds_across_models": true,
+  "bootstrap": {
+    "unit": "source_component",
+    "draws": 1000,
+    "seed": 20260829,
+    "conditional_on_fitted_OOF": true
+  },
+  "models": [
+    {
+      "model_id": "gemma4",
+      "name": "Gemma 4 26B-A4B",
+      "middle_layer": 15,
+      "fold_eval_rows": [
+        120,
+        118,
+        112,
+        118,
+        112
+      ],
+      "pairs_with_different_boundary_step": 0,
+      "metadata_only": {
+        "features": [
+          "boundary_step",
+          "token_position"
+        ],
+        "auroc": 0.5249524375743162,
+        "pair_concordance": 0.7327586206896551
+      },
+      "middle": {
+        "post_moe_residual": {
+          "auroc": 0.8932936979785968,
+          "ci95_conditional": [
+            0.8658240312977407,
+            0.9182024040000385
+          ],
+          "pair_concordance": 0.9172413793103448
+        },
+        "router_input": {
+          "auroc": 0.9007372175980976,
+          "ci95_conditional": [
+            0.873921817996541,
+            0.9249230724869841
+          ],
+          "pair_concordance": 0.9206896551724137
+        },
+        "router_logits": {
+          "auroc": 0.8675980975029727,
+          "ci95_conditional": [
+            0.8376877204809081,
+            0.894269937475521
+          ],
+          "pair_concordance": 0.8827586206896552
+        },
+        "expert_id_membership_count": {
+          "auroc": 0.7883055885850179,
+          "ci95_conditional": [
+            0.7524967903275721,
+            0.8250640324301481
+          ],
+          "pair_concordance": 0.8241379310344827
+        },
+        "expert_id_aligned_sparse_weights": {
+          "auroc": 0.7918549346016647,
+          "ci95_conditional": [
+            0.756625221409652,
+            0.8284904404576432
+          ],
+          "pair_concordance": 0.8379310344827586
+        },
+        "rank_only_sorted_weights_legacy": {
+          "auroc": 0.4816765755053508,
+          "ci95_conditional": [
+            0.43684624760546714,
+            0.5264301049281772
+          ],
+          "pair_concordance": 0.4896551724137931
+        }
+      },
+      "residual_plus_logits": {
+        "feature_dim": 2944,
+        "auroc": 0.8928418549346016,
+        "pair_concordance": 0.9172413793103448
+      },
+      "paired_differences": {
+        "joint_minus_post_moe_residual": {
+          "delta_auroc": -0.0004518430439952592,
+          "ci95_conditional": [
+            -0.0025691411517818562,
+            0.0017474151904809771
+          ]
+        },
+        "logits_minus_post_moe_residual": {
+          "delta_auroc": -0.025695600475624136,
+          "ci95_conditional": [
+            -0.04916967015377636,
+            -0.004527222277416541
+          ]
+        },
+        "logits_minus_metadata_only": {
+          "delta_auroc": 0.3426456599286565,
+          "ci95_conditional": [
+            0.31231285078859894,
+            0.3685857340362769
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "nemotron3_nano",
+      "name": "Nemotron-3 Nano 30B-A3B",
+      "middle_layer": 27,
+      "fold_eval_rows": [
+        120,
+        118,
+        112,
+        118,
+        112
+      ],
+      "pairs_with_different_boundary_step": 0,
+      "metadata_only": {
+        "features": [
+          "boundary_step",
+          "token_position"
+        ],
+        "auroc": 0.5258442330558858,
+        "pair_concordance": 0.7362068965517241
+      },
+      "middle": {
+        "post_moe_residual": {
+          "auroc": 0.8548989298454222,
+          "ci95_conditional": [
+            0.8247731441476678,
+            0.8835170338390114
+          ],
+          "pair_concordance": 0.9
+        },
+        "router_input": {
+          "auroc": 0.8648156956004756,
+          "ci95_conditional": [
+            0.8362977424701796,
+            0.8918249709108136
+          ],
+          "pair_concordance": 0.903448275862069
+        },
+        "router_logits": {
+          "auroc": 0.8308917954815696,
+          "ci95_conditional": [
+            0.800977621455828,
+            0.8613255117249927
+          ],
+          "pair_concordance": 0.8758620689655172
+        },
+        "expert_id_membership_count": {
+          "auroc": 0.6645362663495837,
+          "ci95_conditional": [
+            0.6266645942011895,
+            0.7010623689829864
+          ],
+          "pair_concordance": 0.6982758620689655
+        },
+        "expert_id_aligned_sparse_weights": {
+          "auroc": 0.688359096313912,
+          "ci95_conditional": [
+            0.6512275602155057,
+            0.7241812922956196
+          ],
+          "pair_concordance": 0.7551724137931034
+        },
+        "rank_only_sorted_weights_legacy": {
+          "auroc": 0.6090011890606422,
+          "ci95_conditional": [
+            0.5679939980216081,
+            0.6522454106307192
+          ],
+          "pair_concordance": 0.6275862068965518
+        }
+      },
+      "residual_plus_logits": {
+        "feature_dim": 2816,
+        "auroc": 0.8579548156956005,
+        "pair_concordance": 0.906896551724138
+      },
+      "paired_differences": {
+        "joint_minus_post_moe_residual": {
+          "delta_auroc": 0.0030558858501783526,
+          "ci95_conditional": [
+            -0.0004372142343722157,
+            0.0067562663440051875
+          ]
+        },
+        "logits_minus_post_moe_residual": {
+          "delta_auroc": -0.0240071343638526,
+          "ci95_conditional": [
+            -0.0507850159928515,
+            -0.0015661329073920133
+          ]
+        },
+        "logits_minus_metadata_only": {
+          "delta_auroc": 0.30504756242568376,
+          "ci95_conditional": [
+            0.27607672396060745,
+            0.3326909224029002
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "nemotron35_lightning",
+      "name": "Nemotron-3.5 Lightning 30B-A3B",
+      "middle_layer": 27,
+      "fold_eval_rows": [
+        120,
+        118,
+        112,
+        118,
+        112
+      ],
+      "pairs_with_different_boundary_step": 0,
+      "metadata_only": {
+        "features": [
+          "boundary_step",
+          "token_position"
+        ],
+        "auroc": 0.5258442330558858,
+        "pair_concordance": 0.7362068965517241
+      },
+      "middle": {
+        "post_moe_residual": {
+          "auroc": 0.864922711058264,
+          "ci95_conditional": [
+            0.8342887749477255,
+            0.8911104953193661
+          ],
+          "pair_concordance": 0.8862068965517241
+        },
+        "router_input": {
+          "auroc": 0.8617122473246136,
+          "ci95_conditional": [
+            0.8314461826704249,
+            0.8877576530612244
+          ],
+          "pair_concordance": 0.903448275862069
+        },
+        "router_logits": {
+          "auroc": 0.8258145065398335,
+          "ci95_conditional": [
+            0.7950020784844566,
+            0.8564835334281043
+          ],
+          "pair_concordance": 0.8551724137931035
+        },
+        "expert_id_membership_count": {
+          "auroc": 0.6982282996432818,
+          "ci95_conditional": [
+            0.6584216798127311,
+            0.7387782836239926
+          ],
+          "pair_concordance": 0.6913793103448276
+        },
+        "expert_id_aligned_sparse_weights": {
+          "auroc": 0.7328180737217598,
+          "ci95_conditional": [
+            0.6939788676137046,
+            0.767819954185756
+          ],
+          "pair_concordance": 0.7793103448275862
+        },
+        "rank_only_sorted_weights_legacy": {
+          "auroc": 0.6694411414982164,
+          "ci95_conditional": [
+            0.6286398639676665,
+            0.7065403424902413
+          ],
+          "pair_concordance": 0.7172413793103448
+        }
+      },
+      "residual_plus_logits": {
+        "feature_dim": 2816,
+        "auroc": 0.863912009512485,
+        "pair_concordance": 0.8862068965517241
+      },
+      "paired_differences": {
+        "joint_minus_post_moe_residual": {
+          "delta_auroc": -0.0010107015457789803,
+          "ci95_conditional": [
+            -0.00368722708393161,
+            0.0017236864279222522
+          ]
+        },
+        "logits_minus_post_moe_residual": {
+          "delta_auroc": -0.039108204518430556,
+          "ci95_conditional": [
+            -0.06180244185895633,
+            -0.01759041890058654
+          ]
+        },
+        "logits_minus_metadata_only": {
+          "delta_auroc": 0.29997027348394767,
+          "ci95_conditional": [
+            0.26776824917371134,
+            0.3301571742913836
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "qwen36_moe",
+      "name": "Qwen3.6-35B-A3B",
+      "middle_layer": 20,
+      "fold_eval_rows": [
+        120,
+        118,
+        112,
+        118,
+        112
+      ],
+      "pairs_with_different_boundary_step": 0,
+      "metadata_only": {
+        "features": [
+          "boundary_step",
+          "token_position"
+        ],
+        "auroc": 0.5239536266349584,
+        "pair_concordance": 0.7310344827586207
+      },
+      "middle": {
+        "post_moe_residual": {
+          "auroc": 0.8709750297265161,
+          "ci95_conditional": [
+            0.8418018239790803,
+            0.8976165058426896
+          ],
+          "pair_concordance": 0.906896551724138
+        },
+        "router_input": {
+          "auroc": 0.8731866825208086,
+          "ci95_conditional": [
+            0.8433485906638779,
+            0.8992017781063507
+          ],
+          "pair_concordance": 0.903448275862069
+        },
+        "router_logits": {
+          "auroc": 0.8152080856123662,
+          "ci95_conditional": [
+            0.7826178665725653,
+            0.8485261450270489
+          ],
+          "pair_concordance": 0.8448275862068966
+        },
+        "expert_id_membership_count": {
+          "auroc": 0.7823900118906064,
+          "ci95_conditional": [
+            0.7463093631391664,
+            0.8160248935859032
+          ],
+          "pair_concordance": 0.7982758620689655
+        },
+        "expert_id_aligned_sparse_weights": {
+          "auroc": 0.7901070154577884,
+          "ci95_conditional": [
+            0.754246204731077,
+            0.8237506551817165
+          ],
+          "pair_concordance": 0.8103448275862069
+        },
+        "rank_only_sorted_weights_legacy": {
+          "auroc": 0.5341379310344827,
+          "ci95_conditional": [
+            0.491566955667728,
+            0.579801550833604
+          ],
+          "pair_concordance": 0.5413793103448276
+        }
+      },
+      "residual_plus_logits": {
+        "feature_dim": 2304,
+        "auroc": 0.868370986920333,
+        "pair_concordance": 0.9
+      },
+      "paired_differences": {
+        "joint_minus_post_moe_residual": {
+          "delta_auroc": -0.0026040428061830934,
+          "ci95_conditional": [
+            -0.0069087226166148095,
+            0.0011507638059991873
+          ]
+        },
+        "logits_minus_post_moe_residual": {
+          "delta_auroc": -0.05576694411414984,
+          "ci95_conditional": [
+            -0.08022822245578524,
+            -0.030683763522770236
+          ]
+        },
+        "logits_minus_metadata_only": {
+          "delta_auroc": 0.29125445897740787,
+          "ci95_conditional": [
+            0.2587946109275807,
+            0.3219271527664287
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "gpt_oss",
+      "name": "GPT-OSS-20B",
+      "middle_layer": 12,
+      "fold_eval_rows": [
+        120,
+        118,
+        112,
+        118,
+        112
+      ],
+      "pairs_with_different_boundary_step": 0,
+      "metadata_only": {
+        "features": [
+          "boundary_step",
+          "token_position"
+        ],
+        "auroc": 0.5236206896551724,
+        "pair_concordance": 0.7275862068965517
+      },
+      "middle": {
+        "post_moe_residual": {
+          "auroc": 0.8293816884661117,
+          "ci95_conditional": [
+            0.7991812712771279,
+            0.8590991110908284
+          ],
+          "pair_concordance": 0.8517241379310345
+        },
+        "router_input": {
+          "auroc": 0.8365755053507729,
+          "ci95_conditional": [
+            0.8079952823843293,
+            0.8642134298284986
+          ],
+          "pair_concordance": 0.8586206896551725
+        },
+        "router_logits": {
+          "auroc": 0.8006183115338883,
+          "ci95_conditional": [
+            0.7688338245189746,
+            0.8346238269842212
+          ],
+          "pair_concordance": 0.8517241379310345
+        },
+        "expert_id_membership_count": {
+          "auroc": 0.681141498216409,
+          "ci95_conditional": [
+            0.6460465369556917,
+            0.7165447483106346
+          ],
+          "pair_concordance": 0.6982758620689655
+        },
+        "expert_id_aligned_sparse_weights": {
+          "auroc": 0.7146730083234245,
+          "ci95_conditional": [
+            0.681578554595688,
+            0.7507382315527356
+          ],
+          "pair_concordance": 0.7620689655172413
+        },
+        "rank_only_sorted_weights_legacy": {
+          "auroc": 0.6401189060642092,
+          "ci95_conditional": [
+            0.6037849385563505,
+            0.6772349591362118
+          ],
+          "pair_concordance": 0.6655172413793103
+        }
+      },
+      "residual_plus_logits": {
+        "feature_dim": 2912,
+        "auroc": 0.8293222354340071,
+        "pair_concordance": 0.8517241379310345
+      },
+      "paired_differences": {
+        "joint_minus_post_moe_residual": {
+          "delta_auroc": -5.945303210463937e-05,
+          "ci95_conditional": [
+            -0.001190240031739731,
+            0.0012125059037807664
+          ]
+        },
+        "logits_minus_post_moe_residual": {
+          "delta_auroc": -0.028763376932223417,
+          "ci95_conditional": [
+            -0.05073640309155775,
+            -0.00602038955812025
+          ]
+        },
+        "logits_minus_metadata_only": {
+          "delta_auroc": 0.2769976218787159,
+          "ci95_conditional": [
+            0.2466081883598137,
+            0.31098512915330506
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "qwen3_moe",
+      "name": "Qwen3-30B-A3B",
+      "middle_layer": 24,
+      "fold_eval_rows": [
+        120,
+        118,
+        112,
+        118,
+        112
+      ],
+      "pairs_with_different_boundary_step": 210,
+      "metadata_only": {
+        "features": [
+          "boundary_step",
+          "token_position"
+        ],
+        "auroc": 0.5741379310344827,
+        "pair_concordance": 0.5862068965517241
+      },
+      "middle": {
+        "post_moe_residual": {
+          "auroc": 0.9073900118906064,
+          "ci95_conditional": [
+            0.8832965217064099,
+            0.9301850854420537
+          ],
+          "pair_concordance": 0.903448275862069
+        },
+        "router_input": {
+          "auroc": 0.915,
+          "ci95_conditional": [
+            0.8924319874468098,
+            0.9364264571368719
+          ],
+          "pair_concordance": 0.9172413793103448
+        },
+        "router_logits": {
+          "auroc": 0.8839417360285374,
+          "ci95_conditional": [
+            0.857860519357133,
+            0.9103053587910986
+          ],
+          "pair_concordance": 0.8655172413793103
+        },
+        "expert_id_membership_count": {
+          "auroc": 0.6847086801426873,
+          "ci95_conditional": [
+            0.644915121504838,
+            0.7251297130177874
+          ],
+          "pair_concordance": 0.6982758620689655
+        },
+        "expert_id_aligned_sparse_weights": {
+          "auroc": 0.7496730083234245,
+          "ci95_conditional": [
+            0.7111081906022644,
+            0.7903356726783766
+          ],
+          "pair_concordance": 0.7965517241379311
+        },
+        "rank_only_sorted_weights_legacy": {
+          "auroc": 0.7217419738406659,
+          "ci95_conditional": [
+            0.6831927182225707,
+            0.7628923109401389
+          ],
+          "pair_concordance": 0.7310344827586207
+        }
+      },
+      "residual_plus_logits": {
+        "feature_dim": 2176,
+        "auroc": 0.9076991676575505,
+        "pair_concordance": 0.9103448275862069
+      },
+      "paired_differences": {
+        "joint_minus_post_moe_residual": {
+          "delta_auroc": 0.0003091557669441247,
+          "ci95_conditional": [
+            -0.0020211949876245165,
+            0.0026294487800175258
+          ]
+        },
+        "logits_minus_post_moe_residual": {
+          "delta_auroc": -0.02344827586206899,
+          "ci95_conditional": [
+            -0.04542383774612005,
+            -0.003542303969547708
+          ]
+        },
+        "logits_minus_metadata_only": {
+          "delta_auroc": 0.3098038049940547,
+          "ci95_conditional": [
+            0.2661588204230739,
+            0.3466266930857436
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "glm4_moe_lite",
+      "name": "GLM-4.7-Flash",
+      "middle_layer": 24,
+      "fold_eval_rows": [
+        120,
+        118,
+        112,
+        118,
+        112
+      ],
+      "pairs_with_different_boundary_step": 0,
+      "metadata_only": {
+        "features": [
+          "boundary_step",
+          "token_position"
+        ],
+        "auroc": 0.5234304399524377,
+        "pair_concordance": 0.7258620689655172
+      },
+      "middle": {
+        "post_moe_residual": {
+          "auroc": 0.864601664684899,
+          "ci95_conditional": [
+            0.8386526245063197,
+            0.891767579246785
+          ],
+          "pair_concordance": 0.9137931034482759
+        },
+        "router_input": {
+          "auroc": 0.8716646848989298,
+          "ci95_conditional": [
+            0.8451343823618821,
+            0.8973245742286704
+          ],
+          "pair_concordance": 0.906896551724138
+        },
+        "router_logits": {
+          "auroc": 0.8179667063020214,
+          "ci95_conditional": [
+            0.7863930019253832,
+            0.8476137988639911
+          ],
+          "pair_concordance": 0.8551724137931035
+        },
+        "expert_id_membership_count": {
+          "auroc": 0.7010285374554103,
+          "ci95_conditional": [
+            0.6643502802582945,
+            0.7396513549033106
+          ],
+          "pair_concordance": 0.7206896551724138
+        },
+        "expert_id_aligned_sparse_weights": {
+          "auroc": 0.7426872770511296,
+          "ci95_conditional": [
+            0.7082199198494401,
+            0.7774528503459852
+          ],
+          "pair_concordance": 0.7931034482758621
+        },
+        "rank_only_sorted_weights_legacy": {
+          "auroc": 0.6906896551724138,
+          "ci95_conditional": [
+            0.6529680621310648,
+            0.72782996384843
+          ],
+          "pair_concordance": 0.7241379310344828
+        }
+      },
+      "residual_plus_logits": {
+        "feature_dim": 2112,
+        "auroc": 0.861129607609988,
+        "pair_concordance": 0.9137931034482759
+      },
+      "paired_differences": {
+        "joint_minus_post_moe_residual": {
+          "delta_auroc": -0.003472057074910939,
+          "ci95_conditional": [
+            -0.006295142159921749,
+            -0.0007746689471062999
+          ]
+        },
+        "logits_minus_post_moe_residual": {
+          "delta_auroc": -0.04663495838287757,
+          "ci95_conditional": [
+            -0.07122875322592787,
+            -0.022054321216053788
+          ]
+        },
+        "logits_minus_metadata_only": {
+          "delta_auroc": 0.29453626634958374,
+          "ci95_conditional": [
+            0.26456739169604293,
+            0.3222430356278267
+          ]
+        }
+      }
+    },
+    {
+      "model_id": "gpt_oss_120b",
+      "name": "GPT-OSS-120B",
+      "middle_layer": 18,
+      "fold_eval_rows": [
+        120,
+        118,
+        112,
+        118,
+        112
+      ],
+      "pairs_with_different_boundary_step": 0,
+      "metadata_only": {
+        "features": [
+          "boundary_step",
+          "token_position"
+        ],
+        "auroc": 0.5236206896551724,
+        "pair_concordance": 0.7275862068965517
+      },
+      "middle": {
+        "post_moe_residual": {
+          "auroc": 0.8812960760998811,
+          "ci95_conditional": [
+            0.8542832741568813,
+            0.905835744106245
+          ],
+          "pair_concordance": 0.903448275862069
+        },
+        "router_input": {
+          "auroc": 0.8846611177170036,
+          "ci95_conditional": [
+            0.8580126161262841,
+            0.9074992278370664
+          ],
+          "pair_concordance": 0.9103448275862069
+        },
+        "router_logits": {
+          "auroc": 0.8598692033293698,
+          "ci95_conditional": [
+            0.8310462700876552,
+            0.8867775929388025
+          ],
+          "pair_concordance": 0.8896551724137931
+        },
+        "expert_id_membership_count": {
+          "auroc": 0.6703864447086801,
+          "ci95_conditional": [
+            0.6325360270717381,
+            0.7127014394065252
+          ],
+          "pair_concordance": 0.6741379310344827
+        },
+        "expert_id_aligned_sparse_weights": {
+          "auroc": 0.7038882282996433,
+          "ci95_conditional": [
+            0.6678196580626933,
+            0.7432808722383999
+          ],
+          "pair_concordance": 0.7793103448275862
+        },
+        "rank_only_sorted_weights_legacy": {
+          "auroc": 0.6277764565992866,
+          "ci95_conditional": [
+            0.5939465250997317,
+            0.6627377104965742
+          ],
+          "pair_concordance": 0.6793103448275862
+        }
+      },
+      "residual_plus_logits": {
+        "feature_dim": 3008,
+        "auroc": 0.8816171224732461,
+        "pair_concordance": 0.903448275862069
+      },
+      "paired_differences": {
+        "joint_minus_post_moe_residual": {
+          "delta_auroc": 0.0003210463733649416,
+          "ci95_conditional": [
+            -0.0014649094838275116,
+            0.0024611975277322004
+          ]
+        },
+        "logits_minus_post_moe_residual": {
+          "delta_auroc": -0.021426872770511363,
+          "ci95_conditional": [
+            -0.04229066773842601,
+            -0.0002629992418600381
+          ]
+        },
+        "logits_minus_metadata_only": {
+          "delta_auroc": 0.3362485136741974,
+          "ci95_conditional": [
+            0.3077625695655856,
+            0.361849326839668
+          ]
+        }
+      }
+    }
+  ]
+}

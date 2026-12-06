@@ -1,0 +1,674 @@
+{
+  "sha256": {
+    "export": "02dcbfdcd1463489b1f0e96417a837a7ab3be8a9db966d440a1dd811e24a041e",
+    "paired_log": "577da60a63cd700c2e4891b1db33497d8661538c71ced598a12846395688d8fd"
+  },
+  "setup_observed_s": {
+    "reference_bf16": {
+      "ready_s": 142.03416086499055,
+      "warmup_s": [
+        2.1423382149951067,
+        1.897440139990067
+      ]
+    },
+    "dflash2_bf16": {
+      "ready_s": 168.03596816799836,
+      "warmup_s": [
+        1.6494601629965473,
+        1.6439343000092776
+      ]
+    }
+  },
+  "setup_gaps_for_replay_s": {
+    "both_cold_ready_only": 26.00180730300781,
+    "both_cold_with_two_warmup_requests": 25.25542341102846,
+    "ar_already_warm_start_dflash2_ready_only": 168.03596816799836,
+    "ar_already_warm_start_dflash2_with_warmups": 171.3293626310042
+  },
+  "graded_task_panels": {
+    "format_quality_record": {
+      "task_order": [
+        "T-contexte",
+        "T-agent",
+        "T-outils",
+        "T-raison",
+        "T-sql",
+        "T-tests",
+        "T-python-timer"
+      ],
+      "attempted_per_arm": 7,
+      "successes_per_arm": 4,
+      "ar_s": 3.6131572120211786,
+      "dflash2_s": 2.6507500729931053,
+      "ar_s_per_success_all_tasks_in_numerator": 0.9032893030052946,
+      "dflash2_s_per_success_all_tasks_in_numerator": 0.6626875182482763,
+      "paired_savings_s": [
+        0.04917180600750726,
+        0.3995169440022437,
+        0.09537328999431338,
+        0.0034389319916954264,
+        0.0346274430048652,
+        0.36740294001356233,
+        0.012875784013886005
+      ],
+      "replayed_number_of_tasks_to_recoup_setup": {
+        "both_cold_ready_only": {
+          "first_in_measured_order": 190,
+          "cyclic_start_min_max": [
+            190,
+            191
+          ],
+          "mean_mix_ceiling": 190
+        },
+        "both_cold_with_two_warmup_requests": {
+          "first_in_measured_order": 184,
+          "cyclic_start_min_max": [
+            183,
+            186
+          ],
+          "mean_mix_ceiling": 184
+        },
+        "ar_already_warm_start_dflash2_ready_only": {
+          "first_in_measured_order": 1223,
+          "cyclic_start_min_max": [
+            1222,
+            1225
+          ],
+          "mean_mix_ceiling": 1223
+        },
+        "ar_already_warm_start_dflash2_with_warmups": {
+          "first_in_measured_order": 1247,
+          "cyclic_start_min_max": [
+            1247,
+            1248
+          ],
+          "mean_mix_ceiling": 1247
+        }
+      },
+      "strictly_matched_work": [
+        {
+          "id": "T-contexte",
+          "completion_tokens": 15,
+          "ok": false,
+          "ar_s": 0.19123858799866866,
+          "dflash2_s": 0.1420667819911614
+        },
+        {
+          "id": "T-raison",
+          "completion_tokens": 6,
+          "ok": false,
+          "ar_s": 0.1347158739954466,
+          "dflash2_s": 0.13127694200375117
+        },
+        {
+          "id": "T-sql",
+          "completion_tokens": 21,
+          "ok": false,
+          "ar_s": 0.25198302800708916,
+          "dflash2_s": 0.21735558500222396
+        },
+        {
+          "id": "T-tests",
+          "completion_tokens": 85,
+          "ok": true,
+          "ar_s": 0.6473517660051584,
+          "dflash2_s": 0.2799488259915961
+        },
+        {
+          "id": "T-python-timer",
+          "completion_tokens": 7,
+          "ok": true,
+          "ar_s": 0.14655378700990696,
+          "dflash2_s": 0.13367800299602095
+        }
+      ]
+    },
+    "quality_record": {
+      "task_order": [
+        "T-contexte",
+        "T-agent",
+        "T-outils",
+        "T-raison",
+        "T-sql",
+        "T-tests",
+        "T-python-timer"
+      ],
+      "attempted_per_arm": 7,
+      "successes_per_arm": 4,
+      "ar_s": 10.588378271990223,
+      "dflash2_s": 6.880158277970622,
+      "ar_s_per_success_all_tasks_in_numerator": 2.6470945679975557,
+      "dflash2_s_per_success_all_tasks_in_numerator": 1.7200395694926556,
+      "paired_savings_s": [
+        0.05655746901175007,
+        0.22994795799604617,
+        0.07283836898568552,
+        0.847217478993116,
+        0.6775165400031256,
+        1.7802156610123347,
+        0.04392651801754255
+      ],
+      "replayed_number_of_tasks_to_recoup_setup": {
+        "both_cold_ready_only": {
+          "first_in_measured_order": 50,
+          "cyclic_start_min_max": [
+            50,
+            51
+          ],
+          "mean_mix_ceiling": 50
+        },
+        "both_cold_with_two_warmup_requests": {
+          "first_in_measured_order": 48,
+          "cyclic_start_min_max": [
+            45,
+            49
+          ],
+          "mean_mix_ceiling": 48
+        },
+        "ar_already_warm_start_dflash2_ready_only": {
+          "first_in_measured_order": 319,
+          "cyclic_start_min_max": [
+            316,
+            320
+          ],
+          "mean_mix_ceiling": 318
+        },
+        "ar_already_warm_start_dflash2_with_warmups": {
+          "first_in_measured_order": 326,
+          "cyclic_start_min_max": [
+            323,
+            327
+          ],
+          "mean_mix_ceiling": 324
+        }
+      },
+      "strictly_matched_work": [
+        {
+          "id": "T-contexte",
+          "completion_tokens": 18,
+          "ok": true,
+          "ar_s": 1.1073559200012824,
+          "dflash2_s": 1.0507984509895323
+        },
+        {
+          "id": "T-python-timer",
+          "completion_tokens": 12,
+          "ok": true,
+          "ar_s": 0.18509278300916776,
+          "dflash2_s": 0.1411662649916252
+        }
+      ]
+    },
+    "validation_format_quality_record": {
+      "task_order": [
+        "V-python-arrondi",
+        "V-outils",
+        "V-raison-acquisition",
+        "V-sql-ecarts",
+        "V-contexte",
+        "V-agent",
+        "V-python-recouvrement",
+        "V-sql-dernier",
+        "V-tests",
+        "V-raison-fraction",
+        "V-raison-plan"
+      ],
+      "attempted_per_arm": 11,
+      "successes_per_arm": 5,
+      "ar_s": 5.489716035022866,
+      "dflash2_s": 3.653303591956501,
+      "ar_s_per_success_all_tasks_in_numerator": 1.0979432070045732,
+      "dflash2_s_per_success_all_tasks_in_numerator": 0.7306607183913002,
+      "paired_savings_s": [
+        0.5942278160073329,
+        0.07773781700234395,
+        0.04704793500422966,
+        0.10417474100540858,
+        0.03640169999562204,
+        0.36688019100984093,
+        0.06391826900653541,
+        0.0768366640113527,
+        0.4194918889988912,
+        0.0407257250190014,
+        0.008969696005806327
+      ],
+      "replayed_number_of_tasks_to_recoup_setup": {
+        "both_cold_ready_only": {
+          "first_in_measured_order": 155,
+          "cyclic_start_min_max": [
+            155,
+            159
+          ],
+          "mean_mix_ceiling": 156
+        },
+        "both_cold_with_two_warmup_requests": {
+          "first_in_measured_order": 152,
+          "cyclic_start_min_max": [
+            150,
+            154
+          ],
+          "mean_mix_ceiling": 152
+        },
+        "ar_already_warm_start_dflash2_ready_only": {
+          "first_in_measured_order": 1007,
+          "cyclic_start_min_max": [
+            1005,
+            1009
+          ],
+          "mean_mix_ceiling": 1007
+        },
+        "ar_already_warm_start_dflash2_with_warmups": {
+          "first_in_measured_order": 1024,
+          "cyclic_start_min_max": [
+            1024,
+            1028
+          ],
+          "mean_mix_ceiling": 1027
+        }
+      },
+      "strictly_matched_work": [
+        {
+          "id": "V-raison-acquisition",
+          "completion_tokens": 16,
+          "ok": false,
+          "ar_s": 0.20323284200276248,
+          "dflash2_s": 0.15618490699853282
+        },
+        {
+          "id": "V-sql-ecarts",
+          "completion_tokens": 29,
+          "ok": false,
+          "ar_s": 0.3076893520046724,
+          "dflash2_s": 0.20351461099926382
+        },
+        {
+          "id": "V-contexte",
+          "completion_tokens": 16,
+          "ok": true,
+          "ar_s": 0.37183454899059143,
+          "dflash2_s": 0.3354328489949694
+        },
+        {
+          "id": "V-python-recouvrement",
+          "completion_tokens": 18,
+          "ok": true,
+          "ar_s": 0.21126194500538986,
+          "dflash2_s": 0.14734367599885445
+        },
+        {
+          "id": "V-sql-dernier",
+          "completion_tokens": 23,
+          "ok": true,
+          "ar_s": 0.26612861300236546,
+          "dflash2_s": 0.18929194899101276
+        },
+        {
+          "id": "V-raison-fraction",
+          "completion_tokens": 15,
+          "ok": false,
+          "ar_s": 0.19683330701082014,
+          "dflash2_s": 0.15610758199181873
+        },
+        {
+          "id": "V-raison-plan",
+          "completion_tokens": 7,
+          "ok": false,
+          "ar_s": 0.1407928400003584,
+          "dflash2_s": 0.13182314399455208
+        }
+      ]
+    },
+    "validation_quality_record": {
+      "task_order": [
+        "V-python-arrondi",
+        "V-outils",
+        "V-raison-acquisition",
+        "V-sql-ecarts",
+        "V-contexte",
+        "V-agent",
+        "V-python-recouvrement",
+        "V-sql-dernier",
+        "V-tests",
+        "V-raison-fraction",
+        "V-raison-plan"
+      ],
+      "attempted_per_arm": 11,
+      "successes_per_arm": 3,
+      "ar_s": 18.43382527200447,
+      "dflash2_s": 10.436523612996098,
+      "ar_s_per_success_all_tasks_in_numerator": 6.14460842400149,
+      "dflash2_s_per_success_all_tasks_in_numerator": 3.4788412043320327,
+      "paired_savings_s": [
+        1.4111948670179117,
+        0.08831612598442007,
+        0.8277407819987275,
+        0.2640441289986484,
+        0.0367016210075235,
+        0.23425834299996495,
+        0.057255685998825356,
+        0.45260274500469677,
+        2.013679947005585,
+        1.6317538400035119,
+        0.9797535729885567
+      ],
+      "replayed_number_of_tasks_to_recoup_setup": {
+        "both_cold_ready_only": {
+          "first_in_measured_order": 36,
+          "cyclic_start_min_max": [
+            34,
+            41
+          ],
+          "mean_mix_ceiling": 36
+        },
+        "both_cold_with_two_warmup_requests": {
+          "first_in_measured_order": 34,
+          "cyclic_start_min_max": [
+            34,
+            39
+          ],
+          "mean_mix_ceiling": 35
+        },
+        "ar_already_warm_start_dflash2_ready_only": {
+          "first_in_measured_order": 232,
+          "cyclic_start_min_max": [
+            232,
+            233
+          ],
+          "mean_mix_ceiling": 232
+        },
+        "ar_already_warm_start_dflash2_with_warmups": {
+          "first_in_measured_order": 240,
+          "cyclic_start_min_max": [
+            233,
+            240
+          ],
+          "mean_mix_ceiling": 236
+        }
+      },
+      "strictly_matched_work": [
+        {
+          "id": "V-contexte",
+          "completion_tokens": 16,
+          "ok": true,
+          "ar_s": 0.3733344170032069,
+          "dflash2_s": 0.3366327959956834
+        },
+        {
+          "id": "V-python-recouvrement",
+          "completion_tokens": 19,
+          "ok": false,
+          "ar_s": 0.21589692699490115,
+          "dflash2_s": 0.1586412409960758
+        }
+      ]
+    }
+  },
+  "performance_panels": {
+    "all": {
+      "pairs": [
+        {
+          "case": "C-1",
+          "repeat": 1,
+          "ar_tokens": 210,
+          "dflash2_tokens": 206,
+          "ar_finish": "stop",
+          "dflash2_finish": "stop",
+          "ar_s": 1.5839743170072325,
+          "dflash2_s": 0.8455655049911002,
+          "ar_first_visible_s": 0.19589076199918054,
+          "dflash2_first_visible_s": 0.19930378599383403
+        },
+        {
+          "case": "C-1",
+          "repeat": 2,
+          "ar_tokens": 252,
+          "dflash2_tokens": 224,
+          "ar_finish": "stop",
+          "dflash2_finish": "stop",
+          "ar_s": 1.8643366239994066,
+          "dflash2_s": 0.8865068890008843,
+          "ar_first_visible_s": 0.19263551699987147,
+          "dflash2_first_visible_s": 0.19565409199276473
+        },
+        {
+          "case": "C-2",
+          "repeat": 1,
+          "ar_tokens": 256,
+          "dflash2_tokens": 256,
+          "ar_finish": "length",
+          "dflash2_finish": "length",
+          "ar_s": 1.8906228239939082,
+          "dflash2_s": 1.2380632390122628,
+          "ar_first_visible_s": 0.1921444149920717,
+          "dflash2_first_visible_s": 0.19524033700872678
+        },
+        {
+          "case": "C-2",
+          "repeat": 2,
+          "ar_tokens": 256,
+          "dflash2_tokens": 256,
+          "ar_finish": "length",
+          "dflash2_finish": "length",
+          "ar_s": 1.8895136310020462,
+          "dflash2_s": 1.277755679009715,
+          "ar_first_visible_s": 0.1921202439989429,
+          "dflash2_first_visible_s": 0.19579527000314556
+        },
+        {
+          "case": "C-3",
+          "repeat": 1,
+          "ar_tokens": 256,
+          "dflash2_tokens": 256,
+          "ar_finish": "length",
+          "dflash2_finish": "length",
+          "ar_s": 1.8878154800040647,
+          "dflash2_s": 1.2058802630053833,
+          "ar_first_visible_s": 0.19269393300055526,
+          "dflash2_first_visible_s": 0.19076691899681464
+        },
+        {
+          "case": "C-3",
+          "repeat": 2,
+          "ar_tokens": 256,
+          "dflash2_tokens": 256,
+          "ar_finish": "length",
+          "dflash2_finish": "length",
+          "ar_s": 1.8929657879925799,
+          "dflash2_s": 1.4362999279983342,
+          "ar_first_visible_s": 0.19339158599905204,
+          "dflash2_first_visible_s": 0.19595013800426386
+        },
+        {
+          "case": "C-4",
+          "repeat": 1,
+          "ar_tokens": 196,
+          "dflash2_tokens": 185,
+          "ar_finish": "stop",
+          "dflash2_finish": "stop",
+          "ar_s": 1.4907520090055186,
+          "dflash2_s": 0.8641617310058791,
+          "ar_first_visible_s": 0.19245795799361076,
+          "dflash2_first_visible_s": 0.1965111470053671
+        },
+        {
+          "case": "C-4",
+          "repeat": 2,
+          "ar_tokens": 173,
+          "dflash2_tokens": 223,
+          "ar_finish": "stop",
+          "dflash2_finish": "stop",
+          "ar_s": 1.3384635580005124,
+          "dflash2_s": 0.9682859239983372,
+          "ar_first_visible_s": 0.19169389599119313,
+          "dflash2_first_visible_s": 0.19618442900537048
+        }
+      ],
+      "ar_s": 13.838444231005269,
+      "dflash2_s": 8.722519158021896,
+      "sum_request_savings_s": 5.115925072983373,
+      "sum_first_visible_savings_s": -0.022377807035809383,
+      "sum_post_first_visible_savings_s": 5.138302880019182,
+      "first_visible_wins_dflash2": 1,
+      "full_request_wins_dflash2": 8,
+      "replayed_number_of_requests_to_recoup_setup": {
+        "both_cold_ready_only": {
+          "first_in_measured_order": 41,
+          "cyclic_start_min_max": [
+            41,
+            42
+          ],
+          "mean_mix_ceiling": 41
+        },
+        "both_cold_with_two_warmup_requests": {
+          "first_in_measured_order": 40,
+          "cyclic_start_min_max": [
+            40,
+            40
+          ],
+          "mean_mix_ceiling": 40
+        },
+        "ar_already_warm_start_dflash2_ready_only": {
+          "first_in_measured_order": 263,
+          "cyclic_start_min_max": [
+            263,
+            264
+          ],
+          "mean_mix_ceiling": 263
+        },
+        "ar_already_warm_start_dflash2_with_warmups": {
+          "first_in_measured_order": 268,
+          "cyclic_start_min_max": [
+            268,
+            269
+          ],
+          "mean_mix_ceiling": 268
+        }
+      }
+    },
+    "same_output_length": {
+      "pairs": [
+        {
+          "case": "C-2",
+          "repeat": 1,
+          "ar_tokens": 256,
+          "dflash2_tokens": 256,
+          "ar_finish": "length",
+          "dflash2_finish": "length",
+          "ar_s": 1.8906228239939082,
+          "dflash2_s": 1.2380632390122628,
+          "ar_first_visible_s": 0.1921444149920717,
+          "dflash2_first_visible_s": 0.19524033700872678
+        },
+        {
+          "case": "C-2",
+          "repeat": 2,
+          "ar_tokens": 256,
+          "dflash2_tokens": 256,
+          "ar_finish": "length",
+          "dflash2_finish": "length",
+          "ar_s": 1.8895136310020462,
+          "dflash2_s": 1.277755679009715,
+          "ar_first_visible_s": 0.1921202439989429,
+          "dflash2_first_visible_s": 0.19579527000314556
+        },
+        {
+          "case": "C-3",
+          "repeat": 1,
+          "ar_tokens": 256,
+          "dflash2_tokens": 256,
+          "ar_finish": "length",
+          "dflash2_finish": "length",
+          "ar_s": 1.8878154800040647,
+          "dflash2_s": 1.2058802630053833,
+          "ar_first_visible_s": 0.19269393300055526,
+          "dflash2_first_visible_s": 0.19076691899681464
+        },
+        {
+          "case": "C-3",
+          "repeat": 2,
+          "ar_tokens": 256,
+          "dflash2_tokens": 256,
+          "ar_finish": "length",
+          "dflash2_finish": "length",
+          "ar_s": 1.8929657879925799,
+          "dflash2_s": 1.4362999279983342,
+          "ar_first_visible_s": 0.19339158599905204,
+          "dflash2_first_visible_s": 0.19595013800426386
+        }
+      ],
+      "ar_s": 7.560917722992599,
+      "dflash2_s": 5.157999109025695,
+      "sum_request_savings_s": 2.4029186139669036,
+      "sum_first_visible_savings_s": -0.007402486022328958,
+      "sum_post_first_visible_savings_s": 2.4103210999892326,
+      "first_visible_wins_dflash2": 1,
+      "full_request_wins_dflash2": 4,
+      "replayed_number_of_requests_to_recoup_setup": {
+        "both_cold_ready_only": {
+          "first_in_measured_order": 44,
+          "cyclic_start_min_max": [
+            44,
+            44
+          ],
+          "mean_mix_ceiling": 44
+        },
+        "both_cold_with_two_warmup_requests": {
+          "first_in_measured_order": 42,
+          "cyclic_start_min_max": [
+            42,
+            43
+          ],
+          "mean_mix_ceiling": 43
+        },
+        "ar_already_warm_start_dflash2_ready_only": {
+          "first_in_measured_order": 280,
+          "cyclic_start_min_max": [
+            280,
+            280
+          ],
+          "mean_mix_ceiling": 280
+        },
+        "ar_already_warm_start_dflash2_with_warmups": {
+          "first_in_measured_order": 286,
+          "cyclic_start_min_max": [
+            286,
+            286
+          ],
+          "mean_mix_ceiling": 286
+        }
+      }
+    }
+  },
+  "four_cycle_replay_both_cold_including_warmups": {
+    "validation_quality_record": {
+      "tasks_per_arm": 44,
+      "successes_per_arm": 12,
+      "setup_and_tasks_s": {
+        "reference_bf16": 219.8092403079936,
+        "dflash2_bf16": 213.07545708298858
+      },
+      "seconds_per_success": {
+        "reference_bf16": 18.3174366923328,
+        "dflash2_bf16": 17.756288090249047
+      }
+    },
+    "validation_format_quality_record": {
+      "tasks_per_arm": 44,
+      "successes_per_arm": 20,
+      "setup_and_tasks_s": {
+        "reference_bf16": 168.0328033600672,
+        "dflash2_bf16": 185.9425769988302
+      },
+      "seconds_per_success": {
+        "reference_bf16": 8.40164016800336,
+        "dflash2_bf16": 9.29712884994151
+      }
+    }
+  },
+  "interpretation": [
+    "Serial repetition of measured task order and timings is a projection. Each historical panel ran once per mode.",
+    "Setup gaps omit pre-start asset preparation, shutdown, harness gaps and queueing. Warmup variant adds only timed request durations.",
+    "Equal output length holds counts fixed only. Strictly matched work requires identical request, assistant message, finish reason and usage in every turn.",
+    "Positive savings mean AR took longer than DFlash2. Performance-panel first-visible and post-visible sums concern ungraded requests."
+  ]
+}

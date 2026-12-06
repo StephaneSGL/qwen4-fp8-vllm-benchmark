@@ -1,0 +1,57 @@
+{
+  "checks": "CPU integer token sets; no floating-point kernel, model execution or timing",
+  "visible_length_definition": "zero-based causal query position + 1",
+  "group_size": 4,
+  "max_selected_groups": 512,
+  "tested_lengths_inclusive": [
+    1,
+    4100
+  ],
+  "seed": 8781,
+  "score_patterns": [
+    "rising",
+    "falling",
+    "equal",
+    "seeded_ties"
+  ],
+  "all_visible_cases": 8204,
+  "pruned_cases": 8196,
+  "first_length_dropping_a_block": 2052,
+  "boundary": {
+    "2047": {
+      "closed_blocks": 511,
+      "open_tokens": 3,
+      "visible_tokens": 2047
+    },
+    "2048": {
+      "closed_blocks": 512,
+      "open_tokens": 0,
+      "visible_tokens": 2048
+    },
+    "2049": {
+      "closed_blocks": 512,
+      "open_tokens": 1,
+      "visible_tokens": 2049
+    },
+    "2050": {
+      "closed_blocks": 512,
+      "open_tokens": 2,
+      "visible_tokens": 2050
+    },
+    "2051": {
+      "closed_blocks": 512,
+      "open_tokens": 3,
+      "visible_tokens": 2051
+    },
+    "2052": {
+      "closed_blocks": 513,
+      "open_tokens": 0,
+      "visible_tokens": 2048
+    },
+    "2053": {
+      "closed_blocks": 513,
+      "open_tokens": 1,
+      "visible_tokens": 2049
+    }
+  }
+}

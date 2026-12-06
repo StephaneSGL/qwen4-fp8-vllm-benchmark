@@ -1,0 +1,437 @@
+diff --git a/vllm/model_executor/warmup/qwen4_exp_qsa_warmup.py b/vllm/model_executor/warmup/qwen4_exp_qsa_warmup.py
+--- a/vllm/model_executor/warmup/qwen4_exp_qsa_warmup.py
++++ b/vllm/model_executor/warmup/qwen4_exp_qsa_warmup.py
+@@ -63,6 +63,8 @@
+         max_decode_query_len=runner.decode_query_len,
+         max_num_reqs=runner.max_num_reqs,
+         max_num_batched_tokens=runner.max_num_tokens,
++        short_decode=indexer.short_qsa_enabled,
++        short_model_len=indexer.short_qsa_model_config.max_model_len,
+     )
+     logger.info("Warmed up Qwen4Exp QSA decode kernels: %s.", profiles)
+ 
+diff --git a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -2,12 +2,12 @@
+ # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+ """Triton kernels for Qwen4Exp QSA index selection."""
+ 
++from functools import cache
++
+ import torch
+ 
+ import vllm.envs as envs
+-from vllm.model_executor.warmup.jit_warmup_triton_helper import (
+-    TritonWarmupTensor,
+-)
++from vllm.model_executor.warmup.jit_warmup_triton_helper import TritonWarmupTensor
+ from vllm.platforms import current_platform
+ from vllm.triton_utils import tl, triton
+ from vllm.utils.flashinfer import has_flashinfer_topk_varlen_gvr2
+@@ -286,6 +286,92 @@
+     return block_topk * compress_ratio + compress_ratio - 1
+ 
+ 
++@triton.jit
++def _qsa_fill_all_blocks_kernel(
++    visible_ptr,
++    out_ptr,
++    stride_visible,
++    stride_out_row,
++    stride_out_col,
++    BLOCK_TOPK: tl.constexpr,
++):
++    row = tl.program_id(0)
++    col = tl.arange(0, BLOCK_TOPK)
++    visible = tl.load(visible_ptr + row * stride_visible)
++    tl.store(
++        out_ptr + row * stride_out_row + col * stride_out_col,
++        tl.where(col < visible, col, -1),
++    )
++
++
++def qsa_fill_all_blocks(
++    visible_blocks: torch.Tensor, block_indices: torch.Tensor
++) -> None:
++    """Emit the persistent top-k's trivial row when every closed block fits."""
++    assert block_indices.shape == (visible_blocks.shape[0], 512)
++    _qsa_fill_all_blocks_kernel[(block_indices.shape[0],)](
++        visible_blocks,
++        block_indices,
++        visible_blocks.stride(0),
++        *block_indices.stride(),
++        BLOCK_TOPK=512,
++    )
++
++
++@triton.jit
++def _qsa_mqa_paged_short_kernel(
++    q_ptr,
++    k_cache_ptr,
++    page_table_ptr,
++    visible_blocks_ptr,
++    logits_ptr,
++    stride_q_row,
++    stride_q_head,
++    stride_cache_block,
++    stride_cache_token,
++    stride_table_req,
++    stride_logits_row,
++    PAGE_SIZE: tl.constexpr,
++    PAGE_TABLE_WIDTH: tl.constexpr,
++    NUM_HEADS: tl.constexpr,
++    HEAD_DIM: tl.constexpr,
++    DECODE_QUERY_LEN: tl.constexpr,
++    BLOCK_N: tl.constexpr,
++    TILES_PER_PROG: tl.constexpr,
++    STAGES: tl.constexpr,
++    launch_pdl: tl.constexpr = False,
++) -> None:
++    tl.static_assert(DECODE_QUERY_LEN == 1)
++    request = tl.program_id(0)
++    # As in the original PDL kernel, visibility is stable before the wait.
++    visible = tl.load(visible_blocks_ptr + request)
++    if visible > 512:
++        _qsa_mqa_paged_uniform_kernel(
++            q_ptr, k_cache_ptr, page_table_ptr, visible_blocks_ptr, logits_ptr,
++            stride_q_row, stride_q_head, stride_cache_block, stride_cache_token,
++            stride_table_req, stride_logits_row, PAGE_SIZE, PAGE_TABLE_WIDTH,
++            NUM_HEADS, HEAD_DIM, DECODE_QUERY_LEN, BLOCK_N, TILES_PER_PROG,
++            STAGES, launch_pdl,
++        )
++        return
++
++    if launch_pdl:
++        tl.extra.cuda.gdc_launch_dependents()
++    tile_start = tl.program_id(1) * TILES_PER_PROG
++    if tile_start * BLOCK_N >= visible:
++        return
++    if launch_pdl:
++        tl.extra.cuda.gdc_wait()
++    columns = tile_start * BLOCK_N + tl.arange(0, BLOCK_N)
++    for offset in tl.static_range(TILES_PER_PROG):
++        col = columns + offset * BLOCK_N
++        tl.store(
++            logits_ptr + request * stride_logits_row + col,
++            tl.full((BLOCK_N,), 0, tl.float32),
++            mask=(col < visible) & (col < PAGE_TABLE_WIDTH * PAGE_SIZE),
++        )
++
++
+ def _decode_tiles_per_program(num_requests: int, columns: int) -> int:
+     programs = num_requests * triton.cdiv(columns, _DECODE_BLOCK_N)
+     if programs < 16384:
+@@ -333,6 +419,8 @@
+     max_decode_query_len: int,
+     max_num_reqs: int,
+     max_num_batched_tokens: int,
++    short_decode: bool = False,
++    short_model_len: int = 0,
+ ) -> tuple[tuple[int, int], ...]:
+     """Compile every reachable decode specialization without launching it."""
+     page_size = k_cache.shape[1]
+@@ -354,6 +442,13 @@
+     )
+     visible_blocks_ptr = TritonWarmupTensor(torch.int32)
+ 
++    short_decode = short_decode and 0 < columns <= 32768
++    if short_decode:
++        _qsa_fill_all_blocks_kernel.warmup(
++            visible_blocks_ptr, TritonWarmupTensor(torch.int32),
++            1, 512, 1, BLOCK_TOPK=512, grid=(1,),
++        )
++
+     for decode_query_len, num_requests in profiles:
+         num_rows = decode_query_len * num_requests
+         q_ptr = TritonWarmupTensor(
+@@ -366,34 +461,43 @@
+         )
+         tiles_per_program = _decode_tiles_per_program(num_requests, columns)
+         use_pdl = _use_decode_pdl(num_requests, columns, tiles_per_program)
+-        _qsa_mqa_paged_uniform_kernel.warmup(
+-            q_ptr,
+-            k_cache_ptr,
+-            page_table_ptr,
+-            visible_blocks_ptr,
+-            logits_ptr,
+-            num_heads * head_dim,
+-            head_dim,
+-            k_cache.stride(0),
+-            k_cache.stride(1),
+-            page_table.stride(0),
+-            columns,
+-            PAGE_SIZE=page_size,
+-            PAGE_TABLE_WIDTH=page_table_width,
+-            NUM_HEADS=num_heads,
+-            HEAD_DIM=head_dim,
+-            DECODE_QUERY_LEN=decode_query_len,
+-            BLOCK_N=_DECODE_BLOCK_N,
+-            TILES_PER_PROG=tiles_per_program,
+-            STAGES=2,
+-            launch_pdl=use_pdl,
+-            # tuned on GB300
+-            num_warps=1 if k_cache.dtype == torch.float8_e4m3fn else 2,
+-            grid=(
+-                num_requests,
+-                triton.cdiv(columns, _DECODE_BLOCK_N * tiles_per_program),
+-            ),
+-        )
++        kernels = [_qsa_mqa_paged_uniform_kernel]
++        if (
++            short_decode
++            and not 0 < short_model_len < 2052
++            and decode_query_len == 1
++            and num_requests <= 32
++        ):
++            kernels.append(_qsa_mqa_paged_short_kernel)
++        for kernel in kernels:
++            kernel.warmup(
++                q_ptr,
++                k_cache_ptr,
++                page_table_ptr,
++                visible_blocks_ptr,
++                logits_ptr,
++                num_heads * head_dim,
++                head_dim,
++                k_cache.stride(0),
++                k_cache.stride(1),
++                page_table.stride(0),
++                columns,
++                PAGE_SIZE=page_size,
++                PAGE_TABLE_WIDTH=page_table_width,
++                NUM_HEADS=num_heads,
++                HEAD_DIM=head_dim,
++                DECODE_QUERY_LEN=decode_query_len,
++                BLOCK_N=_DECODE_BLOCK_N,
++                TILES_PER_PROG=tiles_per_program,
++                STAGES=2,
++                launch_pdl=use_pdl,
++                # tuned on GB300
++                num_warps=1 if k_cache.dtype == torch.float8_e4m3fn else 2,
++                grid=(
++                    num_requests,
++                    triton.cdiv(columns, _DECODE_BLOCK_N * tiles_per_program),
++                ),
++            )
+     return profiles
+ 
+ 
+@@ -569,6 +673,33 @@
+     )
+ 
+ 
++def _cooperative_topk_supported(rows: int, row_stride: int) -> bool:
++    return (
++        rows <= 64
++        and row_stride % 4 == 0
++        and current_platform.has_device_capability(90)
++        and not current_platform.is_device_capability_family(110)
++        and not current_platform.is_device_capability_family(120)
++    )
++
++
++@cache
++def short_qsa_uses_persistent(device_id: int, backend: str, width: int) -> bool:
++    """Match the stock backend on the active GPU, including heterogeneous hosts."""
++    if not (
++        current_platform.is_cuda()
++        and current_platform.is_device_capability(120, device_id)
++    ):
++        return False
++    if backend == "persistent":
++        return True
++    return (
++        backend == "auto"
++        and not use_gvr2_topk(backend, 512, width)
++        and not _cooperative_topk_supported(1, width)
++    )
++
++
+ def _topk(
+     logits: torch.Tensor,
+     visible_blocks: torch.Tensor,
+@@ -584,12 +715,8 @@
+     if use_gvr2_topk(topk_backend, block_topk, logits.shape[1]):
+         _gvr2_topk(logits, visible_blocks, block_topk, block_indices, prefill)
+         return
+-    cooperative_supported = (
+-        logits.shape[0] <= 64
+-        and logits.stride(0) % 4 == 0
+-        and current_platform.has_device_capability(90)
+-        and not current_platform.is_device_capability_family(110)
+-        and not current_platform.is_device_capability_family(120)
++    cooperative_supported = _cooperative_topk_supported(
++        logits.shape[0], logits.stride(0)
+     )
+     # Explicit persistent forces it for decode; prefill keeps the chain.
+     use_cooperative_topk = cooperative_supported and (
+@@ -620,6 +747,8 @@
+     decode_query_len: int,
+     block_indices: torch.Tensor,
+     topk_backend: str = "auto",
++    *,
++    short_decode: bool = False,
+ ) -> None:
+     """Score and select compressed blocks for a request-major decode batch.
+ 
+@@ -638,6 +767,7 @@
+         decode_query_len: Number of query tokens per request.
+         block_indices: Compressed-index output buffer.
+         topk_backend: One of QSA_TOPK_BACKENDS.
++        short_decode: Enable the SM120 shortcut for supported decode geometry.
+ 
+     """
+     assert token_topk % compress_ratio == 0
+@@ -656,7 +786,23 @@
+         num_requests,
+         triton.cdiv(columns, _DECODE_BLOCK_N * tiles_per_program),
+     )
+-    _qsa_mqa_paged_uniform_kernel[grid](
++    kernel = _qsa_mqa_paged_uniform_kernel
++    if (
++        short_decode
++        and (token_topk, compress_ratio, decode_query_len) == (2048, 4, 1)
++        and 0 < num_requests <= 32
++        and 0 < columns <= 32768
++        and q.shape[1:] == (4, 128)
++        and k_cache.shape[2:] == (1, 128)
++        and q.dtype in (torch.bfloat16, torch.float8_e4m3fn)
++        and block_indices.dtype == visible_blocks.dtype == torch.int32
++        and block_indices.is_contiguous()
++        and visible_blocks.is_contiguous()
++        and q.is_cuda
++        and short_qsa_uses_persistent(q.device.index, topk_backend, columns)
++    ):
++        kernel = _qsa_mqa_paged_short_kernel
++    kernel[grid](
+         q,
+         k_cache,
+         page_table,
+@@ -769,6 +915,7 @@
+ 
+ 
+ __all__ = [
++    "qsa_fill_all_blocks",
+     "qsa_selected_tokens",
+     "qsa_selection_count",
+     "qsa_selection_width",
+diff --git a/vllm/models/qwen4_exp/nvidia/qsa_indexer.py b/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
+--- a/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/qsa_indexer.py
+@@ -9,11 +9,13 @@
+ from transformers import Qwen4ExpTextConfig
+ 
+ from vllm.config import VllmConfig
++from vllm.config.compilation import CUDAGraphMode
+ from vllm.forward_context import get_forward_context
+ from vllm.model_executor.layers.layernorm import GemmaRMSNorm
+ from vllm.model_executor.layers.linear import ReplicatedLinear
+ from vllm.model_executor.layers.quantization import QuantizationConfig
+ from vllm.model_executor.layers.rotary_embedding.mrope import triton_mrope
++from vllm.platforms import current_platform
+ 
+ from ..common.qsa_indexer import (
+     QSACompressedKeyCache,
+@@ -25,6 +27,20 @@
+ 
+ if TYPE_CHECKING:
+     from .qsa import Qwen4ExpQSAAttention
++
++
++def _can_select_all_decode_blocks(
++    metadata: QSAIndexerMetadata,
++    num_tokens: int,
++) -> bool:
++    # max_seq_len is the scheduler's host upper bound, including cached tokens.
++    # With groups of four, a length of 2051 still has just 512 closed groups.
++    return (
++        0 < num_tokens <= 32
++        and metadata.num_decodes == metadata.num_decode_tokens == num_tokens
++        and metadata.decode_query_len == 1
++        and 0 < metadata.max_seq_len < 2052
++    )
+ 
+ 
+ def apply_qsa_rope(
+@@ -120,10 +136,30 @@
+         from .ops.qsa_indexer import (
+             QSA_TOPK_BACKENDS,
+             init_gvr2,
++            short_qsa_uses_persistent,
+             use_gvr2_topk,
+         )
+ 
+         self.topk_backend = vllm_config.kernel_config.sparse_indexer_topk_backend
++        extra = vllm_config.additional_config
++        self.short_qsa_model_config = vllm_config.model_config
++        self.short_qsa_enabled = (
++            isinstance(extra, dict)
++            and extra.get("qwen4_short_qsa") is True
++            and current_platform.is_cuda()
++            and short_qsa_uses_persistent(
++                torch.cuda.current_device(), self.topk_backend, 64
++            )
++            and vllm_config.parallel_config.world_size == 1
++            and vllm_config.parallel_config.data_parallel_size == 1
++            and vllm_config.speculative_config is None
++            and vllm_config.attention_config.hisparse_config is None
++            and 0 <= self.layer_id < config.num_hidden_layers
++            and self.topk_backend in ("auto", "persistent")
++            and (self.token_topk, self.compress_ratio) == (2048, 4)
++            and (self.index_n_heads, self.index_kv_heads, self.index_head_dim)
++            == (4, 1, 128)
++        )
+         if self.topk_backend not in QSA_TOPK_BACKENDS:
+             raise ValueError(
+                 f"sparse_indexer_topk_backend={self.topk_backend!r} is not "
+@@ -261,6 +297,7 @@
+ 
+         from .ops.qsa import qsa_compress_groups_with_ratio, qsa_store_cache_rows
+         from .ops.qsa_indexer import (
++            qsa_fill_all_blocks,
+             qsa_select_paged_decode,
+             qsa_select_paged_prefill,
+         )
+@@ -408,6 +445,31 @@
+             num_decodes = compressed_metadata.num_decodes
+             if num_decodes * decode_query_len != num_decode_tokens:
+                 raise ValueError("QSA decode rows must form a uniform request batch")
++            short_decode = (
++                self.short_qsa_enabled
++                and attn.index_group is None
++                and decode_query_len == 1
++                and num_decode_tokens == num_tokens <= 32
++                and block_indices.dtype == visible_blocks.dtype == torch.int32
++                and block_indices.is_contiguous()
++                and visible_blocks.is_contiguous()
++                # Larger strides may dispatch a different native top-k kernel.
++                and 0 < compressed_metadata.block_table.shape[1]
++                * compressed_key_cache.shape[1] <= 32768
++            )
++            short_model = (
++                short_decode and 0 < self.short_qsa_model_config.max_model_len < 2052
++            )
++            if short_decode and _can_select_all_decode_blocks(
++                compressed_metadata, num_tokens
++            ):
++                # Only a model-wide cap remains true across arbitrary graph replays.
++                if short_model or (
++                    get_forward_context().cudagraph_runtime_mode == CUDAGraphMode.NONE
++                    and not torch.cuda.is_current_stream_capturing()
++                ):
++                    qsa_fill_all_blocks(visible_blocks, block_indices)
++                    return out, main_outputs
+             decode_slice = slice(0, num_decode_tokens)
+             qsa_select_paged_decode(
+                 q[decode_slice],
+@@ -419,6 +481,9 @@
+                 decode_query_len,
+                 block_indices[decode_slice],
+                 self.topk_backend,
++                # With a short model cap, valid batches already returned above.
++                # An anomalous/dummy upper bound can still use the stock kernel.
++                short_decode=short_decode and not short_model,
+             )
+ 
+         # Prefill requests follow the leading decode rows in the reordered batch.

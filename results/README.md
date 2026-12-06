@@ -35,3 +35,11 @@ Both setups used the same target FP8 weights, prompts, BF16 KV cache and request
 Across eight requests, throughput rose by 59.25%. The median wait for the first text grew by 3.33 ms. The responses in each pair differed in wording. Four of eight responses hit the 256-token cap in each setup. Both scored 4/7 on tuning, 3/11 on validation with the original prompt and 5/11 on validation with the format instruction. Matching scores here leave room for differences on other tasks. [BF16 measurements](./dflash2-pair.json)
 
 The initial pilot's prompts were too short to fill a cache block. The long-prefix run finished five setups before a logging bug stopped the DFlash2 head download. A third run completed the corrected BF16 pair. [Initial pilot](./pilot-initial.json) · [Long-prefix run](./long-prefix.json) · [BF16 pair](./dflash2-pair.json)
+
+## Additional benchmarks from December 4-6
+
+[Benchmarks and 35 inference stages](../README.md) · [Per-stage measurements](../stages/mesures.md) · [Engine experiments](../engine-notes/README.md) · [Drafting and expert-routing comparisons](../analyses/README.md) · [Model editing, agent tasks and offline experiments](../research-notes/README.md)
+
+## Qwen3.8 historical evaluation
+
+The coding panel was run in November and documented on December 5. The base passed 12 of 24 tasks and the V11 adapter passed 13. [Paired changes and later pilot evaluations](./QWEN38_FINETUNING.md) · [Aggregate counts](./qwen38-finetuning.json)

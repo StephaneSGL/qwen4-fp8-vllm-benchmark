@@ -1,0 +1,150 @@
+{
+  "cas_majoritaire": {
+    "origine": [
+      9,
+      8,
+      7
+    ],
+    "candidat": [
+      5,
+      6,
+      7
+    ]
+  },
+  "controles_candidat": [
+    "égalité des compteurs",
+    "seuil 2 contre 1",
+    "rejet total",
+    "reprise après troncature"
+  ],
+  "mesures": {
+    "position-05-11s": {
+      "k4v2x3h1": {
+        "traces_aux_propositions_modifiées": 6,
+        "origine": {
+          "tours": 8323,
+          "tours_avec_proposition": 1428,
+          "positions": 12420,
+          "propositions_acceptées": 1555
+        },
+        "candidat": {
+          "tours": 8317,
+          "tours_avec_proposition": 1429,
+          "positions": 12417,
+          "propositions_acceptées": 1561
+        }
+      },
+      "k4v2x3h3": {
+        "traces_aux_propositions_modifiées": 4,
+        "origine": {
+          "tours": 9624,
+          "tours_avec_proposition": 263,
+          "positions": 10361,
+          "propositions_acceptées": 241
+        },
+        "candidat": {
+          "tours": 9624,
+          "tours_avec_proposition": 263,
+          "positions": 10361,
+          "propositions_acceptées": 241
+        }
+      }
+    },
+    "position-11-10s": {
+      "k4v2x3h1": {
+        "traces_aux_propositions_modifiées": 7,
+        "origine": {
+          "tours": 7788,
+          "tours_avec_proposition": 1373,
+          "positions": 11728,
+          "propositions_acceptées": 1565
+        },
+        "candidat": {
+          "tours": 7779,
+          "tours_avec_proposition": 1374,
+          "positions": 11722,
+          "propositions_acceptées": 1574
+        }
+      },
+      "k4v2x3h3": {
+        "traces_aux_propositions_modifiées": 4,
+        "origine": {
+          "tours": 9060,
+          "tours_avec_proposition": 258,
+          "positions": 9784,
+          "propositions_acceptées": 273
+        },
+        "candidat": {
+          "tours": 9062,
+          "tours_avec_proposition": 258,
+          "positions": 9786,
+          "propositions_acceptées": 271
+        }
+      }
+    },
+    "position-01-temoin": {
+      "k4v2x3h1": {
+        "traces_aux_propositions_modifiées": 6,
+        "origine": {
+          "tours": 8265,
+          "tours_avec_proposition": 1409,
+          "positions": 12310,
+          "propositions_acceptées": 1547
+        },
+        "candidat": {
+          "tours": 8259,
+          "tours_avec_proposition": 1410,
+          "positions": 12307,
+          "propositions_acceptées": 1553
+        }
+      },
+      "k4v2x3h3": {
+        "traces_aux_propositions_modifiées": 4,
+        "origine": {
+          "tours": 9561,
+          "tours_avec_proposition": 258,
+          "positions": 10283,
+          "propositions_acceptées": 237
+        },
+        "candidat": {
+          "tours": 9561,
+          "tours_avec_proposition": 258,
+          "positions": 10283,
+          "propositions_acceptées": 237
+        }
+      }
+    },
+    "position-08-temoin": {
+      "k4v2x3h1": {
+        "traces_aux_propositions_modifiées": 6,
+        "origine": {
+          "tours": 8440,
+          "tours_avec_proposition": 1418,
+          "positions": 12511,
+          "propositions_acceptées": 1569
+        },
+        "candidat": {
+          "tours": 8434,
+          "tours_avec_proposition": 1419,
+          "positions": 12508,
+          "propositions_acceptées": 1575
+        }
+      },
+      "k4v2x3h3": {
+        "traces_aux_propositions_modifiées": 4,
+        "origine": {
+          "tours": 9746,
+          "tours_avec_proposition": 264,
+          "positions": 10490,
+          "propositions_acceptées": 249
+        },
+        "candidat": {
+          "tours": 9746,
+          "tours_avec_proposition": 264,
+          "positions": 10490,
+          "propositions_acceptées": 249
+        }
+      }
+    }
+  }
+}

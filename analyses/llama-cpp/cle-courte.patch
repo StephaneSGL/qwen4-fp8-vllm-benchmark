@@ -1,0 +1,59 @@
+--- a/common/ngram-map.cpp
++++ b/common/ngram-map.cpp
+@@ -11,7 +11,7 @@
+ #define LCG_FACTOR 2654435761UL
+ 
+ // Compute the LCG hash of a n-gram of size len at offset start.
+-static uint32_t common_ngram_map_hash(const llama_tokens & tokens, size_t start, size_t len) {
++static uint32_t common_ngram_map_hash(const llama_token * tokens, size_t start, size_t len) {
+     uint32_t hash = 0;
+     for (size_t i = 0; i < len; ++i) {
+         hash = hash * LCG_FACTOR + tokens[start + i];
+@@ -244,12 +244,15 @@
+     map.idx_last_check = cur_len;
+ 
+     // search pattern, the key n-gram
+-    std::vector<llama_token> key_tokens;
+-    key_tokens.reserve(n);
++    // Keep short keys in this call's stack frame. One slot also covers n == 0.
++    llama_token short_key[16];
++    llama_tokens long_key(n > 16 ? n : 0);
++    llama_token * key_tokens = n > 16 ? long_key.data() : short_key;
++    size_t key_size = 0;
+     for (size_t j = cur_len - n + 1; j < cur_len; ++j) {
+-        key_tokens.push_back(inp[j]);
+-    }
+-    key_tokens.push_back(sampled);
++        key_tokens[key_size++] = inp[j];
++    }
++    key_tokens[key_size++] = sampled;
+ 
+     // search for the key in the map
+     size_t match_pos = 0;
+@@ -312,7 +315,7 @@
+     }
+     if (match_pos > 0) {
+         LOG_DBG("%s: cur_len = %zu, n = %d, m = %d, sz_tkns = %zu, sampled = %d, match_pos = %zu\n", __func__,
+-            cur_len, n, m, key_tokens.size(), sampled, match_pos);
++            cur_len, n, m, key_size, sampled, match_pos);
+     }
+ 
+     if (!map.key_map.empty()) {
+@@ -322,7 +325,7 @@
+         if (map.size_last_begin > (size_t) (n + m + 1)) {
+             for (size_t j = map.size_last_begin - n - m - 1; j > map.key_map_last_idx; --j) {
+                 // compute hash and store index of ngram at idx j in the map.
+-                uint32_t idx_hash = (common_ngram_map_hash(inp, j, n) % map.key_map.size());
++                uint32_t idx_hash = (common_ngram_map_hash(inp.data(), j, n) % map.key_map.size());
+                 if (map.key_map[idx_hash] == 0) {
+                     map.key_map[idx_hash] = j; // collisions may occur
+                 }
+@@ -331,7 +334,7 @@
+ 
+         for (size_t j = cur_len - n - m - 1; j > map.size_last_begin && j > map.key_map_last_idx; --j) {
+             // compute hash and store index of ngram at idx j in the map.
+-            uint32_t idx_hash = (common_ngram_map_hash(inp, j, n) % map.key_map.size());
++            uint32_t idx_hash = (common_ngram_map_hash(inp.data(), j, n) % map.key_map.size());
+             if (map.key_map[idx_hash] == 0) {
+                 map.key_map[idx_hash] = j;
+             }

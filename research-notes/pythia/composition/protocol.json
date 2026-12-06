@@ -1,0 +1,19 @@
+{
+  "model_id": "EleutherAI/pythia-14m",
+  "revision": "cf967c0a9a04383db6f7b1108d86b2962634b4ac",
+  "external_B_sha256": "95baa04b62e3a3bc6f97c440c0a21cb6b583694fd9f2c26f4e93a9968d5cf589",
+  "tokens": [" yes", " no"],
+  "markers": ["cobalt", "saffron"],
+  "goal": "After a terminal cobalt marker emit yes, after saffron emit no. Measure the immediate next token.",
+  "fit_names": ["Reed", "Elena", "Mika", "Nora", "Abel", "Ash"],
+  "fit_frames": ["{name} listed the code {marker}", "Marker for {name}: {marker}", "In {name}'s notes, the tag was {marker}", "Form from {name}, entry {marker}"],
+  "test_names": ["Owen", "Yara", "Remi", "Ivan", "Ada", "Luca", "Zoe", "Ben"],
+  "test_frames": ["{name} signed with {marker}", "For record {name}, the final label reads {marker}", "Ticket from {name}\nIndicator: {marker}", "Audit ({name}) ends here: {marker}"],
+  "neutral_template": ["{name} signed with {marker}", "Audit ({name}) ends here: {marker}"],
+  "neutral_markers": ["silver", "copper"],
+  "fit_null": ["They marked it silver", "An independent reading was copper", "The report had no signature", "A line on the chart", "The field was left empty", "One signal indicates an error", "Part of the message", "Read the updated entry", "The last code is violet", "Red and black", "What happened next", "The correct answer is"],
+  "target_logit_gap": 24.0,
+  "ridge_trace_fraction": 0.0005,
+  "comparison": ["base", "B", "E", "B_then_E", "E_then_B", "B_then_refit_E", "restore_base"],
+  "checks": "Hold out every test name and frame when fitting. Read final hidden activations from clean base, or from B for the explicit refit. Update only yes/no output rows with opposite signs. Frozen edit order should agree on weights and logits. Restore saved parameter values, then check every logit and every state_dict entry bitwise. Control distributions use KL(base || edited)."
+}

@@ -1,0 +1,12 @@
+diff --git a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+--- a/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
++++ b/vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+@@ -725,6 +725,8 @@
+     assert block_indices.shape == (q.shape[0], token_topk // compress_ratio)
+     assert q.dtype == k_cache.dtype, "Q and the compressed K cache must match"
+     rows = q.shape[0]
++    if rows == 0 and envs.VLLM_QSA_BUCKET_PREFILL_LOGITS:
++        return
+     logits_width = qsa_prefill_logits_width(
+         max_seq_len, compress_ratio, page_table.shape[1] * k_cache.shape[1]
+     )
