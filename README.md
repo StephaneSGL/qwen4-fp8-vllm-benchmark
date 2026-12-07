@@ -6,6 +6,10 @@ We ran Qwen4 FP8 on one RTX PRO 6000. With DFlash2, it went from **134.05 to 213
 
 [Dataset on Hugging Face](https://huggingface.co/datasets/StephaneGSL/qwen4-fp8-vllm-benchmark) · [Per-request data](./data/benchmark.jsonl) · [Results by task](./results/README.md) · [Full protocol](./PROTOCOLE.md)
 
+## December 7 warehouse benchmark
+
+On the same RTX PRO 6000 mission, Qwen4 submitted 576 journals and an order plan in 24 min 55 s. DavidAU submitted 436 journals in 65 minutes. The new collectoin includes the individual scores, GPU traces, replay kit and stage measurements. [Research paper and code](https://github.com/StephaneSGL/qwen4-agent-inference-benchmarks) · [Warehouse scores](https://huggingface.co/datasets/StephaneGSL/elixir-agent-scores)
+
 ## Benchmark results, December 4-6, 2026
 
 | Experiment | What the measurements showed | Data and reproduction |
